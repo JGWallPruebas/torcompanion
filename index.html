@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forja de Héroes — Creador de Personajes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d078;
+    --gold-dark: #7a5c1e;
+    --crimson: #8b1a1a;
+    --crimson-light: #c0392b;
+    --bg-deep: #0b0907;
+    --bg-card: #141009;
+    --bg-panel: #1c160e;
+    --bg-hover: #261e13;
+    --border: #3a2c18;
+    --text-main: #e8dcc8;
+    --text-muted: #9a8668;
+    --text-dim: #66573f;
+    --emerald: #2e7d52;
+    --sapphire: #24568a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 16px;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(139,26,26,0.14) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(201,168,76,0.10) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.01) 40px, rgba(255,255,255,0.01) 41px);
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 32px 20px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    background: linear-gradient(180deg, rgba(201,168,76,0.07) 0%, transparent 100%);
+  }
+  header::after {
+    content: '❖ ✦ ❖';
+    display: block;
+    color: var(--gold-dark);
+    font-size: 13px;
+    letter-spacing: 10px;
+    margin-top: 10px;
+  }
+  .site-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 38px);
+    color: var(--gold-light);
+    text-shadow: 0 0 30px rgba(201,168,76,0.4), 0 2px 4px #000;
+    letter-spacing: 2px;
+  }
+  .site-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* STEP BAR */
+  .step-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .step-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .step-btn:hover { color: var(--text-muted); border-color: var(--border); }
+  .step-btn.active {
+    color: var(--gold-light);
+    border-color: var(--gold-dark);
+    background: rgba(201,168,76,0.08);
+  }
+  .step-btn.done { color: var(--gold); }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .step-btn.done .step-num { background: var(--gold-dark); color: var(--gold-light); border-color: var(--gold); }
+  .step-sep { color: var(--border); font-size: 12px; }
+
+  /* MAIN LAYOUT */
+  .main-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .main-wrap { grid-template-columns: 1fr; }
+  }
+
+  /* PANEL */
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(201,168,76,0.07);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .panel-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-title span.icon { font-size: 20px; }
+
+  /* FORM ELEMENTS */
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 16px; }
+  label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    padding: 9px 12px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: var(--gold-dark);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  select option { background: var(--bg-panel); }
+
+  /* RACE & CLASS CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .choice-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    position: relative;
+  }
+  .choice-card:hover {
+    border-color: var(--gold-dark);
+    background: var(--bg-hover);
+    transform: translateY(-2px);
+  }
+  .choice-card.selected {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    box-shadow: 0 0 16px rgba(201,168,76,0.15);
+  }
+  .choice-card.selected::after {
+    content: '✦';
+    position: absolute;
+    top: 6px; right: 8px;
+    color: var(--gold);
+    font-size: 11px;
+  }
+  .choice-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+  .choice-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .choice-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .choice-bonus {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+  }
+
+  /* DETAIL BOX */
+  .detail-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-dark);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+  .detail-box strong { color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 12px; }
+  .trait-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--gold-dark);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  /* ATTRIBUTES */
+  .attr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .points-pool {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold-light);
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-dark);
+    padding: 6px 14px;
+    border-radius: 3px;
+  }
+  .points-pool span { font-size: 20px; font-weight: 700; color: var(--gold); }
+  .attr-methods { display: flex; gap: 8px; }
+  .btn-sm {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-sm:hover { border-color: var(--gold-dark); color: var(--gold-light); }
+
+  .attr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .attr-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .attr-abbr {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .attr-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .attr-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .attr-btn {
+    width: 28px; height: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    font-size: 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    font-family: 'Cinzel', serif;
+  }
+  .attr-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--bg-hover); }
+  .attr-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .attr-val {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 24px;
+    color: var(--text-main);
+    min-width: 34px;
+  }
+  .attr-mod {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .attr-mod.pos { color: #6fcf97; background: rgba(46,125,82,0.2); }
+  .attr-mod.neg { color: #eb5757; background: rgba(139,26,26,0.25); }
+  .attr-mod.zero { color: var(--text-muted); background: rgba(255,255,255,0.04); }
+  .attr-racial {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .skill-item:hover { border-color: var(--gold-dark); }
+  .skill-item.proficient { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .skill-left { display: flex; align-items: center; gap: 8px; }
+  .skill-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dark);
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .skill-item.proficient .skill-dot { background: var(--gold); border-color: var(--gold-light); }
+  .skill-title { font-size: 14px; color: var(--text-main); }
+  .skill-attr { font-size: 11px; color: var(--text-dim); font-family: 'Cinzel', serif; }
+  .skill-bonus { font-family: 'Cinzel', serif; font-size: 13px; color: var(--gold); font-weight: 700; }
+
+  /* EQUIPMENT */
+  .equip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .equip-item {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .equip-item:hover { border-color: var(--gold-dark); }
+  .equip-item.equipped { border-color: var(--gold); background: rgba(201,168,76,0.09); }
+  .equip-icon { font-size: 20px; }
+  .equip-info { flex: 1; }
+  .equip-name { font-size: 14px; color: var(--text-main); font-weight: 600; }
+  .equip-stat { font-size: 11px; color: var(--text-muted); font-family: 'Cinzel', serif; }
+
+  /* ALIGNMENT GRID */
+  .align-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .align-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    padding: 10px 6px;
+    text-align: center;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .align-btn:hover { border-color: var(--gold-dark); color: var(--text-main); }
+  .align-btn.selected { border-color: var(--gold); color: var(--gold-light); background: rgba(201,168,76,0.1); }
+
+  /* NAV BUTTONS */
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #7a5c1e, #c9a84c);
+    border: 1px solid var(--gold-light);
+    color: #0b0907;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold-dark); color: var(--text-main); }
+
+  /* CHARACTER SHEET SIDEBAR */
+  .sheet-panel {
+    position: sticky;
+    top: 20px;
+  }
+  .sheet-crest {
+    text-align: center;
+    padding: 16px 12px;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.1) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sheet-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--bg-panel);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px;
+    margin: 0 auto 10px;
+    box-shadow: 0 0 20px rgba(201,168,76,0.2);
+  }
+  .sheet-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 17px;
+    color: var(--gold-light);
+    word-break: break-word;
+  }
+  .sheet-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+  .sheet-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-badge {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .stat-badge-val {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+  .stat-badge-lbl {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .sheet-attrs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .mini-attr {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .mini-attr-lbl { font-family: 'Cinzel', serif; font-size: 9px; color: var(--text-muted); }
+  .mini-attr-val { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: var(--text-main); }
+  .mini-attr-mod { font-size: 11px; color: var(--gold); }
+
+  .sheet-section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 12px 0 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+  .sheet-list { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .sheet-list span { color: var(--text-main); }
+
+  /* FINAL EXPORT MODAL / VIEW */
+  .export-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-dark);
+    border-radius: 4px;
+    padding: 16px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: var(--text-main);
+    max-height: 360px;
+    overflow-y: auto;
+    margin-bottom: 14px;
+  }
+  .copy-toast {
+    display: inline-block;
+    color: #6fcf97;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    margin-left: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .copy-toast.show { opacity: 1; }
+
+  .step-section { display: none; }
+  .step-section.active { display: block; }
+
+  .dice-anim { animation: spinDice 0.4s ease; }
+  @keyframes spinDice {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  .random-hero-btn {
+    background: rgba(139,26,26,0.25);
+    border: 1px solid var(--crimson-light);
+    color: #f5b7b1;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 7px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .random-hero-btn:hover { background: rgba(139,26,26,0.45); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-title">⚔ Forja de Héroes ⚔</div>
+  <div class="site-subtitle">Creador de Personajes de Fantasía</div>
+</header>
+
+<nav class="step-bar" id="stepBar">
+  <button class="step-btn active" onclick="goStep(0)"><span class="step-num">1</span> Pueblo</button>
+  <span class="step-sep">›</span>
+  <button class="step-btn" onclick="goStep(1)"><span class="step-num">2</span> Clase</button>
+  <span class="step-sep">›</span>
+  <button class="step-btn" onclick="goStep(2)"><span class="step-num">3</span> Atributos</button>
+  <span class="step-sep">›</span>
+  <button class="step-btn" onclick="goStep(3)"><span class="step-num">4</span> Habilidades</button>
+  <span class="step-sep">›</span>
+  <button class="step-btn" onclick="goStep(4)"><span class="step-num">5</span> Equipo</button>
+  <span class="step-sep">›</span>
+  <button class="step-btn" onclick="goStep(5)"><span class="step-num">6</span> Identidad</button>
+</nav>
+
+<div class="main-wrap">
+  <!-- LEFT: WIZARD STEPS -->
+  <div>
+
+    <!-- STEP 0: VOLK / RASSE -->
+    <div class="panel step-section active" id="step-0">
+      <div class="panel-title">
+        <span class="icon">🌍</span> Paso I — Elige tu Pueblo
+        <button class="random-hero-btn" style="margin-left:auto" onclick="randomizeAll()">🎲 Héroe Aleatorio</button>
+      </div>
+      <div class="card-grid" id="raceGrid"></div>
+      <div class="detail-box" id="raceDetail"></div>
+      <div class="nav-btns">
+        <span></span>
+        <button class="btn-primary" onclick="goStep(1)">Continuar a Clase ›</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: KLASSE -->
+    <div class="panel step-section" id="step-1">
+      <div class="panel-title"><span class="icon">⚔️</span> Paso II — Elige tu Clase</div>
+      <div class="card-grid" id="classGrid"></div>
+      <div class="detail-box" id="classDetail"></div>
+      <div class="nav-btns">
+        <button class="btn-secondary" onclick="goStep(0)">‹ Atrás</button>
+        <button class="btn-primary" onclick="goStep(2)">Continuar a Atributos ›</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: ATTRIBUTE -->
+    <div class="panel step-section" id="step-2">
+      <div class="panel-title"><span class="icon">🎲</span> Paso III — Reparte los Atributos</div>
+      <div class="attr-header">
+        <div class="points-pool">Puntos restantes: <span id="pointsLeft">27</span> / 27</div>
+        <div class="attr-methods">
+          <button class="btn-sm" onclick="rollAttributes()">🎲 Tirada 4d6</button>
+          <button class="btn-sm" onclick="standardArray()">📊 Valores Estándar</button>
+          <button class="btn-sm" onclick="resetAttributes()">↺ Reiniciar</button>
+        </div>
+      </div>
+      <div class="attr-grid" id="attrGrid"></div>
+      <div class="nav-btns">
+        <button class="btn-secondary" onclick="goStep(1)">‹ Atrás</button>
+        <button class="btn-primary" onclick="goStep(3)">Continuar a Habilidades ›</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: FERTIGKEITEN -->
+    <div class="panel step-section" id="step-3">
+      <div class="panel-title"><span class="icon">📜</span> Paso IV — Habilidades y Pericias</div>
+      <p style="color:var(--text-muted); margin-bottom:14px; font-size:14px;">
+        Elige hasta <strong style="color:var(--gold-light)" id="maxSkillsLabel">4</strong> habilidades en las que tu héroe sea competente (<span id="chosenSkillsCount">0</span> elegidas). Bono de competencia: <strong style="color:var(--gold)">+2</strong>.
+      </p>
+      <div class="skills-grid" id="skillsGrid"></div>
+      <div class="nav-btns">
+        <button class="btn-secondary" onclick="goStep(2)">‹ Atrás</button>
+        <button class="btn-primary" onclick="goStep(4)">Continuar a Equipo ›</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: AUSRÜSTUNG -->
+    <div class="panel step-section" id="step-4">
+      <div class="panel-title"><span class="icon">🛡️</span> Paso V — Equipo Inicial</div>
+      <p style="color:var(--text-muted); margin-bottom:14px; font-size:14px;">
+        Elige tus armas, armaduras y objetos de aventura (máx. 5 objetos).
+      </p>
+      <div class="equip-grid" id="equipGrid"></div>
+      <div class="nav-btns">
+        <button class="btn-secondary" onclick="goStep(3)">‹ Atrás</button>
+        <button class="btn-primary" onclick="goStep(5)">Continuar a Identidad ›</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: IDENTITÄT & EXPORT -->
+    <div class="panel step-section" id="step-5">
+      <div class="panel-title"><span class="icon">👑</span> Paso VI — Nombre, Origen y Leyenda</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Nombre del Héroe</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="heroName" placeholder="p. ej. Aldric de Ceniza..." oninput="updateSheet()">
+            <button class="btn-sm" onclick="randomName()" title="Nombre aleatorio">🎲</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Trasfondo</label>
+          <select id="heroBg" onchange="updateSheet()">
+            <option value="Soldado">Soldado</option>
+            <option value="Erudito">Erudito</option>
+            <option value="Noble">Noble</option>
+            <option value="Bribón">Bribón</option>
+            <option value="Erudito Errante">Erudito Errante</option>
+            <option value="Acólito">Acólito</option>
+            <option value="Forastero">Forastero</option>
+            <option value="Artesano">Artesano</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Alineamiento</label>
+        <div class="align-grid" id="alignGrid"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Edad / Estatura / Apariencia</label>
+          <input type="text" id="heroAppearance" placeholder="p. ej. 28 años, alto, cicatriz sobre el ojo izquierdo" oninput="updateSheet()">
+        </div>
+        <div class="field">
+          <label>Lema / Principio</label>
+          <input type="text" id="heroMotto" placeholder="p. ej. El hierro se doblega, la voluntad jamás." oninput="updateSheet()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Trasfondo e Historia</label>
+        <textarea id="heroStory" placeholder="¿De dónde proviene tu héroe? ¿Qué lo impulsa a la aventura?" oninput="updateSheet()"></textarea>
+      </div>
+
+      <div class="sheet-section-title" style="margin-top:20px;">Hoja de Personaje Completa</div>
+      <div class="export-box" id="exportBox"></div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="copySheet()">📋 Copiar Hoja de Personaje</button>
+        <button class="btn-secondary" onclick="downloadSheet()">💾 Descargar como .txt</button>
+        <span class="copy-toast" id="copyToast">✓ ¡Copiado al portapapeles!</span>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-secondary" onclick="goStep(4)">‹ Atrás</button>
+        <button class="random-hero-btn" onclick="randomizeAll()">🎲 Crear Nuevo Héroe</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: LIVE CHARACTER SHEET -->
+  <div class="panel sheet-panel">
+    <div class="sheet-crest">
+      <div class="sheet-avatar" id="sheetAvatar">⚔️</div>
+      <div class="sheet-name" id="sheetName">Héroe sin Nombre</div>
+      <div class="sheet-sub" id="sheetSub">Humano · Guerrero · Nivel 1</div>
+    </div>
+
+    <div class="sheet-stats-row">
+      <div class="stat-badge">
+        <div class="stat-badge-val" id="sheetHP">12</div>
+        <div class="stat-badge-lbl">Puntos de Golpe</div>
+      </div>
+      <div class="stat-badge">
+        <div class="stat-badge-val" id="sheetAC">14</div>
+        <div class="stat-badge-lbl">Clase Armadura</div>
+      </div>
+      <div class="stat-badge">
+        <div class="stat-badge-val" id="sheetInit">+1</div>
+        <div class="stat-badge-lbl">Iniciativa</div>
+      </div>
+    </div>
+
+    <div class="sheet-attrs" id="sheetAttrs"></div>
+
+    <div class="sheet-section-title">Alineamiento & Trasfondo</div>
+    <div class="sheet-list" id="sheetMeta">Legal Neutral · Soldado</div>
+
+    <div class="sheet-section-title">Rasgos Raciales y de Clase</div>
+    <div class="sheet-list" id="sheetTraits"></div>
+
+    <div class="sheet-section-title">Habilidades</div>
+    <div class="sheet-list" id="sheetSkills"><span style="color:var(--text-dim)">Ninguna elegida aún</span></div>
+
+    <div class="sheet-section-title">Equipo</div>
+    <div class="sheet-list" id="sheetEquip"><span style="color:var(--text-dim)">Ninguno elegido aún</span></div>
+  </div>
+</div>
+
+<script>
+const RACES = [
+  {
+    id: 'mensch', name: 'Humano', icon: '🧑', tag: 'Versátil y ambicioso',
+    bonusText: '+1 a todos los atributos',
+    bonuses: { STR:1, DEX:1, CON:1, INT:1, WIS:1, CHA:1 },
+    speed: '9 m',
+    desc: 'Los humanos son el pueblo más adaptable del mundo conocido. Su corta esperanza de vida los impulsa a lograr grandes hazañas.',
+    traits: ['Versátil (+1 a todos los atributos)', 'Idioma adicional', 'Talento libre']
+  },
+  {
+    id: 'elf', name: 'Elfo', icon: '🧝', tag: 'Elegante e inmortal',
+    bonusText: '+2 DES, +1 INT',
+    bonuses: { STR:0, DEX:2, CON:0, INT:1, WIS:0, CHA:0 },
+    speed: '10,5 m',
+    desc: 'Antiguos habitantes de los bosques, dotados de sentidos agudos, afinidad mágica y una memoria milenaria.',
+    traits: ['Visión en la oscuridad (18 m)', 'Sentidos agudos', 'Trance (4 h de descanso)', 'Inmunidad al sueño mágico']
+  },
+  {
+    id: 'zwerg', name: 'Enano', icon: '⛏️', tag: 'Firme como la roca',
+    bonusText: '+2 CON, +2 FUE',
+    bonuses: { STR:2, DEX:0, CON:2, INT:0, WIS:0, CHA:0 },
+    speed: '7,5 m',
+    desc: 'Forjados en las profundidades de las montañas, los enanos son maestros herreros indomables y guerreros leales.',
+    traits: ['Visión en la oscuridad (18 m)', 'Resistencia enana (veneno)', 'Afinidad con la piedra', 'Competencia en herrería']
+  },
+  {
+    id: 'halbling', name: 'Mediano', icon: '🍀', tag: 'Ágil y afortunado',
+    bonusText: '+2 DES, +1 CAR',
+    bonuses: { STR:0, DEX:2, CON:0, INT:0, WIS:0, CHA:1 },
+    speed: '7,5 m',
+    desc: 'Pequeños, alegres y bendecidos con una suerte increíble: los medianos pasan desapercibidos hasta que ya es demasiado tarde.',
+    traits: ['Afortunado (repetir 1s)', 'Valiente (contra el miedo)', 'Agilidad de mediano', 'Sigilo natural']
+  },
+  {
+    id: 'ork', name: 'Semiorco', icon: '👹', tag: 'Salvaje e implacable',
+    bonusText: '+2 FUE, +1 CON',
+    bonuses: { STR:2, DEX:0, CON:1, INT:0, WIS:0, CHA:0 },
+    speed: '9 m',
+    desc: 'Marcados por la sangre de ambos mundos, los semiorcos poseen una fuerza bruta y una resistencia sin igual.',
+    traits: ['Visión en la oscuridad (18 m)', 'Aguante incansable (1 PG en vez de 0)', 'Ataques salvajes', 'Amenazador']
+  },
+  {
+    id: 'tiefling', name: 'Tiefling', icon: '😈', tag: 'Herencia infernal',
+    bonusText: '+2 CAR, +1 INT',
+    bonuses: { STR:0, DEX:0, CON:0, INT:1, WIS:0, CHA:2 },
+    speed: '9 m',
+    desc: 'Portadores de una antigua maldición infernal: temidos por muchos, pero dotados de magia oscura y un carisma magnético.',
+    traits: ['Visión en la oscuridad (18 m)', 'Resistencia infernal (fuego)', 'Legado infernal (Taumaturgia)', 'Presencia sombría']
+  }
+];
+
+const CLASSES = [
+  {
+    id: 'krieger', name: 'Guerrero', icon: '⚔️', tag: 'Maestro de armas y tácticas',
+    hitDie: 10, baseAC: 16, skillCount: 3,
+    desc: 'Entrenado en todas las armas y armaduras, el guerrero domina el campo de batalla con disciplina y fuerza.',
+    traits: ['Estilo de combate', 'Tomar aliento (1d10+1 PG)', 'Competencia con todas las armaduras']
+  },
+  {
+    id: 'magier', name: 'Mago', icon: '🔮', tag: 'Erudito de las artes arcanas',
+    hitDie: 6, baseAC: 11, skillCount: 4,
+    desc: 'A través de años de estudio, el mago doblega las leyes de la realidad con fórmulas arcanas.',
+    traits: ['Lanzamiento de conjuros (INT)', 'Recuperación arcana', 'Libro de conjuros (6 trucos)']
+  },
+  {
+    id: 'schurke', name: 'Pícaro', icon: '🗡️', tag: 'Sombra en la noche',
+    hitDie: 8, baseAC: 13, skillCount: 5,
+    desc: 'Rápido, astuto y letal desde las sombras: el pícaro golpea donde más duele y desaparece sin dejar rastro.',
+    traits: ['Ataque furtivo (+1d6)', 'Jerga de ladrones', 'Pericia (bono doble)', 'Astucia']
+  },
+  {
+    id: 'kleriker', name: 'Clérigo', icon: '✝️', tag: 'Portador de la luz divina',
+    hitDie: 8, baseAC: 15, skillCount: 3,
+    desc: 'Enviado por una deidad, el clérigo canaliza milagros divinos para curar aliados y destruir el mal.',
+    traits: ['Magia divina (SAB)', 'Dominio divino', 'Expulsar muertos vivientes', 'Sanación']
+  },
+  {
+    id: 'waldlaeufer', name: 'Explorador', icon: '🏹', tag: 'Cazador de las tierras salvajes',
+    hitDie: 10, baseAC: 14, skillCount: 4,
+    desc: 'En casa en los bosques más profundos y las montañas más altas, el explorador rastrea a cualquier presa a lo largo de kilómetros.',
+    traits: ['Enemigo predilecto', 'Explorador nato', 'Combate a distancia y con dos armas']
+  },
+  {
+    id: 'barde', name: 'Bardo', icon: '🎵', tag: 'Tejedor de palabras y magia',
+    hitDie: 8, baseAC: 12, skillCount: 5,
+    desc: 'Con música, ingenio y magia, el bardo inspira a sus compañeros hacia hazañas sobrehumanas.',
+    traits: ['Inspiración bárdica (d6)', 'Lanzamiento de conjuros (CAR)', 'Aprendiz de mucho', 'Encanto']
+  }
+];
+
+const ATTRS = [
+  { key: 'STR', abbr: 'FUE', name: 'Fuerza' },
+  { key: 'DEX', abbr: 'DES', name: 'Destreza' },
+  { key: 'CON', abbr: 'CON', name: 'Constitución' },
+  { key: 'INT', abbr: 'INT', name: 'Inteligencia' },
+  { key: 'WIS', abbr: 'SAB', name: 'Sabiduría' },
+  { key: 'CHA', abbr: 'CAR', name: 'Carisma' }
+];
+
+const SKILLS = [
+  { name: 'Acrobacias', attr: 'DEX' },
+  { name: 'Trato con Animales', attr: 'WIS' },
+  { name: 'Conocimiento Arcano', attr: 'INT' },
+  { name: 'Atletismo', attr: 'STR' },
+  { name: 'Engaño', attr: 'CHA' },
+  { name: 'Historia', attr: 'INT' },
+  { name: 'Perspicacia', attr: 'WIS' },
+  { name: 'Intimidación', attr: 'CHA' },
+  { name: 'Investigación', attr: 'INT' },
+  { name: 'Medicina', attr: 'WIS' },
+  { name: 'Naturaleza', attr: 'INT' },
+  { name: 'Percepción', attr: 'WIS' },
+  { name: 'Interpretación', attr: 'CHA' },
+  { name: 'Persuasión', attr: 'CHA' },
+  { name: 'Religión', attr: 'INT' },
+  { name: 'Juego de Manos', attr: 'DEX' },
+  { name: 'Sigilo', attr: 'DEX' },
+  { name: 'Supervivencia', attr: 'WIS' }
+];
+
+const EQUIPMENT = [
+  { id: 'langschwert', name: 'Espada larga', icon: '🗡️', stat: '1d8 Cortante' },
+  { id: 'zweihaender', name: 'Mandoble', icon: '⚔️', stat: '2d6 Cortante' },
+  { id: 'kurzbogen', name: 'Arco corto y carcaj', icon: '🏹', stat: '1d6 Perforante' },
+  { id: 'dolche', name: 'Dagas gemelas', icon: '🔪', stat: '1d4 Perforante · Sutil' },
+  { id: 'zauberstab', name: 'Bastón arcano', icon: '🪄', stat: 'Foco mágico · 1d6' },
+  { id: 'streitkolben', name: 'Maza y escudo', icon: '🛡️', stat: '1d6 Contundente · +2 CA' },
+  { id: 'kettenhemd', name: 'Cota de mallas', icon: '🥋', stat: 'CA base 16 · Pesada' },
+  { id: 'lederruestung', name: 'Armadura de cuero', icon: '🧥', stat: 'CA 11 + DES · Ligera' },
+  { id: 'heiltraenke', name: '2x Poción de curación', icon: '🧪', stat: 'Cura 2d4+2 PG' },
+  { id: 'diebeswerkzeug', name: 'Herramientas de ladrón', icon: '🗝️', stat: 'Abrir cerraduras' },
+  { id: 'zauberbuch', name: 'Grimorio y tinta', icon: '📖', stat: '6 conjuros de nivel 1' },
+  { id: 'abenteuerpaket', name: 'Paquete de aventurero', icon: '🎒', stat: 'Cuerda, antorchas, raciones' }
+];
+
+const ALIGNMENTS = [
+  'Legal Bueno', 'Neutral Bueno', 'Caótico Bueno',
+  'Legal Neutral', 'Neutral Auténtico', 'Caótico Neutral',
+  'Legal Malvado', 'Neutral Malvado', 'Caótico Malvado'
+];
+
+const RANDOM_NAMES = {
+  mensch: ['Aldric de Ceniza', 'Seraphina Valen', 'Gareth Espadaférrea', 'Elena Escudoluz', 'Marcus Dorn'],
+  elf: ['Aelindor Susurroestelar', 'Sylvara Hojaumbría', 'Thalion Cantoalbo', 'Miriel Vientolunar'],
+  zwerg: ['Thorin Barbaferro', 'Brunhilda Martillopiedra', 'Dwalin Puñodeoro', 'Hilda Escudofragor'],
+  halbling: ['Pippin Colinaalegre', 'Rosie Piedraligera', 'Milo Pieveloz', 'Tilly Bolsón'],
+  ork: ['Grashnak Colmillo', 'Urzoga Puñohierro', 'Korgath Aullatormentas', 'Shara Dientefilo'],
+  tiefling: ['Morthos Sombrallama', 'Lilith Ascua', 'Zariel Susurronocturno', 'Vespera Cenizacoral']
+};
+
+const POINT_COST = { 8:0, 9:1, 10:2, 11:3, 12:4, 13:5, 14:7, 15:9 };
+
+let state = {
+  step: 0,
+  race: RACES[0],
+  cls: CLASSES[0],
+  baseAttrs: { STR:10, DEX:10, CON:10, INT:10, WIS:10, CHA:10 },
+  skills: [],
+  equip: ['langschwert', 'lederruestung', 'abenteuerpaket'],
+  alignment: 'Legal Neutral'
+};
+
+function mod(val) {
+  return Math.floor((val - 10) / 2);
+}
+function fmtMod(m) {
+  return m >= 0 ? `+${m}` : `${m}`;
+}
+function totalAttr(key) {
+  return state.baseAttrs[key] + (state.race.bonuses[key] || 0);
+}
+function pointsSpent() {
+  return Object.values(state.baseAttrs).reduce((s, v) => s + (POINT_COST[v] ?? 0), 0);
+}
+
+// RENDER RACES
+function renderRaces() {
+  const grid = document.getElementById('raceGrid');
+  grid.innerHTML = RACES.map(r => `
+    <div class="choice-card ${state.race.id === r.id ? 'selected' : ''}" onclick="selectRace('${r.id}')">
+      <span class="choice-icon">${r.icon}</span>
+      <div class="choice-name">${r.name}</div>
+      <div class="choice-tag">${r.tag}</div>
+      <div class="choice-bonus">${r.bonusText}</div>
+    </div>
+  `).join('');
+  const r = state.race;
+  document.getElementById('raceDetail').innerHTML = `
+    <strong>${r.icon} ${r.name}</strong> — Velocidad: ${r.speed}<br>
+    <span style="color:var(--text-muted)">${r.desc}</span>
+    <div class="trait-pills">${r.traits.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+  `;
+}
+
+function selectRace(id) {
+  state.race = RACES.find(r => r.id === id);
+  renderRaces();
+  renderAttrs();
+  updateSheet();
+}
+
+// RENDER CLASSES
+function renderClasses() {
+  const grid = document.getElementById('classGrid');
+  grid.innerHTML = CLASSES.map(c => `
+    <div class="choice-card ${state.cls.id === c.id ? 'selected' : ''}" onclick="selectClass('${c.id}')">
+      <span class="choice-icon">${c.icon}</span>
+      <div class="choice-name">${c.name}</div>
+      <div class="choice-tag">${c.tag}</div>
+      <div class="choice-bonus">PG: 1d${c.hitDie} · ${c.skillCount} Habilidades</div>
+    </div>
+  `).join('');
+  const c = state.cls;
+  document.getElementById('classDetail').innerHTML = `
+    <strong>${c.icon} ${c.name}</strong> — Dado de Golpe: d${c.hitDie} · Habilidades elegibles: ${c.skillCount}<br>
+    <span style="color:var(--text-muted)">${c.desc}</span>
+    <div class="trait-pills">${c.traits.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+  `;
+}
+
+function selectClass(id) {
+  state.cls = CLASSES.find(c => c.id === id);
+  if (state.skills.length > state.cls.skillCount) {
+    state.skills = state.skills.slice(0, state.cls.skillCount);
+  }
+  renderClasses();
+  renderSkills();
+  updateSheet();
+}
+
+// RENDER ATTRIBUTES
+function renderAttrs() {
+  const left = 27 - pointsSpent();
+  document.getElementById('pointsLeft').textContent = left;
+  document.getElementById('pointsLeft').style.color = left < 0 ? '#eb5757' : 'var(--gold)';
+
+  document.getElementById('attrGrid').innerHTML = ATTRS.map(a => {
+    const base = state.baseAttrs[a.key];
+    const racial = state.race.bonuses[a.key] || 0;
+    const tot = base + racial;
+    const m = mod(tot);
+    const mClass = m > 0 ? 'pos' : m < 0 ? 'neg' : 'zero';
+    const nextCost = POINT_COST[base + 1] !== undefined ? POINT_COST[base + 1] - POINT_COST[base] : 99;
+    const canInc = base < 15 && left >= nextCost;
+    const canDec = base > 8;
+    return `
+      <div class="attr-box">
+        <div class="attr-abbr">${a.abbr}</div>
+        <div class="attr-name">${a.name}</div>
+        <div class="attr-controls">
+          <button class="attr-btn" onclick="changeAttr('${a.key}', -1)" ${canDec ? '' : 'disabled'}>−</button>
+          <div class="attr-val">${tot}</div>
+          <button class="attr-btn" onclick="changeAttr('${a.key}', 1)" ${canInc ? '' : 'disabled'}>+</button>
+        </div>
+        <span class="attr-mod ${mClass}">${fmtMod(m)}</span>
+        <div class="attr-racial">${racial > 0 ? `Base ${base} + ${racial} Pueblo` : `Base ${base}`}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function changeAttr(key, delta) {
+  const next = state.baseAttrs[key] + delta;
+  if (next < 8 || next > 15) return;
+  state.baseAttrs[key] = next;
+  renderAttrs();
+  renderSkills();
+  updateSheet();
+}
+
+function resetAttributes() {
+  ATTRS.forEach(a => state.baseAttrs[a.key] = 10);
+  renderAttrs(); renderSkills(); updateSheet();
+}
+
+function standardArray() {
+  const vals = [15, 14, 13, 12, 10, 8];
+  const order = {
+    krieger: ['STR','CON','DEX','WIS','CHA','INT'],
+    magier: ['INT','DEX','CON','WIS','CHA','STR'],
+    schurke: ['DEX','CHA','INT','CON','WIS','STR'],
+    kleriker: ['WIS','CON','STR','CHA','DEX','INT'],
+    waldlaeufer: ['DEX','WIS','CON','STR','INT','CHA'],
+    barde: ['CHA','DEX','CON','WIS','INT','STR']
+  }[state.cls.id] || ['STR','DEX','CON','INT','WIS','CHA'];
+  order.forEach((k, i) => state.baseAttrs[k] = vals[i]);
+  renderAttrs(); renderSkills(); updateSheet();
+}
+
+function rollAttributes() {
+  ATTRS.forEach(a => {
+    const rolls = Array.from({length:4}, () => Math.ceil(Math.random()*6)).sort((x,y)=>y-x);
+    const sum = rolls[0] + rolls[1] + rolls[2];
+    state.baseAttrs[a.key] = Math.min(15, Math.max(8, sum));
+  });
+  renderAttrs(); renderSkills(); updateSheet();
+}
+
+// RENDER SKILLS
+function renderSkills() {
+  const max = state.cls.skillCount;
+  document.getElementById('maxSkillsLabel').textContent = max;
+  document.getElementById('chosenSkillsCount').textContent = state.skills.length;
+
+  document.getElementById('skillsGrid').innerHTML = SKILLS.map(s => {
+    const prof = state.skills.includes(s.name);
+    const bonus = mod(totalAttr(s.attr)) + (prof ? 2 : 0);
+    const abbr = ATTRS.find(a => a.key === s.attr)?.abbr || s.attr;
+    return `
+      <div class="skill-item ${prof ? 'proficient' : ''}" onclick="toggleSkill('${s.name}')">
+        <div class="skill-left">
+          <div class="skill-dot"></div>
+          <div>
+            <div class="skill-title">${s.name}</div>
+            <div class="skill-attr">${abbr}</div>
+          </div>
+        </div>
+        <div class="skill-bonus">${fmtMod(bonus)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleSkill(name) {
+  const idx = state.skills.indexOf(name);
+  if (idx >= 0) {
+    state.skills.splice(idx, 1);
+  } else {
+    if (state.skills.length >= state.cls.skillCount) return;
+    state.skills.push(name);
+  }
+  renderSkills();
+  updateSheet();
+}
+
+// RENDER EQUIPMENT
+function renderEquip() {
+  document.getElementById('equipGrid').innerHTML = EQUIPMENT.map(e => {
+    const eq = state.equip.includes(e.id);
+    return `
+      <div class="equip-item ${eq ? 'equipped' : ''}" onclick="toggleEquip('${e.id}')">
+        <span class="equip-icon">${e.icon}</span>
+        <div class="equip-info">
+          <div class="equip-name">${e.name}</div>
+          <div class="equip-stat">${e.stat}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleEquip(id) {
+  const idx = state.equip.indexOf(id);
+  if (idx >= 0) state.equip.splice(idx, 1);
+  else if (state.equip.length < 5) state.equip.push(id);
+  renderEquip();
+  updateSheet();
+}
+
+// RENDER ALIGNMENTS
+function renderAlignments() {
+  document.getElementById('alignGrid').innerHTML = ALIGNMENTS.map(a => `
+    <button class="align-btn ${state.alignment === a ? 'selected' : ''}" onclick="selectAlign('${a}')">${a}</button>
+  `).join('');
+}
+
+function selectAlign(a) {
+  state.alignment = a;
+  renderAlignments();
+  updateSheet();
+}
+
+// UPDATE SIDEBAR SHEET & EXPORT
+function updateSheet() {
+  const name = document.getElementById('heroName')?.value.trim() || 'Héroe sin Nombre';
+  const bg = document.getElementById('heroBg')?.value || 'Soldado';
+  const appearance = document.getElementById('heroAppearance')?.value.trim() || '';
+  const motto = document.getElementById('heroMotto')?.value.trim() || '';
+  const story = document.getElementById('heroStory')?.value.trim() || '';
+
+  const conMod = mod(totalAttr('CON'));
+  const dexMod = mod(totalAttr('DEX'));
+  const hp = Math.max(1, state.cls.hitDie + conMod);
+  let ac = 10 + dexMod;
+  if (state.equip.includes('kettenhemd')) ac = 16;
+  else if (state.equip.includes('lederruestung')) ac = 11 + dexMod;
+  else ac = Math.max(ac, state.cls.baseAC - 2 + dexMod);
+  if (state.equip.includes('streitkolben')) ac += 2;
+
+  document.getElementById('sheetAvatar').textContent = state.cls.icon;
+  document.getElementById('sheetName').textContent = name;
+  document.getElementById('sheetSub').textContent = `${state.race.name} · ${state.cls.name} · Nivel 1`;
+  document.getElementById('sheetHP').textContent = hp;
+  document.getElementById('sheetAC').textContent = ac;
+  document.getElementById('sheetInit').textContent = fmtMod(dexMod);
+
+  document.getElementById('sheetAttrs').innerHTML = ATTRS.map(a => {
+    const t = totalAttr(a.key);
+    return `
+      <div class="mini-attr">
+        <div class="mini-attr-lbl">${a.abbr}</div>
+        <div class="mini-attr-val">${t}</div>
+        <div class="mini-attr-mod">${fmtMod(mod(t))}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('sheetMeta').innerHTML = `<span>${state.alignment}</span> · <span>${bg}</span>`;
+
+  const allTraits = [...state.race.traits.slice(0,2), ...state.cls.traits.slice(0,2)];
+  document.getElementById('sheetTraits').innerHTML = allTraits.map(t => `• <span>${t}</span>`).join('<br>');
+
+  document.getElementById('sheetSkills').innerHTML = state.skills.length
+    ? state.skills.map(s => {
+        const sk = SKILLS.find(x => x.name === s);
+        const b = mod(totalAttr(sk.attr)) + 2;
+        return `• <span>${s}</span> (${fmtMod(b)})`;
+      }).join('<br>')
+    : '<span style="color:var(--text-dim)">Ninguna elegida aún</span>';
+
+  const eqObjs = state.equip.map(id => EQUIPMENT.find(e => e.id === id)).filter(Boolean);
+  document.getElementById('sheetEquip').innerHTML = eqObjs.length
+    ? eqObjs.map(e => `${e.icon} <span>${e.name}</span>`).join('<br>')
+    : '<span style="color:var(--text-dim)">Ninguno elegido aún</span>';
+
+  // Export Text
+  const attrLine = ATTRS.map(a => `${a.abbr}: ${totalAttr(a.key)} (${fmtMod(mod(totalAttr(a.key)))})`).join('  |  ');
+  const exportText =
+`══════════════════════════════════════════
+  ⚔  ${name.toUpperCase()}  ⚔
+  ${state.race.name} · ${state.cls.name} (Nivel 1)
+  ${state.alignment} · Trasfondo: ${bg}
+══════════════════════════════════════════
+
+VALORES DE COMBATE
+  Puntos de Golpe (PG): ${hp}   |   Clase de Armadura (CA): ${ac}   |   Iniciativa: ${fmtMod(dexMod)}   |   Velocidad: ${state.race.speed}
+
+ATRIBUTOS
+  ${attrLine}
+
+RASGOS RACIALES (${state.race.name})
+  ${state.race.traits.map(t => '• ' + t).join('\n  ')}
+
+RASGOS DE CLASE (${state.cls.name})
+  ${state.cls.traits.map(t => '• ' + t).join('\n  ')}
+
+HABILIDADES COMPETENTES (+2)
+  ${state.skills.length ? state.skills.map(s => {
+    const sk = SKILLS.find(x => x.name === s);
+    return `• ${s} (${fmtMod(mod(totalAttr(sk.attr)) + 2)})`;
+  }).join('\n  ') : '• Ninguna'}
+
+EQUIPO
+  ${eqObjs.length ? eqObjs.map(e => `• ${e.name} (${e.stat})`).join('\n  ') : '• Ninguno'}
+${appearance ? `\nAPARIENCIA\n  ${appearance}` : ''}${motto ? `\n\nLEMA\n  "${motto}"` : ''}${story ? `\n\nHISTORIA\n  ${story}` : ''}
+══════════════════════════════════════════`;
+
+  const box = document.getElementById('exportBox');
+  if (box) box.textContent = exportText;
+}
+
+function randomName() {
+  const list = RANDOM_NAMES[state.race.id] || RANDOM_NAMES.mensch;
+  document.getElementById('heroName').value = list[Math.floor(Math.random() * list.length)];
+  updateSheet();
+}
+
+function randomizeAll() {
+  state.race = RACES[Math.floor(Math.random() * RACES.length)];
+  state.cls = CLASSES[Math.floor(Math.random() * CLASSES.length)];
+  standardArray();
+  const shuffled = [...SKILLS].sort(() => Math.random() - 0.5);
+  state.skills = shuffled.slice(0, state.cls.skillCount).map(s => s.name);
+  const shEq = [...EQUIPMENT].sort(() => Math.random() - 0.5);
+  state.equip = shEq.slice(0, 3).map(e => e.id);
+  state.alignment = ALIGNMENTS[Math.floor(Math.random() * ALIGNMENTS.length)];
+  const bgs = ['Soldado','Erudito','Noble','Bribón','Erudito Errante','Acólito','Forastero','Artesano'];
+  document.getElementById('heroBg').value = bgs[Math.floor(Math.random() * bgs.length)];
+  randomName();
+  renderRaces(); renderClasses(); renderAttrs(); renderSkills(); renderEquip(); renderAlignments();
+  updateSheet();
+}
+
+function goStep(n) {
+  state.step = n;
+  document.querySelectorAll('.step-section').forEach((el, i) => {
+    el.classList.toggle('active', i === n);
+  });
+  document.querySelectorAll('.step-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === n);
+    btn.classList.toggle('done', i < n);
+  });
+  updateSheet();
+}
+
+function copySheet() {
+  const text = document.getElementById('exportBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById('copyToast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  });
+}
+
+function downloadSheet() {
+  const text = document.getElementById('exportBox').textContent;
+  const name = (document.getElementById('heroName').value.trim() || 'Heroe').replace(/\s+/g, '_');
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name}_Hoja_de_Personaje.txt`;
+  a.click();
+}
+
+// INIT
+renderRaces();
+renderClasses();
+renderAttrs();
+renderSkills();
+renderEquip();
+renderAlignments();
+updateSheet();
+</script>
+</body>
+</html>
