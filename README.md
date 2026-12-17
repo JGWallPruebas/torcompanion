@@ -1,108 +1,108 @@
 # Heldenschmiede
 
-**Charaktergenerator und Spieltisch für *Der Eine Ring*, 2. Edition – auf Deutsch, kostenlos, offline.**
+**Generador de personajes y mesa de juego para *Der Eine Ring*, 2.ª edición: en alemán, gratuito, sin conexión.**
 
-👉 **App öffnen:** https://mathrud.github.io/heldenschmiede/
-👉 **Spielleiter-App:** https://mathrud.github.io/heldenschmiede/spielleiter.html
-👉 **Streicher-App (Solo):** https://mathrud.github.io/heldenschmiede/streicher.html
+👉 **Abrir la app:** https://mathrud.github.io/heldenschmiede/
+👉 **App del Director de juego:** https://mathrud.github.io/heldenschmiede/spielleiter.html
+👉 **App del Rastreador (en solitario):** https://mathrud.github.io/heldenschmiede/streicher.html
 
-Die Heldenschmiede läuft im Browser und lässt sich auf Android, iPhone/iPad, Mac, Windows und Linux wie eine App installieren. Danach funktioniert sie auch ohne Internet.
+La Heldenschmiede funciona en el navegador y se puede instalar como una app en Android, iPhone/iPad, Mac, Windows y Linux. Después, también funciona sin Internet.
 
-## Funktionen
+## Funciones
 
-**Generator**
-- Schritt für Schritt nach dem deutschen Grundregelwerk – oder ein Klick, und der ganze Held ist ausgewürfelt
-- Kulturen aus dem Grundregelwerk (inkl. Hobbits aus Bree) sowie Hochelben aus Bruchtal und Zwerge aus Nogrod und Belegost
-- Spielmodi: Standard, One-Shot (SG 18) und Streicher-Modus (Solo) inkl. Gönner und erstem Auftrag
-- Charakterbogen als PDF – laufende Werte bleiben frei für den Bleistift; Seite 2 erklärt Gaben, Merkmale, Belohnungen und Vorteile
-- Spieler-Übersicht, Spielleiter-Übersicht und Streicher-Blatt als PDF
+**Generador**
+- Paso a paso según el reglamento básico alemán, o con un clic, y el héroe completo queda tirado al azar
+- Culturas del reglamento básico (incluidos los hobbits de Bree), además de los Altos Elfos de Rivendel y los Enanos de Nogrod y Belegost
+- Modos de juego: Estándar, One-Shot (DC 18) y modo Rastreador (en solitario), incluidos Mecenas y la primera misión
+- Hoja de personaje en PDF: los valores actuales quedan libres para escribir a lápiz; la página 2 explica dones, rasgos, recompensas y ventajas
+- Resumen para jugadores, resumen para el Director de juego y hoja del Rastreador en PDF
 
-**Spielmodus**
-- Fertigkeiten, Angriffe, SCHUTZ-Würfe und Schattenproben direkt auf dem Blatt würfeln
-- Ausdauer, Hoffnung, Schatten, Erschöpfung, Wunden, Gefährtenpunkte und Makel mitführen
-- Szenen Reise, Kampf und Beratung mit den passenden Werkzeugen
-- Erfahrung und Gefährtenphase inkl. Julfest
-- Chronik der Abenteuer, als PDF exportierbar
-- Im Streicher-Modus führen Reise, Kampf und Beratung Schritt für Schritt durch den Ablauf – du bist Spieler und Spielleiter zugleich
-- Im Streicher-Modus zusätzlich: Antwort-Tabelle, Saurons Blick, Gegner, Reiseereignisse, Beratungszähler
-- Streicher-Tabellen zum Würfeln: Wissen-Tabelle (Aktion, Aspekt, Fokus), Enthüllungen und Ereignis-Details – auch zum Nachschlagen im Streicher-Blatt. Das Streicher-Heft selbst ersetzt das nicht
-- Held per QR-Code oder Link an den Spielleiter geben
-- Geschlecht männlich, weiblich oder divers (dann alle Namen des Volkes zur Auswahl)
-- Kurze Würfelanimation (abschaltbar, Antippen überspringt) – Rune und Auge leuchten beim Landen auf
+**Modo de juego**
+- Tirar habilidades, ataques, tiradas de PROTECCIÓN y pruebas de Sombra directamente en la hoja
+- Llevar el control de Resistencia, Esperanza, Sombra, Cansancio, Heridas, Puntos de Compañía y Defectos
+- Escenas de Viaje, Combate y Consejo con las herramientas adecuadas
+- Experiencia y fase de Compañía, incluida la Fiesta de Yule
+- Crónica de las aventuras, exportable en PDF
+- En el modo Rastreador, Viaje, Combate y Consejo guían paso a paso por el desarrollo: eres jugador y Director de juego a la vez
+- En el modo Rastreador, además: tabla de respuestas, la Mirada de Sauron, enemigos, sucesos de viaje y contadores de consejo
+- Tablas del Rastreador para tirar: tabla de Saber (Acción, Aspecto, Foco), Revelaciones y detalles de sucesos, también para consultar en la hoja del Rastreador. El propio libreto del Rastreador no se sustituye por esto
+- Entregar el héroe al Director de juego mediante código QR o enlace
+- Sexo masculino, femenino o diverso (en ese caso, se pueden elegir todos los nombres del pueblo)
+- Breve animación de dados (desactivable; al tocar se omite): la runa y el ojo se iluminan al caer
 
-**Karte von Mittelerde** (in beiden Apps)
-- Fan-Karte mit Hexfeldern und Gebieten, stufenlos zoombar, auch offline
-- Reiseweg planen: Start und Ziel antippen, der Weg wird über passierbares Gelände berechnet – mit Hexfeldern je Gebiet
-- Eigene Markierungen mit Notizen: Gemeinschaft, Zufluchten, Orte, Personen, Gefahren
-- Fahne der Gemeinschaft mit einem Tipp auf 🚩 setzen oder versetzen
-- Spieler: Im Streicher-Modus wandert der Weg direkt in die Reise
-- Spielleiter: Landmarken, Figuren, Abenteuer und Begegnungen auf die Karte setzen und von dort öffnen; Gefährliche Stellen mit Gefahrenstufe markieren; die Reise läuft auf der Karte mit – die Fahne zieht weiter, das Gebiet für den Ereigniswurf stellt sich selbst ein, an Gefährlichen Stellen hält die Gemeinschaft an; bereiste Wege bleiben eingezeichnet
-- Spielleiter: Fundstellen aus den Büchern als zuschaltbare Ebene – Landmarken und Orte aus Grundregelwerk, Ruinen des Verlorenen Reiches und Tales from the Lone-lands, nur mit Name, Buch und Seite (keine Buchtexte). Schalter: Landmarken, Nur Orte (spoilerfrei zum Zeigen) oder beides. Je Fundstelle: Gebiet, Entfernung von der Fahne, was ihr dort erlebt habt, eigene Notiz und „Als Reiseziel planen“
+**Mapa de la Tierra Media** (en ambas apps)
+- Mapa de fans con casillas hexagonales y regiones, zoom continuo, también sin conexión
+- Planificar la ruta: tocar inicio y destino; el camino se calcula sobre terreno transitable, con casillas hexagonales por región
+- Marcadores propios con notas: Comunidad, Refugios, Lugares, Personajes, Peligros
+- Colocar o mover la Bandera de la Comunidad con un toque en 🚩
+- Jugadores: en el modo Rastreador, la ruta pasa directamente al Viaje
+- Director de juego: colocar hitos, figuras, aventuras y encuentros en el mapa y abrirlos desde allí; marcar los Lugares peligrosos con nivel de peligro; el viaje avanza en el mapa: la bandera se desplaza, la región para la tirada de suceso se ajusta sola y, en los Lugares peligrosos, la Comunidad se detiene; los caminos recorridos quedan trazados
+- Director de juego: hallazgos de los libros como capa activable (hitos y lugares del reglamento básico, Ruinas del Reino Perdido y *Tales from the Lone-lands*), solo con nombre, libro y página (sin textos de los libros). Interruptor: Hitos, Solo lugares (sin spoilers para mostrar) o ambos. Por hallazgo: región, distancia desde la bandera, lo que habéis vivido allí, nota propia y «Planear como destino»
 
-**Streicher-App** (`streicher.html`) – für das Solospiel im Streicher-Modus
-- Gleicher Charaktergenerator, Streicher-Modus fest eingestellt; Held aus der Heldenschmiede übernehmen oder per Datei laden
-- Gespielt wird in einem Reisetagebuch: frei schreiben, Kapitel anlegen, Ort und Zeit notieren
-- Unten die Werkzeuge: Würfeln, Fragen (Antwort- und Wissen-Tabelle), Reise, Kampf, Beratung, Rast, Gefährtenphase, Karte – sie öffnen sich über dem Journal
-- Ergebnisse landen als kleine Textbausteine im Journal, in der Ich-Form und jederzeit umschreibbar: die Reise mit ihren Ereignissen und einer Bleistiftskizze des Weges, Kämpfe, Beratungen, Wunden, Enthüllungen
-- Darunter jeweils das Würfelprotokoll: jede Marschprobe, jede Kampfrunde, Auge und Gandalf-Rune hervorgehoben
-- Das ganze Journal als Buch drucken oder als PDF speichern (A5, Titelseite, ein Kapitel je Seite)
-- Moria-Modus (für „Moria – Durch die Tore von Durin“): Schalter „Moria“ oben, dann wechselt die Werkzeugleiste. Mit oder ohne Zwergengruppe – auch für kurze Besuche in Moria
-- Mit Gruppe: Gemeinsame Berufung, Bereitschaft und Veranlagungen, bis zu zwölf Verbündete mit Gaben, Eigenarten, Verletzungen und Erschöpfung, Rast und Erstversorgung
-- Unternehmung Schritt für Schritt (mit Abbrechen), Reise in Moria mit Marschproben und Reiseereignissen, Schlacht, Gefährtenphase in Balins Lager
-- Hilfen: Enthüllungen, Kammern, Orkbanden, Wasserstellen, Glück und Unglück – kurze Stichworte mit Seitenzahl, das Buch wird vorausgesetzt
-- Alles Wichtige landet im Journal; im Moria-Modus ein kälteres, dunkles Farbschema (abschaltbar)
+**App del Rastreador** (`streicher.html`): para el juego en solitario en modo Rastreador
+- Mismo generador de personajes, modo Rastreador fijado; tomar el héroe de la Heldenschmiede o cargarlo desde un archivo
+- Se juega en un diario de viaje: escribir libremente, crear capítulos, anotar lugar y tiempo
+- Abajo, las herramientas: tirar dados, preguntar (tablas de Respuesta y de Saber), Viaje, Combate, Consejo, Descanso, Fase de Compañía, Mapa; se abren sobre el diario
+- Los resultados se añaden al diario como pequeños bloques de texto, en primera persona y siempre editables: el viaje con sus sucesos y un boceto a lápiz de la ruta, combates, consejos, heridas, revelaciones
+- Debajo, en cada caso, el registro de tiradas: cada prueba de marcha, cada ronda de combate, con el ojo y la runa de Gandalf destacados
+- El diario completo se puede imprimir como libro o guardar como PDF (A5, portada, un capítulo por página)
+- Modo Moria (para *Moria – Durch die Tore von Durin*): interruptor «Moria» arriba; la barra de herramientas cambia. Con o sin grupo de enanos, también para breves visitas a Moria
+- Con grupo: Vocación común, Disposición y Predisposiciones, hasta doce aliados con dones, peculiaridades, heridas y cansancio, descanso y primeros auxilios
+- Aventura paso a paso (con opción de cancelar), viaje por Moria con pruebas de marcha y sucesos, batalla, fase de Compañía en el campamento de Balin
+- Ayudas: revelaciones, cámaras, bandas de orcos, fuentes de agua, suerte y desgracia; palabras clave breves con número de página, dando por supuesto que se tiene el libro
+- Todo lo importante va al diario; en modo Moria, un esquema de colores más frío y oscuro (desactivable)
 
-**Spielleiter-App** (`spielleiter.html`)
-- Gemeinschaft im Blick: Ausdauer, Hoffnung, Schatten, Erschöpfung, Wunden, Parade aller Helden
-- Saurons Blick: Startwert aus der Gruppe, Zähler für Augen, Schatten und Magie, Jagdschwelle nach Gebiet (folgt der laufenden Reise), Enthüllung mit Ideen und Journal-Eintrag; dazu die Gemeinschaftspunkte
-- Fertigkeit nachschlagen: Wer kann was, mit welchem Schwierigkeitsgrad – und wie hoch ist die Erfolgschance in Prozent (mit bevorzugten Fertigkeiten, Erschöpfung und Verzweiflung)?
-- Begegnungen aus den Widersachern des Grundregelwerks zusammenstellen und speichern
-- Eigene Widersacher mit eigenen Werten, Waffen und Fähigkeiten – auch aus einer Vorlage, mit einer Figur verknüpfbar
-- Reise als Ablauf: Aufgaben verteilen, Marschproben, Ereignisse mit Ziel und Folgen, Reiseerschöpfung bei der Ankunft – dazu ein Ideengenerator für Reiseereignisse
-- Beratung als Ablauf: Widerstand, Vorstellung mit Zeitlimit, Erfolge zählen, Ausgang
-- Kampf als Ablauf zum Durchklicken: Überraschung, Auftaktsalven, Nahkampfrunden, Kampfende – mit Gegnerwürfen gegen die Parade der Helden
-- Abenteuer vorbereiten nach Wann? Wo? Was? Warum? Wer? – mit verknüpften Figuren und Begegnungen
-- Orte: alle Schauplätze der Kampagne (Siedlung, Gasthaus, Ruine, Lager, Landmarke …), auch aus den Fundstellen der Bücher oder von eigenen Kartenpins; Unterorte, Suche, Stand (bekannt, besucht, erkundet) und Zuflucht. Jedem Ort lassen sich Figuren, Begegnungen, Rätsel und Horte zuordnen – im Abenteuer verknüpft man dann nur noch den Ort. Gerüchte lassen sich den Spielern groß zeigen
-- Landmarken bauen nach dem Aufbau des Regelwerks: Name, Gerücht und Altes Wissen, Hintergrund, Abbildung, Standorte, Ränke und Ungemach – mit Ideengenerator
-- Rätselfundus mit rund 60 gemeinfreien Rätseln (Symphosius, Exeter-Buch, Heidreks Rätsel, Volksrätsel) in freier deutscher Nachdichtung, Rätselspiel-Ansicht und eigene Rätsel
-- Kampagnenbuch als PDF: Titelseite, Inhaltsverzeichnis, Kapitel zu Gemeinschaft, Abenteuern, Landmarken, Figuren, Begegnungen und Rätseln – wahlweise ohne Lösungen und Geheimnisse für Spieler
-- Kampagnenzeit (Jahr und Jahreszeit) und ein Journal, in das sich Reisen, Ereignisse, Kämpfe, Beratungen und Begegnungen selbst eintragen – nach Spielabenden geordnet, auf der Karte als Chronik sichtbar und im Kampagnenbuch als eigenes Kapitel
-- Wetter zu jedem Reiseereignis (reine Stimmung) und Nachwirkungen als Inspiration: Was bleibt für den Helden, was für die Geschichte?
-- Hort-Generator nach den Regeln des Grundregelwerks: Schatzwert, Magische Schatzwürfe, Segnungen, Berühmte Waffen und Rüstungen mit Bann und Eigenschaften, Flüche und Kostbare Objekte – Effekte kurz zusammengefasst mit Seitenverweis. Horte behalten, besondere Fundstücke eintragen und Orten zuordnen
-- Generator für Nebenfiguren (Name, Beschäftigung, Merkmale, Auftreten, Wille) und ein Verzeichnis mit Ort, Beziehung, Zustand, Gönner, Beziehungen zwischen Figuren und Notizen
-- Fraktionen: Ziel, Mitglieder, Filter im Verzeichnis und optional Pläne mit Jahr und Stand (droht, eingetreten, verhindert)
+**App del Director de juego** (`spielleiter.html`)
+- La Comunidad a la vista: Resistencia, Esperanza, Sombra, Cansancio, Heridas, desfile de todos los héroes
+- Mirada de Sauron: valor inicial según el grupo, contadores de ojos, sombra y magia, umbral de caza por región (sigue al viaje en curso), revelación con ideas y entrada en el diario; además, los puntos de Comunidad
+- Consultar habilidades: quién puede qué, con qué dificultad, y cuál es la probabilidad de éxito en porcentaje (con habilidades preferidas, cansancio y desesperación)
+- Reunir encuentros a partir de los adversarios del reglamento básico y guardarlos
+- Adversarios propios con valores, armas y habilidades propios, también a partir de una plantilla, vinculables a un personaje
+- Viaje como secuencia: repartir tareas, pruebas de marcha, sucesos con objetivo y consecuencias, cansancio de viaje al llegar; además, un generador de ideas para sucesos de viaje
+- Consejo como secuencia: resistencia, presentación con límite de tiempo, contar éxitos, desenlace
+- Combate como secuencia para avanzar clic a clic: sorpresa, salvas iniciales, rondas de combate cuerpo a cuerpo, final del combate; con tiradas del enemigo contra la Parada de los héroes
+- Preparar aventuras según ¿Cuándo? ¿Dónde? ¿Qué? ¿Por qué? ¿Quién? con personajes y encuentros vinculados
+- Lugares: todos los escenarios de la campaña (asentamiento, posada, ruina, campamento, hito …), también a partir de los hallazgos de los libros o de los marcadores del mapa; subsitios, búsqueda, estado (conocido, visitado, explorado) y refugio. A cada lugar se le pueden asignar personajes, encuentros, acertijos y tesoros; en una aventura basta entonces con vincular el lugar. Los rumores se pueden mostrar a los jugadores en grande
+- Construir hitos según la estructura del reglamento: nombre, rumor y saber antiguo, trasfondo, ilustración, emplazamientos, intrigas y adversidades, con generador de ideas
+- Fondo de acertijos con unos 60 acertijos de dominio público (Symphosius, Libro de Exeter, Acertijos de Heidrek, acertijos populares) en una nueva versión poética alemana, vista de juego de acertijos y acertijos propios
+- Libro de campaña en PDF: portada, índice, capítulos sobre Comunidad, aventuras, hitos, personajes, encuentros y acertijos; a elegir, sin soluciones ni secretos para los jugadores
+- Tiempo de campaña (año y estación) y un diario en el que se registran automáticamente viajes, sucesos, combates, consejos y encuentros, ordenados por sesiones de juego, visibles en el mapa como crónica y como capítulo propio en el libro de campaña
+- Clima para cada suceso de viaje (solo ambientación) y consecuencias como inspiración: ¿qué queda para el héroe, qué para la historia?
+- Generador de tesoros según las reglas del reglamento básico: valor del tesoro, tiradas de tesoro mágico, bendiciones, armas y armaduras famosas con sus ataduras y propiedades, maldiciones y objetos preciosos; efectos resumidos brevemente con referencia de página. Guardar tesoros, registrar hallazgos especiales y asignarlos a lugares
+- Generador de personajes secundarios (nombre, ocupación, rasgos, apariencia, voluntad) y un registro con lugar, relación, estado, mecenas, vínculos entre personajes y notas
+- Facciones: objetivo, miembros, filtro en el registro y, opcionalmente, planes con año y estado (amenaza, ha ocurrido, impedido)
 
-## Installieren
+## Instalar
 
-| Gerät | So geht's |
+| Dispositivo | Cómo hacerlo |
 |---|---|
-| Android (Chrome) | Menü ⋮ → **App installieren** |
-| iPhone / iPad (Safari) | Teilen → **Zum Home-Bildschirm** |
-| Windows / Linux (Chrome, Edge) | Installieren-Symbol in der Adressleiste |
-| Mac | Chrome/Edge wie oben – oder Safari: Ablage → **Zum Dock hinzufügen** |
+| Android (Chrome) | Menú ⋮ → **Instalar app** |
+| iPhone / iPad (Safari) | Compartir → **Añadir a pantalla de inicio** |
+| Windows / Linux (Chrome, Edge) | Símbolo de instalación en la barra de direcciones |
+| Mac | Chrome/Edge como arriba, o Safari: Archivo → **Añadir al Dock** |
 
-## Daten
+## Datos
 
-Alle Helden und Spielstände bleiben auf deinem Gerät, nichts wird hochgeladen. Zum Gerätewechsel im Spielmodus **„Held sichern“** und auf dem anderen Gerät **„Held laden“**.
+Todos los héroes y partidas guardadas permanecen en tu dispositivo; no se sube nada. Para cambiar de dispositivo, en el modo de juego usa **«Guardar héroe»** y, en el otro dispositivo, **«Cargar héroe»**.
 
-In der Streicher-App sichert **☰ → Journal sichern** Held, Spielstand und Journal in eine Datei. Das Journal hat einen eigenen Speicher und kommt der Heldenschmiede nicht in die Quere.
+En la app del Rastreador, **☰ → Guardar diario** guarda héroe, partida y diario en un archivo. El diario tiene su propio almacenamiento y no interfiere con la Heldenschmiede.
 
-In der Spielleiter-App sichert **„Sichern“** (oben rechts) alles in eine Datei: Gruppe, Abenteuer, Figuren, Begegnungen, laufende Szenen und alles auf der Karte. **„Laden“** holt eine Sicherung zurück, auch auf einem anderen Gerät. Der Browserspeicher allein ist nicht sicher – regelmäßig sichern!
+En la app del Director de juego, **«Guardar»** (arriba a la derecha) guarda todo en un archivo: grupo, aventuras, personajes, encuentros, escenas en curso y todo lo del mapa. **«Cargar»** restaura una copia, también en otro dispositivo. ¡El almacenamiento del navegador por sí solo no es seguro: haz copias de seguridad con regularidad!
 
-## Hinweis
+## Aviso
 
-Die Heldenschmiede ist ein **inoffizielles, kostenloses Fanprojekt** und steht in keiner Verbindung zu Free League Publishing oder Middle-earth Enterprises. *The One Ring™*, *The Lord of the Rings™* sowie alle zugehörigen Namen und Begriffe sind Marken bzw. Eigentum ihrer jeweiligen Rechteinhaber. Regeln werden nur knapp zusammengefasst – zum Spielen braucht ihr die offiziellen Bücher.
+La Heldenschmiede es un **proyecto de fans no oficial y gratuito**, y no tiene ninguna relación con Free League Publishing ni con Middle-earth Enterprises. *The One Ring™*, *The Lord of the Rings™* y todos los nombres y términos relacionados son marcas o propiedad de sus respectivos titulares de derechos. Las reglas solo se resumen brevemente; para jugar necesitáis los libros oficiales.
 
-**Klang:** Die Ambiences im Klang-Player der Spielleiter-App stammen von Tabletop Audio (tabletopaudio.com) und stehen unter CC BY-NC-ND 4.0. Sie liegen unverändert im Repository `heldenschmiede-klang` und werden erst beim Antippen geladen.
+**Sonido:** Los ambientes del reproductor de sonido de la app del Director de juego proceden de Tabletop Audio (tabletopaudio.com) y están bajo licencia CC BY-NC-ND 4.0. Se incluyen sin modificar en el repositorio `heldenschmiede-klang` y solo se cargan al tocarlos.
 
-**Homebrew:** Die Kulturen Reiter von Rohan und Dunländer sowie die Gönner Bard, Beorn, Dáin, Elrond, Radagast und Thranduil sind Fan-Material – aus der ersten Edition für die zweite umgearbeitet, nach Circleofnoms’ „TOR 2e Homebrew Cultures“ und „Homebrew Collection“. Sie sind in der App deutlich als Homebrew markiert und werden beim Zufallswurf nicht gezogen.
+**Homebrew:** Las culturas Jinetes de Rohan y Hombres de Dunland, así como los mecenas Bard, Beorn, Dáin, Elrond, Radagast y Thranduil, son material de fans: adaptados de la primera a la segunda edición, según «TOR 2e Homebrew Cultures» y «Homebrew Collection» de Circleofnoms. En la app están claramente marcados como homebrew y no se sortean al azar.
 
-**Karte:** Tayla Sommer · Übersetzung: Philip Doba „Klopare“. Die Karte im Ordner `karte/` gehört ihren Urhebern und fällt nicht unter die MIT-Lizenz.
+**Mapa:** Tayla Sommer · Traducción: Philip Doba «Klopare». El mapa de la carpeta `karte/` pertenece a sus autores y no está cubierto por la licencia MIT.
 
-**Inspiration:** Die Kartenfunktion und ein, zwei weitere Ideen sind von der englischen App *The One Ring Companion* inspiriert – danke dafür!
+**Inspiración:** La función de mapa y una o dos ideas más se inspiran en la app inglesa *The One Ring Companion*. ¡Gracias por ello!
 
-## Lizenz
+## Licencia
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Ausgenommen sind die Spielinhalte von *Der Eine Ring*, die eingebetteten Schriften Cinzel und EB Garamond ([SIL Open Font License 1.1](OFL-Cinzel.txt)) sowie die Bibliotheken pdf-lib, @pdf-lib/fontkit, html2canvas, jsPDF und qrcode-generator (jeweils MIT) und jsQR (Apache 2.0).
+El código está bajo la [licencia MIT](LICENSE). Quedan excluidos los contenidos del juego *Der Eine Ring*, las fuentes incrustadas Cinzel y EB Garamond ([SIL Open Font License 1.1](OFL-Cinzel.txt)), y las bibliotecas pdf-lib, @pdf-lib/fontkit, html2canvas, jsPDF y qrcode-generator (todas MIT) y jsQR (Apache 2.0).
 
-Feedback, Fehlerfunde und Wünsche gern als [Issue](../../issues).
+Comentarios, errores encontrados y deseos, ¡bienvenidos como [Issue](../../issues)!
