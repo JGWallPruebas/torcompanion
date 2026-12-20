@@ -61245,10 +61245,10 @@
 
     <script>
       /* =====================================================================
-   DATEN – nach dem Grundregelwerk (deutsche Ausgabe)
-   ===================================================================== */
+       DATEN – nach dem Grundregelwerk (deutsche Ausgabe)
+       ===================================================================== */
       /* Anzeige auf Español: Die Schlüssel (deutsche Namen) bleiben gespeichert und in der
-   Logik; tx() übersetzt nur beim Darstellen. Unbekanntes wird unverändert gezeigt. */
+       Logik; tx() übersetzt nur beim Darstellen. Unbekanntes wird unverändert gezeigt. */
       const ES = {
         "Südlande / Umbar": "Sur / Umbar",
         "Schwarze Númenórer": "Númenóreanos negros",
@@ -61383,7 +61383,7 @@
         Zweihandaxt: "Hacha a dos manos",
         Zweihandhacke: "Hacha pesada a dos manos",
         Bogen: "Arco",
-        Langbogen: "Arco largo",
+        ArcoLargo: "Arco largo",
         Lederwams: "Jubón de cuero",
         Lederrüstung: "Armadura de cuero",
         Kettenhemd: "Cota de malla",
@@ -62381,7 +62381,7 @@
           age: [50, 90],
           ageHint:
             "Parten por lo general a los cincuenta años; el retiro rara vez llega antes de los noventa.",
-          noWeapons: ["Langbogen", "Langspeer"],
+          noWeapons: ["Arco Largo", "Langspeer"],
           noShields: ["Großer Schild"],
         },
         nogrod: {
@@ -62439,7 +62439,7 @@
           age: [50, 90],
           ageHint:
             "Como en el pueblo de Durin: suelen partir hacia los cincuenta años; el retiro rara vez llega antes de los noventa.",
-          noWeapons: ["Langbogen", "Langspeer"],
+          noWeapons: ["Arco Largo", "Langspeer"],
           noShields: ["Großer Schild"],
         },
         beorninger: {
@@ -63140,7 +63140,7 @@
           h: "2",
         },
         {
-          n: "Langbogen",
+          n: "Arco Largo",
           p: "Bögen",
           dmg: 4,
           inj: "16",
@@ -63517,8 +63517,8 @@
       }
 
       /* =====================================================================
-   ZUSTAND
-   ===================================================================== */
+       ZUSTAND
+       ===================================================================== */
       function blank(mode) {
         return {
           mode: mode || "standard",
@@ -63957,8 +63957,8 @@
       }
 
       /* =====================================================================
-   ZUFALL
-   ===================================================================== */
+       ZUFALL
+       ===================================================================== */
       function rollCulture() {
         const f = $("#fCult").value;
         S.culture =
@@ -64351,8 +64351,8 @@
       }
 
       /* =====================================================================
-   DARSTELLUNG
-   ===================================================================== */
+       DARSTELLUNG
+       ===================================================================== */
       function renderNav() {
         const n = $("#steps");
         n.innerHTML = "";
@@ -64402,11 +64402,11 @@
           const cCard = (id) => {
             const c = CULTURES[id];
             return `<div class="card pcard ${S.culture === id ? "sel" : ""}" data-cult="${id}">${emb(id)}
-      <div class="t">${tx(c.name)}</div>
-      <div class="m">Don cultural: <b>${tx(c.gift)}</b>${c.src ? ` <span class="tag ${c.hb ? "hb" : ""}">${c.src}</span>` : ""}</div>
-      <div class="m">Nivel de vida: ${tx(c.std)}</div>
-      <div><span class="tag">Aguante K+${c.der.aus}</span><span class="tag">Esperanza M+${c.der.hof}</span><span class="tag">Parada V+${c.der.par}</span></div>
-    </div>`;
+          <div class="t">${tx(c.name)}</div>
+          <div class="m">Don cultural: <b>${tx(c.gift)}</b>${c.src ? ` <span class="tag ${c.hb ? "hb" : ""}">${c.src}</span>` : ""}</div>
+          <div class="m">Nivel de vida: ${tx(c.std)}</div>
+          <div><span class="tag">Aguante K+${c.der.aus}</span><span class="tag">Esperanza M+${c.der.hof}</span><span class="tag">Parada V+${c.der.par}</span></div>
+        </div>`;
           };
           const hbC = Object.keys(CULTURES).filter((id) => CULTURES[id].hb);
           Object.keys(CULTURES)
@@ -64515,8 +64515,8 @@
           for (const id in CALLINGS) {
             const k = CALLINGS[id];
             h += `<div class="card pcard ${S.calling === id ? "sel" : ""}" data-call="${id}">${emb(id)}<div class="t">${tx(k.name)}${solo() && STRIDER_REC.includes(id) ? ' <span class="tag rec">recomendado en solitario</span>' : ""}</div><div class="m">${k.desc}</div>
-    <div>${k.skills.map((s) => `<span class="tag">${tx(s)}</span>`).join("")}</div>
-    <div class="m" style="margin-top:4px">Rasgo: <b>${tx(k.feature)}</b> · Senda de sombra: ${tx(k.shadow)}</div></div>`;
+        <div>${k.skills.map((s) => `<span class="tag">${tx(s)}</span>`).join("")}</div>
+        <div class="m" style="margin-top:4px">Rasgo: <b>${tx(k.feature)}</b> · Senda de sombra: ${tx(k.shadow)}</div></div>`;
           }
           h += `</div>`;
           const k = K();
@@ -64588,7 +64588,7 @@
                 add = S.xp.skills[s] || 0;
               const next = v < 4 ? SKILL_COST[v] : null;
               h += `<div class="skrow"><span class="nm ${fav.has(s) ? "fav" : ""}">${fav.has(s) ? "◈ " : ""}${tx(s)}</span>${dia(baseSkill(s), add, 4)}
-      <button class="pm" data-xs="${s}" data-d="-1" ${add ? "" : "disabled"}>−</button><button class="pm" data-xs="${s}" data-d="1" ${next != null && next <= left ? "" : "disabled"}>+</button><span class="cost">${next != null ? next + " P." : "max"}</span></div>`;
+          <button class="pm" data-xs="${s}" data-d="-1" ${add ? "" : "disabled"}>−</button><button class="pm" data-xs="${s}" data-d="1" ${next != null && next <= left ? "" : "disabled"}>+</button><span class="cost">${next != null ? next + " P." : "max"}</span></div>`;
             });
             h += `</div>`;
           }
@@ -64735,8 +64735,8 @@
             "rn",
           );
           h += `<div class="row"><label class="field" style="flex:1;min-width:260px"><span>Nombre</span><input id="nameIn" value="${esc(S.name)}" placeholder="Nombre de tu héroe"></label>
-  <label class="field"><span>Edad</span><input id="ageIn" type="number" min="1" value="${S.age ?? ""}" style="min-width:90px;width:110px"></label></div>
-  <p class="small lead">${tx(c.ageHint)}</p>`;
+      <label class="field"><span>Edad</span><input id="ageIn" type="number" min="1" value="${S.age ?? ""}" style="min-width:90px;width:110px"></label></div>
+      <p class="small lead">${tx(c.ageHint)}</p>`;
           h += `<h3>Sugerencias de nombre</h3><div class="row" style="margin-bottom:8px"><span class="chip ${S.gender === "m" ? "sel" : ""}" data-gd="m">masculino</span><span class="chip ${S.gender === "f" ? "sel" : ""}" data-gd="f">femenino</span><span class="chip ${S.gender === "d" ? "sel" : ""}" data-gd="d">neutro</span></div>${S.gender === "d" ? `<p class="small lead" style="margin:0 0 6px">Todos los nombres de tu pueblo para elegir.</p>` : ""}<div class="chips">`;
           nameList().forEach(
             (n) => (h += `<span class="chip" data-nm="${esc(n)}">${n}</span>`),
@@ -64763,9 +64763,9 @@
               const fit = S.calling && q.fav.includes(S.calling);
               let h = "";
               h += `<div class="card pcard ${S.patron === id ? "sel" : ""}" data-pat="${id}">${emb(id)}<div class="t">${q.n}</div>
-      <div class="m">${q.hb ? '<span class="tag hb">Homebrew</span>' : `Preferido: ${q.fav.map((f) => tx(CALLINGS[f].name)).join(", ")}${fit ? ' <span class="tag rec">encaja</span>' : ""}`}</div>
-      <div><span class="tag">${solo() ? "Valor de compañero " + (3 + q.fp) : "+" + q.fp + " puntos de compañero"}</span></div>
-      <div class="m" style="margin-top:4px">${q.goal}</div></div>`;
+          <div class="m">${q.hb ? '<span class="tag hb">Homebrew</span>' : `Preferido: ${q.fav.map((f) => tx(CALLINGS[f].name)).join(", ")}${fit ? ' <span class="tag rec">encaja</span>' : ""}`}</div>
+          <div><span class="tag">${solo() ? "Valor de compañero " + (3 + q.fp) : "+" + q.fp + " puntos de compañero"}</span></div>
+          <div class="m" style="margin-top:4px">${q.goal}</div></div>`;
               return h;
             };
             Object.keys(PATRONS)
@@ -64795,7 +64795,7 @@
         },
         blatt() {
           let h = `<div class="headrow"><div><h2>Hoja de personaje</h2><p class="lead">Todo de un vistazo. «Hoja de personaje (PDF)» genera una hoja lista para imprimir (A4 horizontal) – los valores variables, como el aguante, la esperanza o las sombras, quedan libres para el lápiz.</p></div>
-  <div class="row"><button class="btn" id="bogenBtn">Hoja de personaje (PDF)</button><button class="btn ghost" id="pdfBtn">Resumen como PDF</button><button class="btn ghost" id="blankBtn">Hoja en blanco</button><button class="btn ghost" id="cheatBtn">Resumen del jugador</button><label class="bwsw" title="Generar todos los PDF para impresoras en blanco y negro"><input type="checkbox" data-bw> Imprimir en blanco y negro</label>${solo() ? '<button class="btn ghost" id="striderBtn">Hoja del Rastreador</button>' : ""}<button class="btn ghost" id="jsonBtn">Guardar como archivo</button><button class="btn ghost" id="loadBtn">Cargar archivo</button><button class="btn ghost" id="copyBtn">Copiar como texto</button></div></div>`;
+      <div class="row"><button class="btn" id="bogenBtn">Hoja de personaje (PDF)</button><button class="btn ghost" id="pdfBtn">Resumen como PDF</button><button class="btn ghost" id="blankBtn">Hoja en blanco</button><button class="btn ghost" id="cheatBtn">Resumen del jugador</button><label class="bwsw" title="Generar todos los PDF para impresoras en blanco y negro"><input type="checkbox" data-bw> Imprimir en blanco y negro</label>${solo() ? '<button class="btn ghost" id="striderBtn">Hoja del Rastreador</button>' : ""}<button class="btn ghost" id="jsonBtn">Guardar como archivo</button><button class="btn ghost" id="loadBtn">Cargar archivo</button><button class="btn ghost" id="copyBtn">Copiar como texto</button></div></div>`;
           const open = STEPS.slice(0, -1)
             .filter((s, i) => !stepDone(i))
             .map((s) => s.t);
@@ -64833,93 +64833,93 @@
             (g.helm ? " + Helm 1W" : "")
           : "";
         return `<div id="sheet">
-  <div class="sh-title">DER EINE RING · HOJA DE PERSONAJE${S.mode && S.mode !== "standard" ? " · " + M().long.toUpperCase() : ""}</div>
-  <div class="name">${esc(v(S.name))}</div>
-  <div class="hd">
-    <div><small>Cultura heroica</small>${c ? tx(c.name) : ""}</div>
-    <div><small>Don cultural</small>${c ? tx(c.gift) : ""}</div>
-    <div><small>Vocación</small>${k ? tx(k.name) : ""}</div>
-    <div><small>Senda de sombra</small>${k ? tx(k.shadow) : ""}</div>
-    <div><small>Edad</small>${v(S.age)}</div>
-    <div><small>Nivel de vida</small>${c ? tx(c.std) : ""}</div>
-    <div><small>Tesoros</small>${c ? SCHATZ[c.std] : ""}</div>
-    <div><small>Mecenas</small>${S.patron ? PATRONS[S.patron].n : "&nbsp;"}</div>
-  </div>
-  <div class="attrs">
-    ${attrBlock("kraft", "AGUANTE", d && d.aus)}
-    ${attrBlock("mut", "ESPERANZA", d && d.hof)}
-    ${attrBlock("verstand", "PARADA", d && d.par)}
-  </div>
-  <div class="counters">
-    <div class="box"><b>${valour()}</b><span>VALENTÍA</span></div>
-    <div class="box"><b>${wisdom()}</b><span>SABIDURÍA</span></div>
-    <div class="box"><b>${g ? g.load : ""}</b><span>CARGA</span></div>
-    <div class="box"><b>&nbsp;</b><span>SOMBRA</span></div>
-    <div class="box"><b>&nbsp;</b><span>EXHAUSTO</span></div>
-    <div class="box"><b>${fellowship() ?? "&nbsp;"}</b><span>VALOR DE COMPAÑERO</span></div>
-  </div>
-  <div class="grid2">
-    <div class="blk"><span class="lbl">Habilidades de combate</span>
-      ${PROFS.map((p) => {
-        const val = c ? combatVal(p) : 0;
-        return `<div class="sk"><span>${tx(p)}</span><span class="dv">${"◆".repeat(val)}${"◇".repeat(Math.max(0, 6 - val))}</span></div>`;
-      }).join("")}
-      <div class="small" style="margin-top:4px">Lucha: mayor habilidad de combate, −1D</div>
-    </div>
-    <div class="blk"><span class="lbl">Rasgos únicos</span><div class="pills">${traits.map((t) => `<span>${tx(t)}</span>`).join("")}</div>
-      <span class="lbl" style="margin-top:8px">Ventajas</span><div>${virtueTxt}</div>
-      <span class="lbl" style="margin-top:8px">Recompensas</span><div>${rewardTxt}</div>
-    </div>
-  </div>
-  <div class="blk" style="margin-top:12px"><span class="lbl">Herramientas de guerra</span>
-    <table><tr><th>Arma</th><th>Daño</th><th>Lesión</th><th>Carga</th><th>Notas</th></tr>
-    ${g ? g.weapons.map((w) => `<tr><td>${tx(w.n)}${w.mods.length ? " (" + w.mods.map(tx).join(", ") + ")" : ""}</td><td>${w.dmg}</td><td>${w.inj}</td><td>${w.load}</td><td>${w.note}</td></tr>`).join("") : ""}
-    </table>
-  </div>
-  <div class="grid2">
-    <div class="blk"><span class="lbl">Armadura · Yelmo · Escudo</span>
-      <table><tr><th>Objeto</th><th>Valor</th><th>Carga</th></tr>
+      <div class="sh-title">DER EINE RING · HOJA DE PERSONAJE${S.mode && S.mode !== "standard" ? " · " + M().long.toUpperCase() : ""}</div>
+      <div class="name">${esc(v(S.name))}</div>
+      <div class="hd">
+        <div><small>Cultura heroica</small>${c ? tx(c.name) : ""}</div>
+        <div><small>Don cultural</small>${c ? tx(c.gift) : ""}</div>
+        <div><small>Vocación</small>${k ? tx(k.name) : ""}</div>
+        <div><small>Senda de sombra</small>${k ? tx(k.shadow) : ""}</div>
+        <div><small>Edad</small>${v(S.age)}</div>
+        <div><small>Nivel de vida</small>${c ? tx(c.std) : ""}</div>
+        <div><small>Tesoros</small>${c ? SCHATZ[c.std] : ""}</div>
+        <div><small>Mecenas</small>${S.patron ? PATRONS[S.patron].n : "&nbsp;"}</div>
+      </div>
+      <div class="attrs">
+        ${attrBlock("kraft", "AGUANTE", d && d.aus)}
+        ${attrBlock("mut", "ESPERANZA", d && d.hof)}
+        ${attrBlock("verstand", "PARADA", d && d.par)}
+      </div>
+      <div class="counters">
+        <div class="box"><b>${valour()}</b><span>VALENTÍA</span></div>
+        <div class="box"><b>${wisdom()}</b><span>SABIDURÍA</span></div>
+        <div class="box"><b>${g ? g.load : ""}</b><span>CARGA</span></div>
+        <div class="box"><b>&nbsp;</b><span>SOMBRA</span></div>
+        <div class="box"><b>&nbsp;</b><span>EXHAUSTO</span></div>
+        <div class="box"><b>${fellowship() ?? "&nbsp;"}</b><span>VALOR DE COMPAÑERO</span></div>
+      </div>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Habilidades de combate</span>
+          ${PROFS.map((p) => {
+            const val = c ? combatVal(p) : 0;
+            return `<div class="sk"><span>${tx(p)}</span><span class="dv">${"◆".repeat(val)}${"◇".repeat(Math.max(0, 6 - val))}</span></div>`;
+          }).join("")}
+          <div class="small" style="margin-top:4px">Lucha: mayor habilidad de combate, −1D</div>
+        </div>
+        <div class="blk"><span class="lbl">Rasgos únicos</span><div class="pills">${traits.map((t) => `<span>${tx(t)}</span>`).join("")}</div>
+          <span class="lbl" style="margin-top:8px">Ventajas</span><div>${virtueTxt}</div>
+          <span class="lbl" style="margin-top:8px">Recompensas</span><div>${rewardTxt}</div>
+        </div>
+      </div>
+      <div class="blk" style="margin-top:12px"><span class="lbl">Herramientas de guerra</span>
+        <table><tr><th>Arma</th><th>Daño</th><th>Lesión</th><th>Carga</th><th>Notas</th></tr>
+        ${g ? g.weapons.map((w) => `<tr><td>${tx(w.n)}${w.mods.length ? " (" + w.mods.map(tx).join(", ") + ")" : ""}</td><td>${w.dmg}</td><td>${w.inj}</td><td>${w.load}</td><td>${w.note}</td></tr>`).join("") : ""}
+        </table>
+      </div>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Armadura · Yelmo · Escudo</span>
+          <table><tr><th>Objeto</th><th>Valor</th><th>Carga</th></tr>
+          ${
+            g
+              ? `<tr><td>${tx(g.armour.n)}${g.armour.mods.length ? " (" + g.armour.mods.map(tx).join(", ") + ")" : ""}</td><td>${g.armour.prot ? "Protección " + g.armour.prot + "D" : "—"}${g.armour.bonus ? " (+2)" : ""}</td><td>${g.armour.load}</td></tr>
+          ${g.helm ? `<tr><td>Yelmo${g.helm.mods.length ? " (" + g.helm.mods.map(tx).join(", ") + ")" : ""}</td><td>Protección +1D${g.helm.bonus ? " (+2)" : ""}</td><td>${g.helm.load}</td></tr>` : ""}
+          <tr><td>${tx(g.shield.n)}${g.shield.mods.length ? " (" + g.shield.mods.map(tx).join(", ") + ")" : ""}</td><td>${g.shield.par ? "Parada +" + g.shield.par : "—"}</td><td>${g.shield.load}</td></tr>`
+              : ""
+          }
+          </table>
+        </div>
+        <div class="blk"><span class="lbl">Objetos útiles</span>
+          ${
+            S.items
+              .filter((i) => i.text || i.skill)
+              .map(
+                (i) =>
+                  `<div class="sk"><span>${esc(i.text)}</span><span class="small">${esc(tx(i.skill))}</span></div>`,
+              )
+              .join("") || '<div class="small">&nbsp;</div>'
+          }
+          ${c ? `<span class="lbl" style="margin-top:8px">Montura</span><div class="small">${MOUNT[c.std][0]}${MOUNT[c.std][1] ? " (Vitalidad " + MOUNT[c.std][1] + ")" : ""}</div>` : ""}
+        </div>
+      </div>
       ${
-        g
-          ? `<tr><td>${tx(g.armour.n)}${g.armour.mods.length ? " (" + g.armour.mods.map(tx).join(", ") + ")" : ""}</td><td>${g.armour.prot ? "Protección " + g.armour.prot + "D" : "—"}${g.armour.bonus ? " (+2)" : ""}</td><td>${g.armour.load}</td></tr>
-      ${g.helm ? `<tr><td>Yelmo${g.helm.mods.length ? " (" + g.helm.mods.map(tx).join(", ") + ")" : ""}</td><td>Protección +1D${g.helm.bonus ? " (+2)" : ""}</td><td>${g.helm.load}</td></tr>` : ""}
-      <tr><td>${tx(g.shield.n)}${g.shield.mods.length ? " (" + g.shield.mods.map(tx).join(", ") + ")" : ""}</td><td>${g.shield.par ? "Parada +" + g.shield.par : "—"}</td><td>${g.shield.load}</td></tr>`
+        c
+          ? `<div class="blk" style="margin-top:12px"><span class="lbl">Don cultural: ${tx(c.gift)}</span><div class="small">${c.giftText}${(() => {
+              const X = cultExtra(c);
+              if (!X) return "";
+              return (
+                (X.now ? `<br><b>${X.title}:</b> ${X.now}` : "") +
+                (X.names.length
+                  ? `<br><i>Ventajas culturales (desde SABIDURÍA 2): ${X.names.join(", ")}</i>`
+                  : "")
+              );
+            })()}</div></div>`
           : ""
       }
-      </table>
-    </div>
-    <div class="blk"><span class="lbl">Objetos útiles</span>
-      ${
-        S.items
-          .filter((i) => i.text || i.skill)
-          .map(
-            (i) =>
-              `<div class="sk"><span>${esc(i.text)}</span><span class="small">${esc(tx(i.skill))}</span></div>`,
-          )
-          .join("") || '<div class="small">&nbsp;</div>'
-      }
-      ${c ? `<span class="lbl" style="margin-top:8px">Montura</span><div class="small">${MOUNT[c.std][0]}${MOUNT[c.std][1] ? " (Vitalidad " + MOUNT[c.std][1] + ")" : ""}</div>` : ""}
-    </div>
-  </div>
-  ${
-    c
-      ? `<div class="blk" style="margin-top:12px"><span class="lbl">Don cultural: ${tx(c.gift)}</span><div class="small">${c.giftText}${(() => {
-          const X = cultExtra(c);
-          if (!X) return "";
-          return (
-            (X.now ? `<br><b>${X.title}:</b> ${X.now}` : "") +
-            (X.names.length
-              ? `<br><i>Ventajas culturales (desde SABIDURÍA 2): ${X.names.join(", ")}</i>`
-              : "")
-          );
-        })()}</div></div>`
-      : ""
-  }
-  ${S.patron ? `<div class="blk" style="margin-top:12px"><span class="lbl">Mecenas: ${PATRONS[S.patron].n}</span><div class="small"><b>Beneficio:</b> ${PATRONS[S.patron].benefit}${S.mission != null ? `<br><b>Primer encargo:</b> ${PATRONS[S.patron].missions[S.mission]}` : ""}</div></div>` : ""}
-  ${S.mode && S.mode !== "standard" ? `<div class="blk" style="margin-top:12px"><span class="lbl">Modo de juego: ${M().long}</span><div class="small">${M().info}${solo() ? `<br><b>Rastreador:</b> ${STRIDER_TEXT}` : ""}</div></div>` : ""}
-  ${S.notes ? `<div class="blk" style="margin-top:12px"><span class="lbl">Notas</span><div class="small">${esc(S.notes).replace(/\n/g, "<br>")}</div></div>` : ""}
-  <div class="foot">Creado con la Forja de Héroes · Puntos de aventura 0 · Puntos de habilidad 0 · Las habilidades preferidas están marcadas con ◆</div>
-  </div>`;
+      ${S.patron ? `<div class="blk" style="margin-top:12px"><span class="lbl">Mecenas: ${PATRONS[S.patron].n}</span><div class="small"><b>Beneficio:</b> ${PATRONS[S.patron].benefit}${S.mission != null ? `<br><b>Primer encargo:</b> ${PATRONS[S.patron].missions[S.mission]}` : ""}</div></div>` : ""}
+      ${S.mode && S.mode !== "standard" ? `<div class="blk" style="margin-top:12px"><span class="lbl">Modo de juego: ${M().long}</span><div class="small">${M().info}${solo() ? `<br><b>Rastreador:</b> ${STRIDER_TEXT}` : ""}</div></div>` : ""}
+      ${S.notes ? `<div class="blk" style="margin-top:12px"><span class="lbl">Notas</span><div class="small">${esc(S.notes).replace(/\n/g, "<br>")}</div></div>` : ""}
+      <div class="foot">Creado con la Forja de Héroes · Puntos de aventura 0 · Puntos de habilidad 0 · Las habilidades preferidas están marcadas con ◆</div>
+      </div>`;
       }
 
       function sheetText() {
@@ -64999,8 +64999,8 @@
       }
 
       /* =====================================================================
-   EREIGNISSE
-   ===================================================================== */
+       EREIGNISSE
+       ===================================================================== */
       const ROLLERS = {
         rk: () => {
           const old = S.culture;
