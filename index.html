@@ -21,7 +21,10 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <meta name="apple-mobile-web-app-title" content="Forja de Héroes" />
+    <meta
+      name="apple-mobile-web-app-title"
+      content="La Taberna del Pie Peludo"
+    />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="icon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86467,7 +86470,8 @@
         T("EL ANILLO ÚNICO", 28, 42, { font: fCB, size: 17, color: RED });
         T("HOJA DE PERSONAJE", 28, 55, { font: fC, size: 7.5, color: RED });
         T(
-          "Forja de Héroes" + (D && D.modeName ? " · " + D.modeName : ""),
+          "La Taberna del Pie Peludo" +
+            (D && D.modeName ? " · " + D.modeName : ""),
           W - 28,
           55,
           { font: fGI, size: 8, color: GREY, align: "right" },
@@ -87612,7 +87616,7 @@
         },
 
         { page: "Viajes · Consejo · Sombra · Fase de compañía" },
-        { h: "Reisen" },
+        { h: "Viajar" },
         {
           t: [
             ["Tarea", "Actividad", "Habilidad"],
@@ -88814,7 +88818,7 @@
         ...gmSec(GM_SRC, "Verletzungen außerhalb des Kampfes"),
         { page: "Viaje" },
         ...gmSec(GM_SRC, "Reisen aus SL-Sicht"),
-        ...gmSec(CHEAT_CONTENT, "Reisen", "Desarrollo de un viaje"),
+        ...gmSec(CHEAT_CONTENT, "Viajar", "Desarrollo de un viaje"),
         { page: "Beratung" },
         { h: "Antes de la consulta" },
         {
@@ -90408,7 +90412,7 @@
           "Golpes perforantes y heridas",
         ),
         { page: "Viaje" },
-        ...gmSec(CHEAT_CONTENT, "Reisen", "Desarrollo de un viaje"),
+        ...gmSec(CHEAT_CONTENT, "Viajar", "Desarrollo de un viaje"),
         { page: "Consejo" },
         ...(() => {
           const i = GM_CONTENT.findIndex((b) => b.page === "Beratung");
@@ -91875,7 +91879,7 @@
   <body>
     <header class="top">
       <div class="wrap" style="padding: 0">
-        <h1>Forja de Héroes</h1>
+        <h1>La Taberna del Pie Peludo</h1>
         <div class="sub">
           Generador de personajes no oficial para <i>El Anillo Único</i>, 2.ª
           edición – según las reglas del libro básico alemán (capítulo 3)
@@ -91929,7 +91933,7 @@
    ===================================================================== */
       const SKILLS = {
         kraft: [
-          "Athletik",
+          "Atletismo",
           "Beeindrucken",
           "Handwerk",
           "Jagen",
@@ -91941,7 +91945,7 @@
           "Ermutigen",
           "Heilen",
           "Kriegskunst",
-          "Reisen",
+          "Viajar",
           "Verständnis",
         ],
         verstand: [
@@ -91996,7 +92000,7 @@
           ],
           der: { aus: 20, hof: 8, par: 12 },
           skills: {
-            Athletik: 1,
+            Atletismo: 1,
             Beeindrucken: 1,
             Handwerk: 1,
             Jagen: 2,
@@ -92006,7 +92010,7 @@
             Ermutigen: 2,
             Heilen: 0,
             Kriegskunst: 2,
-            Reisen: 1,
+            Viajar: 1,
             Verständnis: 2,
             Erkunden: 1,
             Heimlichkeit: 0,
@@ -92015,7 +92019,7 @@
             Untersuchen: 1,
             Wissen: 1,
           },
-          favOpts: ["Athletik", "Ermutigen"],
+          favOpts: ["Atletismo", "Ermutigen"],
           combat: ["Bögen", "Espadas"],
           traits: [
             "Eifrig",
@@ -92117,7 +92121,7 @@
           ],
           der: { aus: 20, hof: 8, par: 12 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 2,
             Handwerk: 2,
             Jagen: 0,
@@ -92127,7 +92131,7 @@
             Ermutigen: 1,
             Heilen: 1,
             Kriegskunst: 0,
-            Reisen: 0,
+            Viajar: 0,
             Verständnis: 0,
             Erkunden: 0,
             Heimlichkeit: 3,
@@ -92230,7 +92234,7 @@
           ],
           der: { aus: 22, hof: 6, par: 12 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 2,
             Handwerk: 2,
             Jagen: 0,
@@ -92240,7 +92244,7 @@
             Ermutigen: 0,
             Heilen: 2,
             Kriegskunst: 2,
-            Reisen: 1,
+            Viajar: 1,
             Verständnis: 0,
             Erkunden: 0,
             Heimlichkeit: 0,
@@ -92315,7 +92319,7 @@
           ],
           der: { aus: 18, hof: 10, par: 12 },
           skills: {
-            Athletik: 0,
+            Atletismo: 0,
             Beeindrucken: 0,
             Handwerk: 1,
             Jagen: 0,
@@ -92325,7 +92329,7 @@
             Ermutigen: 0,
             Heilen: 1,
             Kriegskunst: 0,
-            Reisen: 0,
+            Viajar: 0,
             Verständnis: 2,
             Erkunden: 0,
             Heimlichkeit: 3,
@@ -92484,7 +92488,7 @@
           ],
           der: { aus: 20, hof: 10, par: 10 },
           skills: {
-            Athletik: 1,
+            Atletismo: 1,
             Beeindrucken: 0,
             Handwerk: 2,
             Jagen: 1,
@@ -92494,7 +92498,7 @@
             Ermutigen: 2,
             Heilen: 0,
             Kriegskunst: 0,
-            Reisen: 1,
+            Viajar: 1,
             Verständnis: 2,
             Erkunden: 1,
             Heimlichkeit: 1,
@@ -92604,7 +92608,7 @@
           ],
           der: { aus: 18, hof: 10, par: 12 },
           skills: {
-            Athletik: 1,
+            Atletismo: 1,
             Beeindrucken: 0,
             Handwerk: 2,
             Jagen: 1,
@@ -92614,7 +92618,7 @@
             Ermutigen: 2,
             Heilen: 0,
             Kriegskunst: 0,
-            Reisen: 1,
+            Viajar: 1,
             Verständnis: 2,
             Erkunden: 1,
             Heimlichkeit: 1,
@@ -92681,7 +92685,7 @@
           ],
           der: { aus: 20, hof: 6, par: 14 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 1,
             Handwerk: 0,
             Jagen: 2,
@@ -92691,7 +92695,7 @@
             Ermutigen: 0,
             Heilen: 2,
             Kriegskunst: 2,
-            Reisen: 2,
+            Viajar: 2,
             Verständnis: 0,
             Erkunden: 2,
             Heimlichkeit: 2,
@@ -92792,7 +92796,7 @@
           ],
           der: { aus: 22, hof: 8, par: 10 },
           skills: {
-            Athletik: 1,
+            Atletismo: 1,
             Beeindrucken: 2,
             Handwerk: 2,
             Jagen: 0,
@@ -92802,7 +92806,7 @@
             Ermutigen: 0,
             Heilen: 0,
             Kriegskunst: 1,
-            Reisen: 3,
+            Viajar: 3,
             Verständnis: 0,
             Erkunden: 2,
             Heimlichkeit: 0,
@@ -92811,7 +92815,7 @@
             Untersuchen: 3,
             Wissen: 1,
           },
-          favOpts: ["Handwerk", "Reisen"],
+          favOpts: ["Handwerk", "Viajar"],
           combat: ["Äxte", "Espadas"],
           traits: [
             "Ernst",
@@ -92898,7 +92902,7 @@
           ],
           age: [50, 90],
           ageHint:
-            "Aufbruch meist mit fünfzig Jahren; Ruhestand selten vor neunzig.",
+            "El comienzo, por lo general, a los cincuenta años; la jubilación, rara vez antes de los noventa.",
           noWeapons: ["Arco Largo", "Lanza Larga"],
           noShields: ["Escudo grande"],
         },
@@ -92923,7 +92927,7 @@
           ],
           der: { aus: 22, hof: 8, par: 10 },
           skills: {
-            Athletik: 1,
+            Atletismo: 1,
             Beeindrucken: 2,
             Handwerk: 3,
             Jagen: 0,
@@ -92933,7 +92937,7 @@
             Ermutigen: 0,
             Heilen: 0,
             Kriegskunst: 0,
-            Reisen: 2,
+            Viajar: 2,
             Verständnis: 0,
             Erkunden: 2,
             Heimlichkeit: 0,
@@ -92978,7 +92982,7 @@
           ],
           der: { aus: 22, hof: 6, par: 12 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 3,
             Handwerk: 1,
             Jagen: 2,
@@ -92988,7 +92992,7 @@
             Ermutigen: 1,
             Heilen: 1,
             Kriegskunst: 1,
-            Reisen: 1,
+            Viajar: 1,
             Verständnis: 3,
             Erkunden: 0,
             Heimlichkeit: 1,
@@ -92997,7 +93001,7 @@
             Untersuchen: 1,
             Wissen: 0,
           },
-          favOpts: ["Athletik", "Untersuchen"],
+          favOpts: ["Atletismo", "Untersuchen"],
           combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrenhaft",
@@ -93090,7 +93094,7 @@
           ],
           der: { aus: 18, hof: 8, par: 14 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 1,
             Handwerk: 1,
             Jagen: 2,
@@ -93100,7 +93104,7 @@
             Ermutigen: 0,
             Heilen: 1,
             Kriegskunst: 1,
-            Reisen: 0,
+            Viajar: 0,
             Verständnis: 0,
             Erkunden: 1,
             Heimlichkeit: 3,
@@ -93182,7 +93186,7 @@
           ],
           der: { aus: 22, hof: 8, par: 10 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 0,
             Handwerk: 1,
             Jagen: 3,
@@ -93192,7 +93196,7 @@
             Ermutigen: 1,
             Heilen: 2,
             Kriegskunst: 1,
-            Reisen: 0,
+            Viajar: 0,
             Verständnis: 0,
             Erkunden: 2,
             Heimlichkeit: 2,
@@ -93292,7 +93296,7 @@
           ],
           der: { aus: 18, hof: 10, par: 12 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 3,
             Handwerk: 1,
             Jagen: 1,
@@ -93302,7 +93306,7 @@
             Ermutigen: 2,
             Heilen: 0,
             Kriegskunst: 2,
-            Reisen: 2,
+            Viajar: 2,
             Verständnis: 2,
             Erkunden: 1,
             Heimlichkeit: 0,
@@ -93399,7 +93403,7 @@
           ],
           der: { aus: 22, hof: 6, par: 12 },
           skills: {
-            Athletik: 2,
+            Atletismo: 2,
             Beeindrucken: 1,
             Handwerk: 2,
             Jagen: 1,
@@ -93409,7 +93413,7 @@
             Ermutigen: 0,
             Heilen: 1,
             Kriegskunst: 1,
-            Reisen: 0,
+            Viajar: 0,
             Verständnis: 0,
             Erkunden: 1,
             Heimlichkeit: 3,
@@ -93507,7 +93511,7 @@
         },
         bote: {
           name: "Mensajero",
-          skills: ["Auftreten", "Musizieren", "Reisen"],
+          skills: ["Auftreten", "Musizieren", "Viajar"],
           feature: "Volkskunde",
           shadow: "Wandertrieb",
           desc: "Viaja a tierras lejanas, difunde noticias y advierte del peligro.",
@@ -93535,7 +93539,7 @@
         },
         streiter: {
           name: "Guerrero",
-          skills: ["Athletik", "Beeindrucken", "Jagen"],
+          skills: ["Atletismo", "Beeindrucken", "Jagen"],
           feature: "Feindeswissen",
           shadow: "Fluch der Rache",
           desc: "Cree que la sombra solo puede rechazarse con fuerza de armas.",
@@ -93729,7 +93733,7 @@
         },
       };
       const ITEM_IDEAS = {
-        Athletik: "Cuerda con garfio",
+        Atletismo: "Cuerda con garfio",
         Jagen: "Cuchillo de desollar y sal",
         Untersuchen: "Linterna resguardada del viento",
         Musizieren: "Flauta extranjera",
@@ -93737,7 +93741,7 @@
         Auftreten: "Ropa costosa",
         Beeindrucken: "Capa con broche de plata",
         Ermutigen: "Brebaje reconfortante",
-        Reisen: "Piedra solar",
+        Viajar: "Piedra solar",
         Verständnis: "Pipa bonita",
         Erkunden: "Mapas detallados",
         Handwerk: "Herramientas de cantero",
@@ -93851,7 +93855,7 @@
         "Viajar solo por la naturaleza salvaje templa el espíritu y agudiza los sentidos. En el viaje, tus tiradas de habilidad son Inspiradas.";
       const STRIDER_REC = ["bote", "schatzsucher", "hueter"];
       const HB_NOTE =
-        "Material de fans, no oficial: adaptado de la primera edición a la segunda (según «TOR 2e Homebrew Cultures» y «Homebrew Collection» de Circleofnoms’). Algunos Dones culturales se ajustaron a las culturas oficiales de la Forja de Héroes (»adaptado«). Consultadlo con el Director de juego antes de usarlo.";
+        "Material de fans, no oficial: adaptado de la primera edición a la segunda (según «TOR 2e Homebrew Cultures» y «Homebrew Collection» de Circleofnoms’). Algunos Dones culturales se ajustaron a las culturas oficiales de La Taberna del Pie Peludo (»adaptado«). Consultadlo con el Director de juego antes de usarlo.";
       const PATRONS = {
         balin: {
           n: "Balin, hijo de Fundin",
@@ -94859,7 +94863,7 @@
         sanitize();
         step = STEPS.length - 1;
         render();
-        toast("Un nuevo héroe pisa el camino …");
+        toast("Un nuevo héroe se adentra en la taberna…");
       }
 
       /* =====================================================================
@@ -94903,7 +94907,7 @@
 
       const UI_ATTR = { kraft: "FUERZA", mut: "VALOR", verstand: "INTELECTO" };
       const UI_SK = {
-        Athletik: "Atletismo",
+        Atletismo: "Atletismo",
         Beeindrucken: "Impresionar",
         Handwerk: "Oficio",
         Jagen: "Cazar",
@@ -94913,7 +94917,7 @@
         Ermutigen: "Alentar",
         Heilen: "Curar",
         Kriegskunst: "Arte bélica",
-        Reisen: "Viajar",
+        Viajar: "Viajar",
         Verständnis: "Comprensión",
         Erkunden: "Explorar",
         Heimlichkeit: "Sigilo",
@@ -95519,7 +95523,7 @@
   ${S.patron ? `<div class="blk" style="margin-top:12px"><span class="lbl">Mecenas: ${PATRONS[S.patron].n}</span><div class="small"><b>Ventaja:</b> ${PATRONS[S.patron].benefit}${S.mission != null ? `<br><b>Primer encargo:</b> ${PATRONS[S.patron].missions[S.mission]}` : ""}</div></div>` : ""}
   ${S.mode && S.mode !== "standard" ? `<div class="blk" style="margin-top:12px"><span class="lbl">Modo de juego: ${M().long}</span><div class="small">${M().info}${solo() ? `<br><b>Montaraz:</b> ${STRIDER_TEXT}` : ""}</div></div>` : ""}
   ${S.notes ? `<div class="blk" style="margin-top:12px"><span class="lbl">Notas</span><div class="small">${esc(S.notes).replace(/\n/g, "<br>")}</div></div>` : ""}
-  <div class="foot">Creado con la Forja de Héroes · Puntos de aventura 0 · Puntos de habilidad 0 · Las habilidades favorecidas están marcadas con ◆</div>
+  <div class="foot">Creado con La Taberna del Pie Peludo · Puntos de aventura 0 · Puntos de habilidad 0 · Las habilidades favorecidas están marcadas con ◆</div>
   </div>`;
       }
 
@@ -96174,7 +96178,7 @@
         const R = [
           [
             "Anführer",
-            "Reisen",
+            "Viajar",
             "planea la ruta y los descansos, supera las pruebas de marcha",
           ],
           [
@@ -98942,7 +98946,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               if (navigator.share) {
                 try {
                   await navigator.share({
-                    title: snap.n + " – Forja de Héroes",
+                    title: snap.n + " – La Taberna del Pie Peludo",
                     text: "Mi héroe para la app del Director de juego",
                     url: link,
                   });
@@ -99903,7 +99907,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               const before = s.fatigue;
               s.fatigue = Math.max(0, s.fatigue - vit);
               saveSess(s);
-              sceneTool(skillCfg("Reisen"), "travelEnd");
+              sceneTool(skillCfg("Viajar"), "travelEnd");
               DT.cfg.label = "Llegada · VIAJAR";
               DT.taskHint =
                 (vit
@@ -99926,7 +99930,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             paint();
           });
           q("[data-smarch]", () => {
-            const cf = skillCfg("Reisen");
+            const cf = skillCfg("Viajar");
             cf.label = "Prueba de marcha · VIAJAR";
             sceneTool(cf, "march");
           });
@@ -101269,7 +101273,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           },
         };
         const ROLES = {
-          anfuehrer: ["Líder", "Reisen"],
+          anfuehrer: ["Líder", "Viajar"],
           kundschafter: ["Explorador", "Erkunden"],
           spaeher: ["Vigía", "Wahrnehmung"],
           jaeger: ["Cazador", "Jagen"],
@@ -101458,10 +101462,10 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           let set = null;
           if (sc === "reise")
             set = solo()
-              ? ["Reisen", "Erkunden", "Wahrnehmung", "Jagen"]
+              ? ["Viajar", "Erkunden", "Wahrnehmung", "Jagen"]
               : s.sc.role
                 ? [ROLES[s.sc.role][1]]
-                : ["Reisen", "Erkunden", "Wahrnehmung", "Jagen"];
+                : ["Viajar", "Erkunden", "Wahrnehmung", "Jagen"];
           if (sc === "kampf") set = [STANCES[s.sc.stance].sk].concat(PROFS);
           if (sc === "beratung")
             set = solo()
@@ -101980,7 +101984,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           });
           let h = `<div class="ph-box"><div class="ph-head"><h3>Crónica${S.name ? " · " + esc(S.name) : ""}</h3><button class="dt-x" data-chx="1">×</button></div><div class="ph-body">
    <div class="dt-row" style="align-items:flex-start"><textarea class="dt-in" id="chNote" rows="2" placeholder="Nota de la sesión ${cur} – ¿qué ha pasado?">${esc(CH.note)}</textarea></div>
-   <div class="dt-row"><button class="dt-btn" style="margin:0" data-chadd="1">Añadir nota</button><span class="dt-hint" style="margin:0">Escenas, heridas, hitos, fases de compañía y respuestas del oráculo los anota la Forja de Héroes por sí sola.</span></div>`;
+   <div class="dt-row"><button class="dt-btn" style="margin:0" data-chadd="1">Añadir nota</button><span class="dt-hint" style="margin:0">Escenas, heridas, hitos, fases de compañía y respuestas del oráculo los anota La Taberna del Pie Peludo por sí sola.</span></div>`;
           const keys = Object.keys(groups)
             .map(Number)
             .sort((a, b) => b - a);
