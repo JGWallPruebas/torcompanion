@@ -56029,7 +56029,7 @@
 
         // ---------- Kampffähigkeiten, Belohnungen, Vorteile ----------
         heading("Habilidades de combate", 28 + AW / 2, 390, { size: 9.5 });
-        ["Äxte", "Bögen", "Schwerter", "Lanzas"].forEach((p, i) => {
+        ["Äxte", "Bögen", "Espadas", "Lanzas"].forEach((p, i) => {
           const sy = 408 + i * 16.2,
             val = D ? D.combat[p] || 0 : 0;
           T(p, 32, sy, { size: 10.5 });
@@ -61277,7 +61277,7 @@
         VERSTAND: "INGENIO",
         Äxte: "Hachas",
         Bögen: "Arcos",
-        Schwerter: "Espadas",
+        Espadas: "Espadas",
         Lanzas: "Lanzas",
         Bescheiden: "Pobre",
         Gewöhnlich: "Común",
@@ -61328,7 +61328,7 @@
         Blutrausch: "Frenesí",
         "Grimmiges Volk": "Pueblo sombrío",
         "Keine Rüstung": "Sin armadura",
-        "Kein Schild": "Sin escudo",
+        "Sin Escudo": "Sin escudo",
         Helm: "Yelmo",
         Weiterhin: "Además",
         Bardinger: "Bardingos",
@@ -61369,28 +61369,28 @@
         Verschlossen: "Hermético",
         Wild: "Salvaje",
         Raufen: "Pelea",
-        Dolch: "Daga",
-        Knüppel: "Garrote",
-        Keule: "Maza",
-        Kurzschwert: "Espada corta",
-        Schwert: "Espada",
-        Langschwert: "Espada larga",
+        Daga: "Daga",
+        Garrote: "Garrote",
+        Maza: "Maza",
+        EspadaCorta: "Espada corta",
+        Espada: "Espada",
+        EspadaLarga: "Espada larga",
         LanzaCorta: "Lanza corta",
         Lanza: "Lanza",
         LanzaLarga: "Lanza Larga",
         Hacha: "Hacha",
-        Langaxt: "Hacha larga",
-        Zweihandaxt: "Hacha a dos manos",
-        Zweihandhacke: "Hacha pesada a dos manos",
-        Bogen: "Arco",
+        HachaLarga: "Hacha larga",
+        HachaADosManos: "Hacha a dos manos",
+        GranHacha: "Hacha pesada a dos manos",
+        Arco: "Arco",
         ArcoLargo: "Arco largo",
-        Lederwams: "Jubón de cuero",
-        Lederrüstung: "Armadura de cuero",
-        Kettenhemd: "Cota de malla",
-        Kettenrüstung: "Armadura de malla",
-        Faustschild: "Escudo de puño",
-        Schild: "Escudo",
-        "Großer Schild": "Escudo grande",
+        JubonDeCuero: "Jubón de cuero",
+        CorazaDeCuero: "Armadura de cuero",
+        CotaDeMalla: "Cota de malla",
+        ArmaduraDeMalla: "Armadura de malla",
+        Broquel: "Broquel",
+        Escudo: "Escudo",
+        "Escudo grande": "Escudo grande",
         Natur: "Naturaleza",
         Tier: "Animal",
         Mensch: "Persona",
@@ -61428,7 +61428,7 @@
       };
       const ATTR = { kraft: "KRAFT", mut: "MUT", verstand: "VERSTAND" };
       const ALLSKILLS = [...SKILLS.kraft, ...SKILLS.mut, ...SKILLS.verstand];
-      const PROFS = ["Äxte", "Bögen", "Schwerter", "Lanzas"];
+      const PROFS = ["Äxte", "Bögen", "Espadas", "Lanzas"];
       const LEVELS = [
         "Bescheiden",
         "Gewöhnlich",
@@ -61498,7 +61498,7 @@
             Wissen: 1,
           },
           favOpts: ["Athletik", "Ermutigen"],
-          combat: ["Bögen", "Schwerter"],
+          combat: ["Bögen", "Espadas"],
           traits: [
             "Eifrig",
             "Groß",
@@ -61732,7 +61732,7 @@
             Wissen: 3,
           },
           favOpts: ["Heilen", "Wahrnehmung"],
-          combat: ["Lanzas", "Schwerter"],
+          combat: ["Lanzas", "Espadas"],
           traits: [
             "Feinsinnig",
             "Fröhlich",
@@ -61817,7 +61817,7 @@
             Wissen: 0,
           },
           favOpts: ["Auftreten", "Heimlichkeit"],
-          combat: ["Bögen", "Schwerter"],
+          combat: ["Bögen", "Espadas"],
           traits: [
             "Ehrenhaft",
             "Eifrig",
@@ -61939,15 +61939,15 @@
             "Por lo general, solo después de la mayoría de edad a los 33; los más audaces ya en sus «Zwiens» (veintenas).",
           allowWeapons: [
             "Hacha",
-            "Bogen",
-            "Dolch",
-            "Keule",
-            "Knüppel",
-            "Kurzschwert",
+            "Arco",
+            "Daga",
+            "Maza",
+            "Garrote",
+            "Espada Corta",
             "Lanza Corta",
             "Lanza",
           ],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         bree: {
           name: "Menschen aus Bree",
@@ -62133,15 +62133,15 @@
             "Como todos los hobbits, suelen salir solo tras la mayoría de edad, a los 33; pero en el Breeland el afán de aventura se ve con menos recelo que en la Comarca.",
           allowWeapons: [
             "Hacha",
-            "Bogen",
-            "Dolch",
-            "Keule",
-            "Knüppel",
-            "Kurzschwert",
+            "Arco",
+            "Daga",
+            "Maza",
+            "Garrote",
+            "Espada Corta",
             "Lanza Corta",
             "Lanza",
           ],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         waldlaeufer: {
           name: "Waldläufer des Nordens",
@@ -62183,7 +62183,7 @@
             Wissen: 2,
           },
           favOpts: ["Jagen", "Wissen"],
-          combat: ["Lanzas", "Schwerter"],
+          combat: ["Lanzas", "Espadas"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -62294,7 +62294,7 @@
             Wissen: 1,
           },
           favOpts: ["Handwerk", "Reisen"],
-          combat: ["Äxte", "Schwerter"],
+          combat: ["Äxte", "Espadas"],
           traits: [
             "Ernst",
             "Gebieterisch",
@@ -62382,7 +62382,7 @@
           ageHint:
             "Parten por lo general a los cincuenta años; el retiro rara vez llega antes de los noventa.",
           noWeapons: ["Arco Largo", "Lanza Larga"],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         nogrod: {
           name: "Zwerge aus Nogrod und Belegost",
@@ -62425,7 +62425,7 @@
             Wissen: 2,
           },
           favOpts: ["Beeindrucken", "Handwerk"],
-          combat: ["Äxte", "Schwerter"],
+          combat: ["Äxte", "Espadas"],
           traits: [
             "Ernst",
             "Gerissen",
@@ -62440,7 +62440,7 @@
           ageHint:
             "Como en el pueblo de Durin: suelen partir hacia los cincuenta años; el retiro rara vez llega antes de los noventa.",
           noWeapons: ["Arco Largo", "Lanza Larga"],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         beorninger: {
           name: "Beorninger",
@@ -62795,7 +62795,7 @@
             Wissen: 0,
           },
           favOpts: ["Beeindrucken", "Kriegskunst"],
-          combat: ["Schwerter", "Lanzas"],
+          combat: ["Espadas", "Lanzas"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -63035,7 +63035,7 @@
 
       const WEAPONS = [
         {
-          n: "Dolch",
+          n: "Daga",
           p: "Raufen",
           dmg: 2,
           inj: "14",
@@ -63043,7 +63043,7 @@
           note: "Arma de pelea",
         },
         {
-          n: "Knüppel",
+          n: "Garrote",
           p: "Raufen",
           dmg: 3,
           inj: "12",
@@ -63051,7 +63051,7 @@
           note: "Arma de pelea",
         },
         {
-          n: "Keule",
+          n: "Maza",
           p: "Raufen",
           dmg: 4,
           inj: "14",
@@ -63059,17 +63059,17 @@
           note: "Arma de pelea",
         },
         {
-          n: "Kurzschwert",
-          p: "Schwerter",
+          n: "Espada Corta",
+          p: "Espadas",
           dmg: 3,
           inj: "16",
           load: 1,
           note: "—",
         },
-        { n: "Schwert", p: "Schwerter", dmg: 4, inj: "16", load: 2, note: "—" },
+        { n: "Espada", p: "Espadas", dmg: 4, inj: "16", load: 2, note: "—" },
         {
-          n: "Langschwert",
-          p: "Schwerter",
+          n: "Espada Larga",
+          p: "Espadas",
           dmg: 5,
           inj: "16/18",
           load: 3,
@@ -63104,7 +63104,7 @@
         },
         { n: "Hacha", p: "Äxte", dmg: 5, inj: "18", load: 2, note: "—" },
         {
-          n: "Langaxt",
+          n: "Hacha Larga",
           p: "Äxte",
           dmg: 6,
           inj: "18/20",
@@ -63113,7 +63113,7 @@
           h: "12",
         },
         {
-          n: "Zweihandaxt",
+          n: "HachaADosManos",
           p: "Äxte",
           dmg: 7,
           inj: "20",
@@ -63122,7 +63122,7 @@
           h: "2",
         },
         {
-          n: "Zweihandhacke",
+          n: "Gran Hacha",
           p: "Äxte",
           dmg: 7,
           inj: "18",
@@ -63131,7 +63131,7 @@
           h: "2",
         },
         {
-          n: "Bogen",
+          n: "Arco",
           p: "Bögen",
           dmg: 3,
           inj: "14",
@@ -63151,17 +63151,17 @@
       ];
       const ARMOURS = [
         { n: "Keine Rüstung", prot: 0, load: 0, min: null },
-        { n: "Lederwams", prot: 1, load: 3, min: null },
-        { n: "Lederrüstung", prot: 2, load: 6, min: null },
-        { n: "Kettenhemd", prot: 3, load: 9, min: "Gewöhnlich" },
-        { n: "Kettenrüstung", prot: 4, load: 12, min: "Wohlhabend" },
+        { n: "Jubón de cuero", prot: 1, load: 3, min: null },
+        { n: "Coraza de cuero", prot: 2, load: 6, min: null },
+        { n: "Cota de malla", prot: 3, load: 9, min: "Gewöhnlich" },
+        { n: "Armadura de malla", prot: 4, load: 12, min: "Wohlhabend" },
       ];
       const HELM = { n: "Helm", prot: 1, load: 4 };
       const SHIELDS = [
-        { n: "Kein Schild", par: 0, load: 0, min: null },
-        { n: "Faustschild", par: 1, load: 2, min: null },
-        { n: "Schild", par: 2, load: 4, min: "Gewöhnlich" },
-        { n: "Großer Schild", par: 3, load: 6, min: "Wohlhabend" },
+        { n: "Sin Escudo", par: 0, load: 0, min: null },
+        { n: "Broquel", par: 1, load: 2, min: null },
+        { n: "Escudo", par: 2, load: 4, min: "Gewöhnlich" },
+        { n: "Escudo grande", par: 3, load: 6, min: "Wohlhabend" },
       ];
       const REWARDS = {
         gutsitzend: {
@@ -63541,7 +63541,7 @@
           extraWeapon: "",
           armour: "Keine Rüstung",
           helm: false,
-          shield: "Kein Schild",
+          shield: "Sin Escudo",
           items: [],
           reward: { id: null, target: null },
           virtue: { id: null, skills: [], sg: null },
@@ -63889,7 +63889,7 @@
         if (!armourAllowed(ARMOURS.find((a) => a.n === S.armour) || ARMOURS[0]))
           S.armour = "Keine Rüstung";
         if (!shieldAllowed(SHIELDS.find((s) => s.n === S.shield) || SHIELDS[0]))
-          S.shield = "Kein Schild";
+          S.shield = "Sin Escudo";
         const n = ITEMS_N[c.std];
         S.items = S.items.slice(0, n);
         while (S.items.length < n) S.items.push({ text: "", skill: "" });
@@ -63914,7 +63914,7 @@
           out.push({ key: "armour", label: S.armour });
         if (r.on.includes("helm") && S.helm)
           out.push({ key: "helm", label: "Helm" });
-        if (r.on.includes("shield") && S.shield !== "Kein Schild")
+        if (r.on.includes("shield") && S.shield !== "Sin Escudo")
           out.push({ key: "shield", label: S.shield });
         return out;
       }
@@ -64116,13 +64116,13 @@
           });
           S.weapons[p] = wpick(opts, w).n;
         });
-        S.extraWeapon = Math.random() < 0.35 ? "Dolch" : "";
+        S.extraWeapon = Math.random() < 0.35 ? "Daga" : "";
         const arms = ARMOURS.filter(armourAllowed).filter(
           (x) => x.n !== "Keine Rüstung",
         );
         const aw = arms.map((x) => {
           let v = 1 + x.prot;
-          if (c.std === "Bescheiden" && x.n === "Lederrüstung") v += 1;
+          if (c.std === "Bescheiden" && x.n === "Coraza de cuero") v += 1;
           if (a.kraft <= 3) v -= x.prot * 0.5;
           if (S.calling === "schatzsucher" || S.calling === "bote")
             v -= x.prot * 0.4;
@@ -64136,10 +64136,10 @@
             : 0.4);
         const main = WEAPONS.find((w) => w.n === S.weapons[S.combatMain]);
         const twoH = main && main.h === "2";
-        if (twoH || Math.random() < 0.2) S.shield = "Kein Schild";
+        if (twoH || Math.random() < 0.2) S.shield = "Sin Escudo";
         else {
           const sh = SHIELDS.filter(shieldAllowed).filter(
-            (s) => s.n !== "Kein Schild",
+            (s) => s.n !== "Sin Escudo",
           );
           S.shield = wpick(
             sh,
@@ -64201,7 +64201,7 @@
           );
         }
         if (S.helm) opts.push({ id: "gutsitzend", t: "helm", w: 0.7 });
-        if (S.shield !== "Kein Schild")
+        if (S.shield !== "Sin Escudo")
           opts.push({ id: "verstaerkt", t: "shield", w: 2.5 });
         if (!opts.length) {
           S.reward = { id: null, target: null };
@@ -65653,7 +65653,7 @@
               (g.helm.mods.length ? ` (${g.helm.mods.join(", ")})` : ""),
             load: g.helm.load,
           });
-        if (g.shield.n !== "Kein Schild")
+        if (g.shield.n !== "Sin Escudo")
           armour.push({
             name:
               g.shield.n +
@@ -65703,7 +65703,7 @@
               }
             : null,
           shield:
-            g.shield.n !== "Kein Schild"
+            g.shield.n !== "Sin Escudo"
               ? {
                   name:
                     g.shield.n +
@@ -77215,7 +77215,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
             "Der Held ist festgehalten: nur Offensiv und Raufen; befreit sich mit 1 Erfolgssymbol eines gelungenen Angriffs.",
           ],
         };
-        const isRanged = (w) => /Bogen|^Lanza|Lanza Corta/.test(w.n);
+        const isRanged = (w) => /Arco|^Lanza|Lanza Corta/.test(w.n);
         function poolIdx(n) {
           return pool().findIndex((f) => f.n === n);
         }
@@ -82616,7 +82616,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
                 (h) =>
                   !f.surprised[h.id] &&
                   h.snap.w.some(
-                    (w) => /Bogen|Lanza/.test(w[0]) && !/LanzaLarga/.test(w[0]),
+                    (w) => /Arco|Lanza/.test(w[0]) && !/LanzaLarga/.test(w[0]),
                   ),
               );
               x += `<div class="gm-sub"><div class="t">① Los héroes disparan</div><p class="gm-hint" style="margin:0 0 4px">${shooters.length ? shooters.map((h) => E(h.snap.n)).join(", ") + " tiran por sí mismos. Anota los impactos abajo en el enemigo." : "Ningún héroe tiene arma de proyectil o arrojadiza (o todos están sorprendidos)."}</p>
@@ -84516,7 +84516,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Especialmente mortal",
             cr: "en",
-            it: ["nah", "fern", "bogen"],
+            it: ["nah", "fern", "arco"],
             kw: "toed",
             bann: "n",
             d: "Élfico: Herida +4. Númenóreano: Herida +2, contra seres malditos + Coraje, si es más.",
@@ -84532,7 +84532,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Especialmente pesada",
             cr: "zn",
-            it: ["nah", "fern", "bogen"],
+            it: ["nah", "fern", "arco"],
             kw: "schwer",
             bann: "n",
             d: "Enano: Daño +2. Númenóreano: Daño +1, contra seres malditos + Coraje, si es más.",
@@ -84548,7 +84548,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Matador de enemigos",
             cr: "en",
-            it: ["nah", "fern", "bogen"],
+            it: ["nah", "fern", "arco"],
             bann: "a",
             d: "Golpe perforante contra un ser maldito: su tirada de PROTECCIÓN queda en desventaja (si ya lo estaba: una herida al instante).",
           },
@@ -84561,7 +84561,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Disparo certero",
             cr: "ezn",
-            it: ["fern", "bogen"],
+            it: ["fern", "arco"],
             d: "Sin penalizaciones por viento, oscuridad u otras dificultades.",
           },
           {
@@ -84579,7 +84579,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Acero ligero",
             cr: "n",
-            it: ["bogen"],
+            it: ["arco"],
             d: "Siempre una salva inicial adicional, aunque normalmente no se permita (salvo por sorpresa). No requiere maldición.",
           },
           {
@@ -84616,7 +84616,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Arma rúnica",
             cr: "ze",
-            it: ["nah", "fern", "bogen"],
+            it: ["nah", "fern", "arco"],
             d: "Los ataques ignoran Agotado y Desesperado.",
           },
           {
@@ -84628,16 +84628,16 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           {
             n: "Flecha punzante",
             cr: "e",
-            it: ["fern", "bogen"],
+            it: ["fern", "arco"],
             bann: "a",
             d: "Un acierto quita 1 de Odio o Determinación; contra seres malditos, 3.",
           },
         ];
         /* recompensas corrientes, pág. 79 */
         const H_RW = [
-          { n: "Mortal", it: ["nah", "fern", "bogen"], kw: "toed" },
-          { n: "Afilada", it: ["nah", "fern", "bogen"], kw: "scharf" },
-          { n: "Pesada", it: ["nah", "fern", "bogen"], kw: "schwer" },
+          { n: "Mortal", it: ["nah", "fern", "arco"], kw: "toed" },
+          { n: "Afilada", it: ["nah", "fern", "arco"], kw: "scharf" },
+          { n: "Pesada", it: ["nah", "fern", "arco"], kw: "schwer" },
           {
             n: "Obra maestra",
             it: ["ruest", "kette", "helm", "schild"],
@@ -84655,15 +84655,15 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           ["Lanza", "nah"],
           ["Hacha", "nah"],
           ["Hacha grande", "nah"],
-          ["Arco", "bogen"],
-          ["Arco largo", "bogen"],
+          ["Arco", "arco"],
+          ["Arco largo", "arco"],
           ["Cota de malla", "kette"],
           ["Armadura de cuero", "ruest"],
           ["Yelmo", "helm"],
           ["Escudo", "schild"],
         ];
         function hItemCat(n) {
-          if (/bogen|arco/i.test(n)) return "bogen";
+          if (/arco|arco/i.test(n)) return "arco";
           if (/kette|malla/i.test(n)) return "kette";
           if (/rüstung|wams|panzer|armadura|cuero/i.test(n)) return "ruest";
           if (/helm|yelmo/i.test(n)) return "helm";
@@ -84832,7 +84832,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
           const cat = it[1];
           const cw = {
             nah: { e: 3, z: 3, n: 3 },
-            bogen: { e: 3, z: 0, n: 2 },
+            arco: { e: 3, z: 0, n: 2 },
             fern: { e: 3, z: 1, n: 2 },
             ruest: { e: 1, z: 4, n: 0.3 },
             kette: { e: 1, z: 4, n: 0.3 },
@@ -84857,7 +84857,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
             }
             return ks[0];
           })();
-          const weapon = ["nah", "fern", "bogen"].includes(cat);
+          const weapon = ["nah", "fern", "arco"].includes(cat);
           let bann = [];
           if (weapon && cr === "e")
             bann = [

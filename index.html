@@ -86643,14 +86643,14 @@
 
         // ---------- Kampffähigkeiten, Belohnungen, Vorteile ----------
         heading("Habilidades de combate", 28 + AW / 2, 390, { size: 9.5 });
-        ["Äxte", "Bögen", "Schwerter", "Lanzas"].forEach((p, i) => {
+        ["Äxte", "Bögen", "Espadas", "Lanzas"].forEach((p, i) => {
           const sy = 408 + i * 16.2,
             val = D ? D.combat[p] || 0 : 0;
           T(
             {
               Äxte: "Hachas",
               Bögen: "Arcos",
-              Schwerter: "Espadas",
+              Espadas: "Espadas",
               Lanzas: "Lanzas",
             }[p],
             32,
@@ -91955,7 +91955,7 @@
       };
       const ATTR = { kraft: "KRAFT", mut: "MUT", verstand: "VERSTAND" };
       const ALLSKILLS = [...SKILLS.kraft, ...SKILLS.mut, ...SKILLS.verstand];
-      const PROFS = ["Äxte", "Bögen", "Schwerter", "Lanzas"];
+      const PROFS = ["Äxte", "Bögen", "Espadas", "Lanzas"];
       const LEVELS = ["Pobre", "Común", "Próspero", "Rico", "Muy Rico"];
       const SCHATZ = {
         Pobre: 0,
@@ -92016,7 +92016,7 @@
             Wissen: 1,
           },
           favOpts: ["Athletik", "Ermutigen"],
-          combat: ["Bögen", "Schwerter"],
+          combat: ["Bögen", "Espadas"],
           traits: [
             "Eifrig",
             "Groß",
@@ -92250,7 +92250,7 @@
             Wissen: 3,
           },
           favOpts: ["Heilen", "Wahrnehmung"],
-          combat: ["Lanzas", "Schwerter"],
+          combat: ["Lanzas", "Espadas"],
           traits: [
             "Feinsinnig",
             "Fröhlich",
@@ -92335,7 +92335,7 @@
             Wissen: 0,
           },
           favOpts: ["Auftreten", "Heimlichkeit"],
-          combat: ["Bögen", "Schwerter"],
+          combat: ["Bögen", "Espadas"],
           traits: [
             "Ehrenhaft",
             "Eifrig",
@@ -92457,15 +92457,15 @@
             "Por lo general no se van antes de la mayoría de edad, a los 33; los más temerarios ya en sus «Veintes».",
           allowWeapons: [
             "Hacha",
-            "Bogen",
-            "Dolch",
-            "Keule",
-            "Knüppel",
-            "Kurzschwert",
+            "Arco",
+            "Daga",
+            "Maza",
+            "Garrote",
+            "Espada Corta",
             "Lanza Corta",
             "Lanza",
           ],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         bree: {
           name: "Humanos de Bree",
@@ -92592,7 +92592,7 @@
             "Cada héroe de Bree en la compañía aumenta el valor de compañía en 1.",
           extra: [
             "Medianos",
-            "Solo estas armas: Hacha, Bogen, Dolch, Keule, Knüppel, Kurzschwert, Lanza Corta, Lanza. Ningún Escudo grande. Dones culturales (desde SABIDURÍA 2) solo de: Bree-Pony, Mut der Verzweiflung, Kleines Volk, Seltsam wie Neuigkeiten aus Bree, Die Kunst des Rauchens, Zäh wie alte Baumwurzeln.",
+            "Solo estas armas: Hacha, Arco, Daga, Maza, Garrote, Espada Corta, Lanza Corta, Lanza. Ningún Escudo grande. Dones culturales (desde SABIDURÍA 2) solo de: Bree-Pony, Mut der Verzweiflung, Kleines Volk, Seltsam wie Neuigkeiten aus Bree, Die Kunst des Rauchens, Zäh wie alte Baumwurzeln.",
           ],
           attrs: [
             [2, 5, 7],
@@ -92651,15 +92651,15 @@
             "Como todos los hobbits, por lo general no se van antes de la mayoría de edad a los 33; en el Breeland, sin embargo, las ganas de aventura se miran con menos recelo que en la Comarca.",
           allowWeapons: [
             "Hacha",
-            "Bogen",
-            "Dolch",
-            "Keule",
-            "Knüppel",
-            "Kurzschwert",
+            "Arco",
+            "Daga",
+            "Maza",
+            "Garrote",
+            "Espada Corta",
             "Lanza Corta",
             "Lanza",
           ],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         waldlaeufer: {
           name: "Guardabosques del Norte",
@@ -92701,7 +92701,7 @@
             Wissen: 2,
           },
           favOpts: ["Jagen", "Wissen"],
-          combat: ["Lanzas", "Schwerter"],
+          combat: ["Lanzas", "Espadas"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -92812,7 +92812,7 @@
             Wissen: 1,
           },
           favOpts: ["Handwerk", "Reisen"],
-          combat: ["Äxte", "Schwerter"],
+          combat: ["Äxte", "Espadas"],
           traits: [
             "Ernst",
             "Gebieterisch",
@@ -92900,7 +92900,7 @@
           ageHint:
             "Aufbruch meist mit fünfzig Jahren; Ruhestand selten vor neunzig.",
           noWeapons: ["Arco Largo", "Lanza Larga"],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         nogrod: {
           name: "Enanos de Nogrod y Belegost",
@@ -92943,7 +92943,7 @@
             Wissen: 2,
           },
           favOpts: ["Beeindrucken", "Handwerk"],
-          combat: ["Äxte", "Schwerter"],
+          combat: ["Äxte", "Espadas"],
           traits: [
             "Ernst",
             "Gerissen",
@@ -92958,7 +92958,7 @@
           ageHint:
             "Como el pueblo de Durin: parten por lo general a los cincuenta años; el retiro rara vez antes de los noventa.",
           noWeapons: ["Arco Largo", "Lanza Larga"],
-          noShields: ["Großer Schild"],
+          noShields: ["Escudo grande"],
         },
         beorninger: {
           name: "Beórnida",
@@ -93312,7 +93312,7 @@
             Wissen: 0,
           },
           favOpts: ["Beeindrucken", "Kriegskunst"],
-          combat: ["Schwerter", "Lanzas"],
+          combat: ["Espadas", "Lanzas"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -93552,7 +93552,7 @@
 
       const WEAPONS = [
         {
-          n: "Dolch",
+          n: "Daga",
           p: "Raufen",
           dmg: 2,
           inj: "14",
@@ -93560,7 +93560,7 @@
           note: "Arma de pelea",
         },
         {
-          n: "Knüppel",
+          n: "Garrote",
           p: "Raufen",
           dmg: 3,
           inj: "12",
@@ -93568,7 +93568,7 @@
           note: "Arma de pelea",
         },
         {
-          n: "Keule",
+          n: "Maza",
           p: "Raufen",
           dmg: 4,
           inj: "14",
@@ -93576,17 +93576,17 @@
           note: "Arma de pelea",
         },
         {
-          n: "Kurzschwert",
-          p: "Schwerter",
+          n: "Espada Corta",
+          p: "Espadas",
           dmg: 3,
           inj: "16",
           load: 1,
           note: "—",
         },
-        { n: "Schwert", p: "Schwerter", dmg: 4, inj: "16", load: 2, note: "—" },
+        { n: "Espada", p: "Espadas", dmg: 4, inj: "16", load: 2, note: "—" },
         {
-          n: "Langschwert",
-          p: "Schwerter",
+          n: "Espada Larga",
+          p: "Espadas",
           dmg: 5,
           inj: "16/18",
           load: 3,
@@ -93621,7 +93621,7 @@
         },
         { n: "Hacha", p: "Äxte", dmg: 5, inj: "18", load: 2, note: "—" },
         {
-          n: "Langaxt",
+          n: "Hacha Larga",
           p: "Äxte",
           dmg: 6,
           inj: "18/20",
@@ -93630,7 +93630,7 @@
           h: "12",
         },
         {
-          n: "Zweihandaxt",
+          n: "Hacha a dos manos",
           p: "Äxte",
           dmg: 7,
           inj: "20",
@@ -93639,7 +93639,7 @@
           h: "2",
         },
         {
-          n: "Zweihandhacke",
+          n: "Gran hacha",
           p: "Äxte",
           dmg: 7,
           inj: "18",
@@ -93648,7 +93648,7 @@
           h: "2",
         },
         {
-          n: "Bogen",
+          n: "Arco",
           p: "Bögen",
           dmg: 3,
           inj: "14",
@@ -93668,17 +93668,17 @@
       ];
       const ARMOURS = [
         { n: "Keine Rüstung", prot: 0, load: 0, min: null },
-        { n: "Lederwams", prot: 1, load: 3, min: null },
-        { n: "Lederrüstung", prot: 2, load: 6, min: null },
-        { n: "Kettenhemd", prot: 3, load: 9, min: "Común" },
-        { n: "Kettenrüstung", prot: 4, load: 12, min: "Próspero" },
+        { n: "Jubón de cuero", prot: 1, load: 3, min: null },
+        { n: "Coraza de cuero", prot: 2, load: 6, min: null },
+        { n: "Cota de malla", prot: 3, load: 9, min: "Común" },
+        { n: "Armadura de malla", prot: 4, load: 12, min: "Próspero" },
       ];
       const HELM = { n: "Helm", prot: 1, load: 4 };
       const SHIELDS = [
-        { n: "Kein Schild", par: 0, load: 0, min: null },
-        { n: "Faustschild", par: 1, load: 2, min: null },
-        { n: "Schild", par: 2, load: 4, min: "Común" },
-        { n: "Großer Schild", par: 3, load: 6, min: "Próspero" },
+        { n: "Sin Escudo", par: 0, load: 0, min: null },
+        { n: "Broquel", par: 1, load: 2, min: null },
+        { n: "Escudo", par: 2, load: 4, min: "Común" },
+        { n: "Escudo grande", par: 3, load: 6, min: "Próspero" },
       ];
       const REWARDS = {
         gutsitzend: {
@@ -94054,7 +94054,7 @@
           extraWeapon: "",
           armour: "Keine Rüstung",
           helm: false,
-          shield: "Kein Schild",
+          shield: "Sin Escudo",
           items: [],
           reward: { id: null, target: null },
           virtue: { id: null, skills: [], sg: null },
@@ -94401,7 +94401,7 @@
         if (!armourAllowed(ARMOURS.find((a) => a.n === S.armour) || ARMOURS[0]))
           S.armour = "Keine Rüstung";
         if (!shieldAllowed(SHIELDS.find((s) => s.n === S.shield) || SHIELDS[0]))
-          S.shield = "Kein Schild";
+          S.shield = "Sin Escudo";
         const n = ITEMS_N[c.std];
         S.items = S.items.slice(0, n);
         while (S.items.length < n) S.items.push({ text: "", skill: "" });
@@ -94426,7 +94426,7 @@
           out.push({ key: "armour", label: uiItem(S.armour) });
         if (r.on.includes("helm") && S.helm)
           out.push({ key: "helm", label: "Yelmo" });
-        if (r.on.includes("shield") && S.shield !== "Kein Schild")
+        if (r.on.includes("shield") && S.shield !== "Sin Escudo")
           out.push({ key: "shield", label: uiItem(S.shield) });
         return out;
       }
@@ -94628,13 +94628,13 @@
           });
           S.weapons[p] = wpick(opts, w).n;
         });
-        S.extraWeapon = Math.random() < 0.35 ? "Dolch" : "";
+        S.extraWeapon = Math.random() < 0.35 ? "Daga" : "";
         const arms = ARMOURS.filter(armourAllowed).filter(
           (x) => x.n !== "Keine Rüstung",
         );
         const aw = arms.map((x) => {
           let v = 1 + x.prot;
-          if (c.std === "Pobre" && x.n === "Lederrüstung") v += 1;
+          if (c.std === "Pobre" && x.n === "Coraza de cuero") v += 1;
           if (a.kraft <= 3) v -= x.prot * 0.5;
           if (S.calling === "schatzsucher" || S.calling === "bote")
             v -= x.prot * 0.4;
@@ -94648,10 +94648,10 @@
             : 0.4);
         const main = WEAPONS.find((w) => w.n === S.weapons[S.combatMain]);
         const twoH = main && main.h === "2";
-        if (twoH || Math.random() < 0.2) S.shield = "Kein Schild";
+        if (twoH || Math.random() < 0.2) S.shield = "Sin Escudo";
         else {
           const sh = SHIELDS.filter(shieldAllowed).filter(
-            (s) => s.n !== "Kein Schild",
+            (s) => s.n !== "Sin Escudo",
           );
           S.shield = wpick(
             sh,
@@ -94713,7 +94713,7 @@
           );
         }
         if (S.helm) opts.push({ id: "gutsitzend", t: "helm", w: 0.7 });
-        if (S.shield !== "Kein Schild")
+        if (S.shield !== "Sin Escudo")
           opts.push({ id: "verstaerkt", t: "shield", w: 2.5 });
         if (!opts.length) {
           S.reward = { id: null, target: null };
@@ -94925,7 +94925,7 @@
       const UI_PROF = {
         Äxte: "Hachas",
         Bögen: "Arcos",
-        Schwerter: "Espadas",
+        Espadas: "Espadas",
         Lanzas: "Lanzas",
       };
       const UI_EN = {
@@ -94954,7 +94954,7 @@
       };
       const UI_NOITEM = {
         "Keine Rüstung": "Sin armadura",
-        "Kein Schild": "Sin escudo",
+        "Sin Escudo": "Sin escudo",
       };
       const uiItem = (n) => UI_NOITEM[n] || n;
       const UI_TR = {
@@ -96258,7 +96258,7 @@
               (g.helm.mods.length ? ` (${g.helm.mods.join(", ")})` : ""),
             load: g.helm.load,
           });
-        if (g.shield.n !== "Kein Schild")
+        if (g.shield.n !== "Sin Escudo")
           armour.push({
             name:
               g.shield.n +
@@ -96313,7 +96313,7 @@
               }
             : null,
           shield:
-            g.shield.n !== "Kein Schild"
+            g.shield.n !== "Sin Escudo"
               ? {
                   name:
                     g.shield.n +
@@ -99125,15 +99125,15 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 h += `<div class="dt-note"><b>¡Golpe perforante!</b> El enemigo tira PROTECCIÓN contra lesión <b>${inj}</b>.</div>`;
               else if (
                 r.icons &&
-                ["Bögen", "Lanzas", "Schwerter"].includes(cfg.prof)
+                ["Bögen", "Lanzas", "Espadas"].includes(cfg.prof)
               ) {
-                const add = { Schwerter: 1, Bögen: 2, Lanzas: 3 }[cfg.prof];
+                const add = { Espadas: 1, Bögen: 2, Lanzas: 3 }[cfg.prof];
                 if (r.kept !== 11 && r.kept + add >= cfg.piercing)
                   h += `<div class="dt-note">Con <b>Atravesar</b> (+${add}) se convierte en golpe perforante (lesión ${inj}).</div>`;
               }
               if (r.icons) {
                 const kr = attrs().kraft + (cfg.hands === 2 ? 1 : 0);
-                h += `<div class="dt-note">Por símbolo: Golpe certero (+${kr} daño)${cfg.prof !== "Bögen" ? ` · Desviar (Parada +${{ Äxte: 1, Raufen: 1, Schwerter: 2, Lanzas: 3 }[cfg.prof] || 1})` : ""}${["Bögen", "Lanzas", "Schwerter"].includes(cfg.prof) ? " · Perforar" : ""}${S.shield && S.shield !== "Kein Schild" ? " · Embate de escudo" : ""}</div>`;
+                h += `<div class="dt-note">Por símbolo: Golpe certero (+${kr} daño)${cfg.prof !== "Bögen" ? ` · Desviar (Parada +${{ Äxte: 1, Raufen: 1, Espadas: 2, Lanzas: 3 }[cfg.prof] || 1})` : ""}${["Bögen", "Lanzas", "Espadas"].includes(cfg.prof) ? " · Perforar" : ""}${S.shield && S.shield !== "Sin Escudo" ? " · Embate de escudo" : ""}</div>`;
               }
             }
             if (R.foeHit) {
@@ -101870,7 +101870,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 pierce:
                   r.kept === 12 || (r.kept !== 11 && r.kept >= cfg.piercing),
               };
-              const add = { Schwerter: 1, Bögen: 2, Lanzas: 3 }[cfg.prof];
+              const add = { Espadas: 1, Bögen: 2, Lanzas: 3 }[cfg.prof];
               R.foeHit.via =
                 !R.foeHit.pierce &&
                 r.icons > 0 &&
@@ -102448,7 +102448,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             "Rondas de combate cuerpo a cuerpo",
             "Fin del combate",
           ];
-          const RANGED = /Bogen|Wurf|^Lanza$|LanzaCorta/i;
+          const RANGED = /Arco|Wurf|^Lanza$|LanzaCorta/i;
           function foeResBox(c) {
             if (!DT.foeRes) return "";
             const fr = DT.foeRes;
