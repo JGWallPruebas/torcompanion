@@ -56029,7 +56029,7 @@
 
         // ---------- Kampffähigkeiten, Belohnungen, Vorteile ----------
         heading("Habilidades de combate", 28 + AW / 2, 390, { size: 9.5 });
-        ["Äxte", "Bögen", "Schwerter", "Speere"].forEach((p, i) => {
+        ["Äxte", "Bögen", "Schwerter", "Lanzas"].forEach((p, i) => {
           const sy = 408 + i * 16.2,
             val = D ? D.combat[p] || 0 : 0;
           T(p, 32, sy, { size: 10.5 });
@@ -61278,7 +61278,7 @@
         Äxte: "Hachas",
         Bögen: "Arcos",
         Schwerter: "Espadas",
-        Speere: "Lanzas",
+        Lanzas: "Lanzas",
         Bescheiden: "Pobre",
         Gewöhnlich: "Común",
         Wohlhabend: "Próspero",
@@ -61375,9 +61375,9 @@
         Kurzschwert: "Espada corta",
         Schwert: "Espada",
         Langschwert: "Espada larga",
-        Kurzspeer: "Lanza corta",
-        Speer: "Lanza",
-        Langspeer: "Pica",
+        LanzaCorta: "Lanza corta",
+        Lanza: "Lanza",
+        LanzaLarga: "Lanza Larga",
         Axt: "Hacha",
         Langaxt: "Hacha larga",
         Zweihandaxt: "Hacha a dos manos",
@@ -61428,7 +61428,7 @@
       };
       const ATTR = { kraft: "KRAFT", mut: "MUT", verstand: "VERSTAND" };
       const ALLSKILLS = [...SKILLS.kraft, ...SKILLS.mut, ...SKILLS.verstand];
-      const PROFS = ["Äxte", "Bögen", "Schwerter", "Speere"];
+      const PROFS = ["Äxte", "Bögen", "Schwerter", "Lanzas"];
       const LEVELS = [
         "Bescheiden",
         "Gewöhnlich",
@@ -61619,7 +61619,7 @@
             Wissen: 3,
           },
           favOpts: ["Musizieren", "Wissen"],
-          combat: ["Bögen", "Speere"],
+          combat: ["Bögen", "Lanzas"],
           traits: [
             "Feinsinnig",
             "Flink",
@@ -61732,7 +61732,7 @@
             Wissen: 3,
           },
           favOpts: ["Heilen", "Wahrnehmung"],
-          combat: ["Speere", "Schwerter"],
+          combat: ["Lanzas", "Schwerter"],
           traits: [
             "Feinsinnig",
             "Fröhlich",
@@ -61944,8 +61944,8 @@
             "Keule",
             "Knüppel",
             "Kurzschwert",
-            "Kurzspeer",
-            "Speer",
+            "Lanza Corta",
+            "Lanza",
           ],
           noShields: ["Großer Schild"],
         },
@@ -61986,7 +61986,7 @@
             Wissen: 0,
           },
           favOpts: ["Rätseln", "Verständnis"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrlich",
             "Geduldig",
@@ -62106,7 +62106,7 @@
             Wissen: 0,
           },
           favOpts: ["Rätseln", "Verständnis"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrlich",
             "Geduldig",
@@ -62138,8 +62138,8 @@
             "Keule",
             "Knüppel",
             "Kurzschwert",
-            "Kurzspeer",
-            "Speer",
+            "Lanza Corta",
+            "Lanza",
           ],
           noShields: ["Großer Schild"],
         },
@@ -62183,7 +62183,7 @@
             Wissen: 2,
           },
           favOpts: ["Jagen", "Wissen"],
-          combat: ["Speere", "Schwerter"],
+          combat: ["Lanzas", "Schwerter"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -62381,7 +62381,7 @@
           age: [50, 90],
           ageHint:
             "Parten por lo general a los cincuenta años; el retiro rara vez llega antes de los noventa.",
-          noWeapons: ["Arco Largo", "Langspeer"],
+          noWeapons: ["Arco Largo", "Lanza Larga"],
           noShields: ["Großer Schild"],
         },
         nogrod: {
@@ -62439,7 +62439,7 @@
           age: [50, 90],
           ageHint:
             "Como en el pueblo de Durin: suelen partir hacia los cincuenta años; el retiro rara vez llega antes de los noventa.",
-          noWeapons: ["Arco Largo", "Langspeer"],
+          noWeapons: ["Arco Largo", "Lanza Larga"],
           noShields: ["Großer Schild"],
         },
         beorninger: {
@@ -62480,7 +62480,7 @@
             Wissen: 0,
           },
           favOpts: ["Athletik", "Untersuchen"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrenhaft",
             "Ernst",
@@ -62592,7 +62592,7 @@
             Wissen: 2,
           },
           favOpts: ["Wahrnehmung", "Heimlichkeit"],
-          combat: ["Bögen", "Speere"],
+          combat: ["Bögen", "Lanzas"],
           traits: [
             "Flink",
             "Fröhlich",
@@ -62795,7 +62795,7 @@
             Wissen: 0,
           },
           favOpts: ["Beeindrucken", "Kriegskunst"],
-          combat: ["Schwerter", "Speere"],
+          combat: ["Schwerter", "Lanzas"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -62902,7 +62902,7 @@
             Wissen: 2,
           },
           favOpts: ["Heimlichkeit", "Jagen"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Feinsinnig",
             "Flink",
@@ -63077,16 +63077,16 @@
           h: "12",
         },
         {
-          n: "Kurzspeer",
-          p: "Speere",
+          n: "Lanza Corta",
+          p: "Lanzas",
           dmg: 3,
           inj: "14",
           load: 2,
           note: "Arrojadiza",
         },
         {
-          n: "Speer",
-          p: "Speere",
+          n: "Lanza",
+          p: "Lanzas",
           dmg: 4,
           inj: "14/16",
           load: 3,
@@ -63094,8 +63094,8 @@
           h: "12",
         },
         {
-          n: "Langspeer",
-          p: "Speere",
+          n: "Lanza Larga",
+          p: "Lanzas",
           dmg: 5,
           inj: "16",
           load: 4,
@@ -77215,7 +77215,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
             "Der Held ist festgehalten: nur Offensiv und Raufen; befreit sich mit 1 Erfolgssymbol eines gelungenen Angriffs.",
           ],
         };
-        const isRanged = (w) => /Bogen|^Speer|Kurzspeer/.test(w.n);
+        const isRanged = (w) => /Bogen|^Lanza|Lanza Corta/.test(w.n);
         function poolIdx(n) {
           return pool().findIndex((f) => f.n === n);
         }
@@ -82616,7 +82616,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
                 (h) =>
                   !f.surprised[h.id] &&
                   h.snap.w.some(
-                    (w) => /Bogen|Speer/.test(w[0]) && !/Langspeer/.test(w[0]),
+                    (w) => /Bogen|Lanza/.test(w[0]) && !/LanzaLarga/.test(w[0]),
                   ),
               );
               x += `<div class="gm-sub"><div class="t">① Los héroes disparan</div><p class="gm-hint" style="margin:0 0 4px">${shooters.length ? shooters.map((h) => E(h.snap.n)).join(", ") + " tiran por sí mismos. Anota los impactos abajo en el enemigo." : "Ningún héroe tiene arma de proyectil o arrojadiza (o todos están sorprendidos)."}</p>

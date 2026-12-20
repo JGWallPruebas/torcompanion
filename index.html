@@ -86643,7 +86643,7 @@
 
         // ---------- Kampffähigkeiten, Belohnungen, Vorteile ----------
         heading("Habilidades de combate", 28 + AW / 2, 390, { size: 9.5 });
-        ["Äxte", "Bögen", "Schwerter", "Speere"].forEach((p, i) => {
+        ["Äxte", "Bögen", "Schwerter", "Lanzas"].forEach((p, i) => {
           const sy = 408 + i * 16.2,
             val = D ? D.combat[p] || 0 : 0;
           T(
@@ -86651,7 +86651,7 @@
               Äxte: "Hachas",
               Bögen: "Arcos",
               Schwerter: "Espadas",
-              Speere: "Lanzas",
+              Lanzas: "Lanzas",
             }[p],
             32,
             sy,
@@ -91955,7 +91955,7 @@
       };
       const ATTR = { kraft: "KRAFT", mut: "MUT", verstand: "VERSTAND" };
       const ALLSKILLS = [...SKILLS.kraft, ...SKILLS.mut, ...SKILLS.verstand];
-      const PROFS = ["Äxte", "Bögen", "Schwerter", "Speere"];
+      const PROFS = ["Äxte", "Bögen", "Schwerter", "Lanzas"];
       const LEVELS = ["Pobre", "Común", "Próspero", "Rico", "Muy Rico"];
       const SCHATZ = {
         Pobre: 0,
@@ -92137,7 +92137,7 @@
             Wissen: 3,
           },
           favOpts: ["Musizieren", "Wissen"],
-          combat: ["Bögen", "Speere"],
+          combat: ["Bögen", "Lanzas"],
           traits: [
             "Feinsinnig",
             "Flink",
@@ -92250,7 +92250,7 @@
             Wissen: 3,
           },
           favOpts: ["Heilen", "Wahrnehmung"],
-          combat: ["Speere", "Schwerter"],
+          combat: ["Lanzas", "Schwerter"],
           traits: [
             "Feinsinnig",
             "Fröhlich",
@@ -92462,8 +92462,8 @@
             "Keule",
             "Knüppel",
             "Kurzschwert",
-            "Kurzspeer",
-            "Speer",
+            "Lanza Corta",
+            "Lanza",
           ],
           noShields: ["Großer Schild"],
         },
@@ -92504,7 +92504,7 @@
             Wissen: 0,
           },
           favOpts: ["Rätseln", "Verständnis"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrlich",
             "Geduldig",
@@ -92592,7 +92592,7 @@
             "Cada héroe de Bree en la compañía aumenta el valor de compañía en 1.",
           extra: [
             "Medianos",
-            "Solo estas armas: Axt, Bogen, Dolch, Keule, Knüppel, Kurzschwert, Kurzspeer, Speer. Ningún Escudo grande. Dones culturales (desde SABIDURÍA 2) solo de: Bree-Pony, Mut der Verzweiflung, Kleines Volk, Seltsam wie Neuigkeiten aus Bree, Die Kunst des Rauchens, Zäh wie alte Baumwurzeln.",
+            "Solo estas armas: Axt, Bogen, Dolch, Keule, Knüppel, Kurzschwert, Lanza Corta, Lanza. Ningún Escudo grande. Dones culturales (desde SABIDURÍA 2) solo de: Bree-Pony, Mut der Verzweiflung, Kleines Volk, Seltsam wie Neuigkeiten aus Bree, Die Kunst des Rauchens, Zäh wie alte Baumwurzeln.",
           ],
           attrs: [
             [2, 5, 7],
@@ -92624,7 +92624,7 @@
             Wissen: 0,
           },
           favOpts: ["Rätseln", "Verständnis"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrlich",
             "Geduldig",
@@ -92656,8 +92656,8 @@
             "Keule",
             "Knüppel",
             "Kurzschwert",
-            "Kurzspeer",
-            "Speer",
+            "Lanza Corta",
+            "Lanza",
           ],
           noShields: ["Großer Schild"],
         },
@@ -92701,7 +92701,7 @@
             Wissen: 2,
           },
           favOpts: ["Jagen", "Wissen"],
-          combat: ["Speere", "Schwerter"],
+          combat: ["Lanzas", "Schwerter"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -92899,7 +92899,7 @@
           age: [50, 90],
           ageHint:
             "Aufbruch meist mit fünfzig Jahren; Ruhestand selten vor neunzig.",
-          noWeapons: ["Arco Largo", "Langspeer"],
+          noWeapons: ["Arco Largo", "Lanza Larga"],
           noShields: ["Großer Schild"],
         },
         nogrod: {
@@ -92957,7 +92957,7 @@
           age: [50, 90],
           ageHint:
             "Como el pueblo de Durin: parten por lo general a los cincuenta años; el retiro rara vez antes de los noventa.",
-          noWeapons: ["Arco Largo", "Langspeer"],
+          noWeapons: ["Arco Largo", "Lanza Larga"],
           noShields: ["Großer Schild"],
         },
         beorninger: {
@@ -92998,7 +92998,7 @@
             Wissen: 0,
           },
           favOpts: ["Athletik", "Untersuchen"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Ehrenhaft",
             "Ernst",
@@ -93110,7 +93110,7 @@
             Wissen: 2,
           },
           favOpts: ["Wahrnehmung", "Heimlichkeit"],
-          combat: ["Bögen", "Speere"],
+          combat: ["Bögen", "Lanzas"],
           traits: [
             "Flink",
             "Fröhlich",
@@ -93312,7 +93312,7 @@
             Wissen: 0,
           },
           favOpts: ["Beeindrucken", "Kriegskunst"],
-          combat: ["Schwerter", "Speere"],
+          combat: ["Schwerter", "Lanzas"],
           traits: [
             "Ehrenhaft",
             "Ehrlich",
@@ -93419,7 +93419,7 @@
             Wissen: 2,
           },
           favOpts: ["Heimlichkeit", "Jagen"],
-          combat: ["Äxte", "Speere"],
+          combat: ["Äxte", "Lanzas"],
           traits: [
             "Feinsinnig",
             "Flink",
@@ -93594,16 +93594,16 @@
           h: "12",
         },
         {
-          n: "Kurzspeer",
-          p: "Speere",
+          n: "Lanza Corta",
+          p: "Lanzas",
           dmg: 3,
           inj: "14",
           load: 2,
           note: "Arma arrojadiza",
         },
         {
-          n: "Speer",
-          p: "Speere",
+          n: "Lanza",
+          p: "Lanzas",
           dmg: 4,
           inj: "14/16",
           load: 3,
@@ -93611,8 +93611,8 @@
           h: "12",
         },
         {
-          n: "Langspeer",
-          p: "Speere",
+          n: "Lanza Larga",
+          p: "Lanzas",
           dmg: 5,
           inj: "16",
           load: 4,
@@ -94926,7 +94926,7 @@
         Äxte: "Hachas",
         Bögen: "Arcos",
         Schwerter: "Espadas",
-        Speere: "Lanzas",
+        Lanzas: "Lanzas",
       };
       const UI_EN = {
         "Böse Menschen": "Hombres malvados",
@@ -99125,15 +99125,15 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 h += `<div class="dt-note"><b>¡Golpe perforante!</b> El enemigo tira PROTECCIÓN contra lesión <b>${inj}</b>.</div>`;
               else if (
                 r.icons &&
-                ["Bögen", "Speere", "Schwerter"].includes(cfg.prof)
+                ["Bögen", "Lanzas", "Schwerter"].includes(cfg.prof)
               ) {
-                const add = { Schwerter: 1, Bögen: 2, Speere: 3 }[cfg.prof];
+                const add = { Schwerter: 1, Bögen: 2, Lanzas: 3 }[cfg.prof];
                 if (r.kept !== 11 && r.kept + add >= cfg.piercing)
                   h += `<div class="dt-note">Con <b>Atravesar</b> (+${add}) se convierte en golpe perforante (lesión ${inj}).</div>`;
               }
               if (r.icons) {
                 const kr = attrs().kraft + (cfg.hands === 2 ? 1 : 0);
-                h += `<div class="dt-note">Por símbolo: Golpe certero (+${kr} daño)${cfg.prof !== "Bögen" ? ` · Desviar (Parada +${{ Äxte: 1, Raufen: 1, Schwerter: 2, Speere: 3 }[cfg.prof] || 1})` : ""}${["Bögen", "Speere", "Schwerter"].includes(cfg.prof) ? " · Perforar" : ""}${S.shield && S.shield !== "Kein Schild" ? " · Embate de escudo" : ""}</div>`;
+                h += `<div class="dt-note">Por símbolo: Golpe certero (+${kr} daño)${cfg.prof !== "Bögen" ? ` · Desviar (Parada +${{ Äxte: 1, Raufen: 1, Schwerter: 2, Lanzas: 3 }[cfg.prof] || 1})` : ""}${["Bögen", "Lanzas", "Schwerter"].includes(cfg.prof) ? " · Perforar" : ""}${S.shield && S.shield !== "Kein Schild" ? " · Embate de escudo" : ""}</div>`;
               }
             }
             if (R.foeHit) {
@@ -101870,7 +101870,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 pierce:
                   r.kept === 12 || (r.kept !== 11 && r.kept >= cfg.piercing),
               };
-              const add = { Schwerter: 1, Bögen: 2, Speere: 3 }[cfg.prof];
+              const add = { Schwerter: 1, Bögen: 2, Lanzas: 3 }[cfg.prof];
               R.foeHit.via =
                 !R.foeHit.pierce &&
                 r.icons > 0 &&
@@ -102448,7 +102448,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             "Rondas de combate cuerpo a cuerpo",
             "Fin del combate",
           ];
-          const RANGED = /Bogen|Wurf|^Speer$|Kurzspeer/i;
+          const RANGED = /Bogen|Wurf|^Lanza$|LanzaCorta/i;
           function foeResBox(c) {
             if (!DT.foeRes) return "";
             const fr = DT.foeRes;
