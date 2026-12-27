@@ -86563,7 +86563,7 @@
 
         // ---------- Attribute ----------
         const cols = [
-          { k: "kraft", n: "Fuerza", der: "Resistencia", dv: D && D.endurance },
+          { k: "kraft", n: "Fuerza", der: "Aguante", dv: D && D.endurance },
           { k: "mut", n: "Valor", der: "Esperanza", dv: D && D.hope },
           { k: "verstand", n: "Intelecto", der: "Parada", dv: D && D.parade },
         ];
@@ -86726,7 +86726,7 @@
             });
           });
         };
-        four("Resistencia", 170, [
+        four("Aguante", 170, [
           { l: "Máximo", shape: "dia", v: D && D.endurance },
           { l: "Actual", shape: "circ" },
           { l: "Carga", shape: "sq", v: D && D.load },
@@ -87340,7 +87340,7 @@
           p: "Tira **1 Dado de Héroe** (D12) y tantos **dados de éxito** (D6) como el valor de la habilidad (con 0, solo el Dado de Héroe). Suma todo: **resultado de al menos DD** = éxito.",
         },
         {
-          p: "**DD = 20 − valor del atributo** (FUERZA, VALOR o INTELECTO, según la habilidad).",
+          p: "**DD = 20 − valor del atributo** (FUERZA, CORAZÓN o MENTE, según la habilidad).",
         },
         {
           t: [
@@ -87404,7 +87404,7 @@
             ["Estado", "Cuándo", "Efecto"],
             [
               "Agotado",
-              "Resistencia igual o inferior a la Carga",
+              "Aguante igual o inferior a la Carga",
               "1, 2, 3 en dados de éxito cuentan 0",
             ],
             [
@@ -87428,9 +87428,9 @@
         { h: "Ausdauer, Hoffnung & Rast" },
         {
           b: [
-            "**Resistencia 0:** inconsciente; tras ca. 1 hora despierta con 1 punto (salvo Herido).",
-            "**Descanso corto** (al menos 1 hora, normalmente uno al día): Resistencia **+FUERZA** – los Heridos no reciben nada.",
-            "**Descanso prolongado** (una noche, normalmente uno al día): **toda** la Resistencia vuelve – los Heridos solo +FUERZA. Quien tenga Esperanza 0 recibe 1 Esperanza.",
+            "**Aguante 0:** inconsciente; tras ca. 1 hora despierta con 1 punto (salvo Herido).",
+            "**Descanso corto** (al menos 1 hora, normalmente uno al día): Aguante **+FUERZA** – los Heridos no reciben nada.",
+            "**Descanso prolongado** (una noche, normalmente uno al día): **todo** el Aguante vuelve – los Heridos solo +FUERZA. Quien tenga Esperanza 0 recibe 1 Esperanza.",
             "**Esperanza 0:** ya no hay fuerza para superarse.",
           ],
         },
@@ -87455,7 +87455,7 @@
           b: [
             "**Carga** = armas + armadura + yelmo + escudo + tesoros llevados. La fatiga de viaje la aumenta temporalmente.",
             "**Equipo de viaje** (ropa, manta, provisiones …) **no** cuenta para la carga y no hace falta anotarlo.",
-            "Consejo: mantén la carga bien por debajo de la Resistencia; si no, pronto estarás Agotado.",
+            "Consejo: mantén la carga bien por debajo del Aguante; si no, pronto estarás Agotado.",
             "**Yelmo** y escudo pueden soltarse en combate como acción secundaria.",
           ],
         },
@@ -87548,8 +87548,8 @@
           b: [
             "**Tirada de ataque:** Habilidad de combate del arma contra **FUERZA-DD + Parada del enemigo**. Sin rango: solo Dado de Héroe.",
             "**Los enemigos te aciertan** si alcanzan tu **Parada** (+ escudo).",
-            "**Impacto:** el objetivo pierde Resistencia = **Daño** del arma.",
-            "**Contragolpe:** einmal pro Runde die Resistencia-Pérdida halbieren (aufgerundet); deine nächste Acción principal stellt die Postura wieder her.",
+            "**Impacto:** el objetivo pierde Aguante = **Daño** del arma.",
+            "**Contragolpe:** einmal pro Runde die Aguante-Pérdida halbieren (aufgerundet); deine nächste Acción principal stellt die Postura wieder her.",
             "**Pelea** (sin armas, daga, porra, maza): máxima Habilidad de combate, pero −1D. Sin armas no hay Golpe penetrante.",
           ],
         },
@@ -87594,15 +87594,15 @@
             ["1–10", "Lesión grave – tantos días hasta curarse"],
             [
               "Ojo de Sauron",
-              "Lesión severa – inconsciente, Resistencia 0, moribundo",
+              "Lesión severa – inconsciente, Aguante 0, moribundo",
             ],
           ],
           w: [0.4, 0.6],
         },
         {
           b: [
-            "**Segunda herida** (Herido ya marcado): Resistencia 0, moribundo – sin más tiradas.",
-            "**Moribundo:** en ~1 hora debe lograrse una tirada de CURAR, o el héroe muere. Después, 1 Resistencia, +10 días de curación y una marca permanente.",
+            "**Segunda herida** (Herido ya marcado): Aguante 0, moribundo – sin más tiradas.",
+            "**Moribundo:** en ~1 hora debe lograrse una tirada de CURAR, o el héroe muere. Después, 1 Aguante, +10 días de curación y una marca permanente.",
             "**Primeros auxilios:** un CURAR logrado reduce el tiempo de curación en 1 día (+1 por símbolo, mín. 1). Solo una vez por lesión; un fallo solo puede repetirse tras un día.",
           ],
         },
@@ -87679,8 +87679,8 @@
         { h: "Beratung" },
         {
           b: [
-            "**Resistencia:** 3 sensato, 6 audaz, 9 increíble – tantos éxitos necesitáis.",
-            "**Presentación:** el portavoz tira (IMPRESIONAR, ACTUAR, ENIGMAS). Lograda: intentos = Resistencia +1 por símbolo. Fallida: intentos = Resistencia, pero el fracaso se vuelve Fatal.",
+            "**Aguante:** 3 sensato, 6 audaz, 9 increíble – tantos éxitos necesitáis.",
+            "**Presentación:** el portavoz tira (IMPRESIONAR, ACTUAR, ENIGMAS). Lograda: intentos = Aguante +1 por símbolo. Fallida: intentos = Aguante, pero el fracaso se vuelve Fatal.",
             "**Interacción:** reunir tiradas logradas; cada símbolo cuenta como un éxito más. Oyentes reacios −1D, amistosos (1D). El buen rol puede dar (1D)/(2D).",
             "**Final:** Éxito – objetivo alcanzado. Insuficiente – rendirse o éxito con complicación. **Fatal** – os consideran una amenaza.",
           ],
@@ -88202,7 +88202,7 @@
           b: [
             "**Límite de tiempo** (número de tiradas del grupo): poco tiempo = Dificultad, bastante = +1, mucho = +2. Sin presión de tiempo, fijar cuántas veces se tira (p. ej. 2× al día).",
             "Se permiten habilidades distintas, también la misma varias veces.",
-            "Tirada fallida según el nivel de peligro: retraso, fracaso con complicación (p. ej. pérdida de Resistencia) o Fatal (tarea fracasada definitivamente).",
+            "Tirada fallida según el nivel de peligro: retraso, fracaso con complicación (p. ej. pérdida de Aguante) o Fatal (tarea fracasada definitivamente).",
           ],
         },
         { h2: "Pruebas enfrentadas" },
@@ -88227,8 +88227,8 @@
         {
           t: [
             ["Dado de Héroe", "El héroe está …"],
-            ["Ojo de Sauron", "inconsciente – Resistencia 0"],
-            ["1–10", "malherido – pierde tanta Resistencia"],
+            ["Ojo de Sauron", "inconsciente – Aguante 0"],
+            ["1–10", "malherido – pierde tanta Aguante"],
             ["Runa de Gandalf", "ileso"],
           ],
           w: [0.35, 0.65],
@@ -88261,7 +88261,7 @@
         },
         {
           b: [
-            "**¿Cada cuánto tirar?** Frío cada media hora, fuego y asfixia cada ronda, veneno cada día. Resistencia 0 por frío, asfixia, veneno: moribundo. Por caída y fuego: Herido.",
+            "**¿Cada cuánto tirar?** Frío cada media hora, fuego y asfixia cada ronda, veneno cada día. Aguante 0 por frío, asfixia, veneno: moribundo. Por caída y fuego: Herido.",
             "Regla práctica: éxito con complicación = leve, fracaso con complicación = grave, Fatal = severa.",
             "**Accidentes mortales** (caída sobre roca, atrapado en el fuego): Herido o moribundo significa muerte inmediata.",
             "**Veneno:** no es posible descansar; la Runa de Gandalf en la tirada diaria cura. CURAR al amanecer lo elimina (grave −1D, severa −2D).",
@@ -88275,10 +88275,10 @@
             ["Valor", "Significado"],
             [
               "Nivel de atributo",
-              "reemplaza a FUERZA/VALOR/INTELECTO; bonificación para Golpe fuerte y algunas habilidades",
+              "reemplaza a FUERZA/CORAZÓN/MENTE; bonificación para Golpe fuerte y algunas habilidades",
             ],
             [
-              "Resistencia",
+              "Aguante",
               "con 0 el adversario queda fuera de combate (quizá aún salvable)",
             ],
             ["Poder", "Ataques por ronda **y** heridas que lo matan"],
@@ -88316,7 +88316,7 @@
         { h2: "Efectos especiales de los adversarios (por símbolo)" },
         {
           b: [
-            "**Golpe fuerte** (todos): + nivel de atributo de pérdida de Resistencia.",
+            "**Golpe fuerte** (todos): + nivel de atributo de pérdida de Aguante.",
             "**Perforar:** Dado de Héroe +2.",
             "**Apresar:** el objetivo solo puede Ofensiva y solo Pelea; se libera con un símbolo de un ataque logrado.",
             "**Destrozar escudo:** se pierde el bonus de escudo (una Recompensa o hechizo lo protege).",
@@ -88327,7 +88327,7 @@
         {
           b: [
             "**Aversión (objetivo):** contra este pueblo, todas las tiradas Favorecidas.",
-            "**Tenacidad aborrecible:** si la Resistencia cayera a 0, en su lugar Golpe penetrante; si sobrevive, recupera Resistencia completa.",
+            "**Tenacidad aborrecible:** si la Aguante cayera a 0, en su lugar Golpe penetrante; si sobrevive, recupera Aguante completa.",
             "**Miedo al fuego:** cada ronda en cuerpo a cuerpo con portador de antorcha −1 Odio.",
             "**Torpe de entendederas:** un héroe en Ofensiva tira ENIGMAS (acción principal): −1 Odio (+1 por símbolo).",
             "**Habitante de las tinieblas:** en la oscuridad, ataques Favorecidos.",
@@ -88336,9 +88336,9 @@
             "**Cobardía:** afectado por Intimidar del enemigo: −1 punto adicional.",
             "**Infundir temor:** 1 Odio: todos los héroes a la vista +Sombra (Terror); quien falle la prueba no puede gastar Esperanza en combate.",
             "**Pueblo furioso:** 1 Det.: (1D) y ataque Favorecido.",
-            "**Tenacidad aborrecible (Moria):** si la Resistencia cayera a 0, en su lugar Golpe penetrante; si sobrevive, recupera la mitad de su Resistencia máxima.",
+            "**Tenacidad aborrecible (Moria):** si la Aguante cayera a 0, en su lugar Golpe penetrante; si sobrevive, recupera la mitad de su Aguante máxima.",
             "**Armadura gruesa:** 1 Odio: (2D) a la tirada de protección.",
-            "**Llama de Udûn:** quien le alcance en cuerpo a cuerpo sufre una Pérdida de Resistencia grave por fuego – salvo que esté cubierto de agua.",
+            "**Llama de Udûn:** quien le alcance en cuerpo a cuerpo sufre una Pérdida de Aguante grave por fuego – salvo que esté cubierto de agua.",
             "**Veneno:** si un ataque causa una herida, el objetivo también queda envenenado (GRW pág. 134).",
             "**Alas espantosas:** puede atacar a cualquier héroe en cualquier postura, también Retaguardia.",
             "**Furioso:** 1 Det.: (1D) y ataque Favorecido.",
@@ -88352,7 +88352,7 @@
             "**Aspecto espantoso:** al inicio del combate todos a la vista +3 Sombra (Terror); prueba fallida = sin Esperanza en el combate.",
             "**Rugido victorioso:** 1 punto: todos los demás aliados +1 punto.",
             "**Herida mortal:** tirar la gravedad de herida Desfavorecida.",
-            "**Inmortal:** 1 Odio: anular una herida o, con Resistencia 0, Resistencia completa – no contra armas mágicas que anulan.",
+            "**Inmortal:** 1 Odio: anular una herida o, con Aguante 0, Aguante completa – no contra armas mágicas que anulan.",
           ],
         },
 
@@ -88824,12 +88824,12 @@
         {
           b: [
             "Primero aclarad **qué** quiere lograr la comunidad y **qué ofrece**.",
-            "De ahí surge la Resistencia: tantos éxitos necesita la comunidad.",
+            "De ahí surge el Aguante: tantos éxitos necesita la comunidad.",
           ],
         },
         {
           t: [
-            ["Resistencia", "Petición", "Para la otra parte …"],
+            ["Aguante", "Petición", "Para la otra parte …"],
             ["3", "Sensata", "no pierde nada o recibe algo equivalente"],
             ["6", "Audaz", "beneficia a los héroes más que a ellos"],
             ["9", "Escandalosa", "peligrosa o sin ganancia"],
@@ -88856,8 +88856,8 @@
             [
               "1 Presentación",
               "Portavoz: IMPRESIONAR, CORTESÍA o ACERTIJOS",
-              "Intentos = Resistencia, +1 por cada símbolo de éxito",
-              "Intentos = Resistencia, pero el fracaso se vuelve fatal",
+              "Intentos = Aguante, +1 por cada símbolo de éxito",
+              "Intentos = Aguante, pero el fracaso se vuelve fatal",
             ],
             [
               "2 Interacción",
@@ -88871,7 +88871,7 @@
         {
           t: [
             ["Resultado", "Consecuencia"],
-            ["Los éxitos alcanzan la Resistencia", "Objetivo logrado"],
+            ["Los éxitos alcanzan el Aguante", "Objetivo logrado"],
             ["Muy pocos éxitos", "abandonar o éxito con condiciones"],
             ["Fatal", "los héroes son considerados una amenaza"],
           ],
@@ -90393,7 +90393,7 @@
         ...gmSec(
           CHEAT_CONTENT,
           "Ausdauer, Hoffnung & Rast",
-          "Resistencia, esperanza y descanso",
+          "Aguante, esperanza y descanso",
         ),
         { page: "Equipo" },
         ...gmSec(CHEAT_CONTENT, "Ausrüstung", "Equipo"),
@@ -90603,7 +90603,7 @@
         },
         { h: "Consejos" },
         {
-          p: "Resistencia como de costumbre: **3** sensato, **6** audaz, **9** inaudito. ¿Dudas? Elige dos opciones y comprueba una como probable con la tabla de Respuesta. Interpreta la conversación – no te limites a tirar.",
+          p: "Aguante como de costumbre: **3** sensato, **6** audaz, **9** inaudito. ¿Dudas? Elige dos opciones y comprueba una como probable con la tabla de Respuesta. Interpreta la conversación – no te limites a tirar.",
         },
 
         { h: "Viajes en solitario" },
@@ -90795,11 +90795,11 @@
             "Cazar",
             "para no convertirte en presa",
           ],
-          ["Tormenta", "Erkunden", "para hallar refugio"],
+          ["Tormenta", "Explorar", "para hallar refugio"],
           ["Peligro traicionero", "Percepción", "para detectarlo a tiempo"],
           [
             "Terreno traicionero",
-            "Erkunden",
+            "Explorar",
             "para buscar un camino más seguro",
           ],
           [
@@ -90810,10 +90810,10 @@
         ],
         [
           ["Esbirros del enemigo", SM_BB],
-          ["Aguacero", "Erkunden", "para hallar el camino más protegido"],
+          ["Aguacero", "Explorar", "para hallar el camino más protegido"],
           ["Presencia opresiva", "Percepción", "para intuir el peligro"],
           ["Fuerzas menguantes", "Cazar", "para conseguir alimento"],
-          ["Un lugar corrompido", "Erkunden", "para salir de nuevo"],
+          ["Un lugar corrompido", "Explorar", "para salir de nuevo"],
           [
             "Hallazgo macabro o mal presagio",
             "Percepción",
@@ -90822,18 +90822,18 @@
         ],
         [
           ["Provisiones desperdiciadas", "Cazar", "para reponerlas"],
-          ["Pista falsa", "Erkunden", "para volver al camino correcto"],
+          ["Pista falsa", "Explorar", "para volver al camino correcto"],
           ["Peligro inadvertido", "Percepción", "para escapar ileso"],
           ["Presa escapada", "Cazar", "para seguir su rastro"],
-          ["Comarca confusa", "Erkunden", "para recuperar el rumbo"],
+          ["Comarca confusa", "Explorar", "para recuperar el rumbo"],
           ["Sueños oscuros", "Percepción", "para sacudirse la penumbra"],
         ],
         [
           ["Caza escasa", "Cazar", "para encontrar alimento suficiente"],
-          ["Desviado del camino", "Erkunden", "para volver a encontrarlo"],
+          ["Desviado del camino", "Explorar", "para volver a encontrarlo"],
           ["Obstáculo en el sendero", "Percepción", "para descubrir un rodeo"],
           ["Presa huidiza", "Cazar", "para rastrearla"],
-          ["Terreno intransitable", "Erkunden", "para cruzarlo con seguridad"],
+          ["Terreno intransitable", "Explorar", "para cruzarlo con seguridad"],
           ["Enemigos errantes", "Percepción", "para detectarlos a tiempo"],
         ],
         [
@@ -90844,7 +90844,7 @@
           ],
           [
             "Un sendero olvidado",
-            "Erkunden",
+            "Explorar",
             "para seguirlo a través de la espesura",
           ],
           ["Huellas útiles", "Percepción", "para seguirlas"],
@@ -90853,7 +90853,7 @@
             "Cazar",
             "para seguirlo sin ser visto",
           ],
-          ["Buen tiempo", "Erkunden", "para aprovecharlo"],
+          ["Buen tiempo", "Explorar", "para aprovecharlo"],
           ["Un punto de referencia conocido", "Percepción", "para reconocerlo"],
         ],
         [
@@ -90864,21 +90864,21 @@
           ],
           [
             "Un compañero de viaje temporal",
-            "Erkunden",
+            "Explorar",
             "para saber del camino que tienes por delante",
           ],
           ["Un observador silencioso", "Percepción", "para notarlo"],
           ["Un animal orgulloso", "Cazar", "para entenderte con él"],
           [
             "Un campamento solitario",
-            "Erkunden",
+            "Explorar",
             "para encontrarlo lejos de los caminos",
           ],
           ["Una feliz casualidad", SM_BB],
         ],
         [
           ["Animales magníficos", "Cazar", "para observarlos sin asustarlos"],
-          ["Amplia vista", "Erkunden", "para llegar al mirador"],
+          ["Amplia vista", "Explorar", "para llegar al mirador"],
           ["Un ser benévolo", "Percepción", "para sentir su cercanía"],
           [
             "Cosecha generosa al borde del camino",
@@ -91945,12 +91945,12 @@
           "Perspicacia",
         ],
         verstand: [
-          "Erkunden",
+          "Explorar",
           "Sigilo",
           "Acertijos",
-          "Überreden",
+          "Persuadir",
           "Investigar",
-          "Wissen",
+          "Saber",
         ],
       };
       const ATTR = { kraft: "KRAFT", mut: "MUT", verstand: "VERSTAND" };
@@ -92008,12 +92008,12 @@
             Guerrear: 2,
             Viajar: 1,
             Perspicacia: 2,
-            Erkunden: 1,
+            Explorar: 1,
             Sigilo: 0,
             Acertijos: 0,
-            Überreden: 3,
+            Persuadir: 3,
             Investigar: 1,
-            Wissen: 1,
+            Saber: 1,
           },
           favOpts: ["Atletismo", "Alentar"],
           combat: ["Bögen", "Espadas"],
@@ -92129,14 +92129,14 @@
             Guerrear: 0,
             Viajar: 0,
             Perspicacia: 0,
-            Erkunden: 0,
+            Explorar: 0,
             Sigilo: 3,
             Acertijos: 0,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 0,
-            Wissen: 3,
+            Saber: 3,
           },
-          favOpts: ["Música", "Wissen"],
+          favOpts: ["Música", "Saber"],
           combat: ["Bögen", "Lanzas"],
           traits: [
             "Feinsinnig",
@@ -92242,12 +92242,12 @@
             Guerrear: 2,
             Viajar: 1,
             Perspicacia: 0,
-            Erkunden: 0,
+            Explorar: 0,
             Sigilo: 0,
             Acertijos: 0,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 0,
-            Wissen: 3,
+            Saber: 3,
           },
           favOpts: ["Curar", "Percepción"],
           combat: ["Lanzas", "Espadas"],
@@ -92327,12 +92327,12 @@
             Guerrear: 0,
             Viajar: 0,
             Perspicacia: 2,
-            Erkunden: 0,
+            Explorar: 0,
             Sigilo: 3,
             Acertijos: 3,
-            Überreden: 2,
+            Persuadir: 2,
             Investigar: 0,
-            Wissen: 0,
+            Saber: 0,
           },
           favOpts: ["Cortesía", "Sigilo"],
           combat: ["Bögen", "Espadas"],
@@ -92496,12 +92496,12 @@
             Guerrear: 0,
             Viajar: 1,
             Perspicacia: 2,
-            Erkunden: 1,
+            Explorar: 1,
             Sigilo: 1,
             Acertijos: 2,
-            Überreden: 2,
+            Persuadir: 2,
             Investigar: 1,
-            Wissen: 0,
+            Saber: 0,
           },
           favOpts: ["Acertijos", "Perspicacia"],
           combat: ["Äxte", "Lanzas"],
@@ -92616,12 +92616,12 @@
             Guerrear: 0,
             Viajar: 1,
             Perspicacia: 2,
-            Erkunden: 1,
+            Explorar: 1,
             Sigilo: 1,
             Acertijos: 2,
-            Überreden: 2,
+            Persuadir: 2,
             Investigar: 1,
-            Wissen: 0,
+            Saber: 0,
           },
           favOpts: ["Acertijos", "Perspicacia"],
           combat: ["Äxte", "Lanzas"],
@@ -92693,14 +92693,14 @@
             Guerrear: 2,
             Viajar: 2,
             Perspicacia: 0,
-            Erkunden: 2,
+            Explorar: 2,
             Sigilo: 2,
             Acertijos: 0,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 1,
-            Wissen: 2,
+            Saber: 2,
           },
-          favOpts: ["Cazar", "Wissen"],
+          favOpts: ["Cazar", "Saber"],
           combat: ["Lanzas", "Espadas"],
           traits: [
             "Ehrenhaft",
@@ -92804,12 +92804,12 @@
             Guerrear: 1,
             Viajar: 3,
             Perspicacia: 0,
-            Erkunden: 2,
+            Explorar: 2,
             Sigilo: 0,
             Acertijos: 2,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 3,
-            Wissen: 1,
+            Saber: 1,
           },
           favOpts: ["Oficio", "Viajar"],
           combat: ["Äxte", "Espadas"],
@@ -92935,12 +92935,12 @@
             Guerrear: 0,
             Viajar: 2,
             Perspicacia: 0,
-            Erkunden: 2,
+            Explorar: 2,
             Sigilo: 0,
             Acertijos: 2,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 3,
-            Wissen: 2,
+            Saber: 2,
           },
           favOpts: ["Impresionar", "Oficio"],
           combat: ["Äxte", "Espadas"],
@@ -92990,12 +92990,12 @@
             Guerrear: 1,
             Viajar: 1,
             Perspicacia: 3,
-            Erkunden: 0,
+            Explorar: 0,
             Sigilo: 1,
             Acertijos: 1,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 1,
-            Wissen: 0,
+            Saber: 0,
           },
           favOpts: ["Atletismo", "Investigar"],
           combat: ["Äxte", "Lanzas"],
@@ -93102,12 +93102,12 @@
             Guerrear: 1,
             Viajar: 0,
             Perspicacia: 0,
-            Erkunden: 1,
+            Explorar: 1,
             Sigilo: 3,
             Acertijos: 0,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 2,
-            Wissen: 2,
+            Saber: 2,
           },
           favOpts: ["Percepción", "Sigilo"],
           combat: ["Bögen", "Lanzas"],
@@ -93194,12 +93194,12 @@
             Guerrear: 1,
             Viajar: 0,
             Perspicacia: 0,
-            Erkunden: 2,
+            Explorar: 2,
             Sigilo: 2,
             Acertijos: 1,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 0,
-            Wissen: 0,
+            Saber: 0,
           },
           favOpts: ["Cazar", "Curar"],
           combat: ["Äxte", "Bögen"],
@@ -93280,7 +93280,7 @@
             "Si al tirar un dado de ataque o de PROTECCIÓN en combate sale el Ojo o la Runa de Gandalf, puedes gastar 1 punto de sombra y caer en frenesí durante el resto del combate: (1D) a todos los ataques cuerpo a cuerpo, pero no puedes huir ni retirarte mientras estés consciente.",
           extra: [
             "Señores de caballos y Dones culturales",
-            "Todas las pruebas de montar, cuidar, domar o tratar con caballos son Inspiradas. Una doncella escudera es, a efectos de reglas, una jinete de Rohan, pero debe defender su posición. Dones culturales (desde SABIDURÍA 2): <b>Escudero</b> (un escudero te acompaña; una vez al día Inspirado si él está contigo), <b>Maestro del combate montado</b> (arco desde el caballo sin penalización, espada/lanza a caballo Lesión +1, tu caballo no huye), <b>Maestro del escudo</b> (cada escudo cuenta como Reforzado; con un golpe perforante, sacrifica el escudo para (2D) a PROTECCIÓN), <b>Maestro del destino</b> (cada mañana 1 Esperanza: Resistencia para el día +OSADÍA+2), <b>Viejas canciones y cuentos de nodriza</b> <i>(adaptado)</i> (marca 3 habilidades: una vez por noche de juego, por cada habilidad marcada, un símbolo de éxito adicional en una tirada exitosa, mientras MÚSICA sea al menos igual; una canción para ello), <b>Guardia del Rey</b> (caballo especial con Vitalidad +1 y Armadura, consejos en la corte de Edoras Favorecidos, alojamiento gratuito en Rohan).",
+            "Todas las pruebas de montar, cuidar, domar o tratar con caballos son Inspiradas. Una doncella escudera es, a efectos de reglas, una jinete de Rohan, pero debe defender su posición. Dones culturales (desde SABIDURÍA 2): <b>Escudero</b> (un escudero te acompaña; una vez al día Inspirado si él está contigo), <b>Maestro del combate montado</b> (arco desde el caballo sin penalización, espada/lanza a caballo Lesión +1, tu caballo no huye), <b>Maestro del escudo</b> (cada escudo cuenta como Reforzado; con un golpe perforante, sacrifica el escudo para (2D) a PROTECCIÓN), <b>Maestro del destino</b> (cada mañana 1 Esperanza: Aguante para el día +OSADÍA+2), <b>Viejas canciones y cuentos de nodriza</b> <i>(adaptado)</i> (marca 3 habilidades: una vez por noche de juego, por cada habilidad marcada, un símbolo de éxito adicional en una tirada exitosa, mientras MÚSICA sea al menos igual; una canción para ello), <b>Guardia del Rey</b> (caballo especial con Vitalidad +1 y Armadura, consejos en la corte de Edoras Favorecidos, alojamiento gratuito en Rohan).",
           ],
           attrs: [
             [6, 4, 4],
@@ -93304,12 +93304,12 @@
             Guerrear: 2,
             Viajar: 2,
             Perspicacia: 2,
-            Erkunden: 1,
+            Explorar: 1,
             Sigilo: 0,
             Acertijos: 0,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 0,
-            Wissen: 0,
+            Saber: 0,
           },
           favOpts: ["Impresionar", "Guerrear"],
           combat: ["Espadas", "Lanzas"],
@@ -93384,7 +93384,7 @@
           hb: true,
           gift: "Pueblo feroz",
           giftText:
-            "Una vez por combate: si una pérdida de Resistencia te dejaría Agotado o te llevaría a 0, puedes gastar 1 punto de sombra (sin tirada de sombra) e ignorar la pérdida.",
+            "Una vez por combate: si una pérdida de Aguante te dejaría Agotado o te llevaría a 0, puedes gastar 1 punto de sombra (sin tirada de sombra) e ignorar la pérdida.",
           extra: [
             "Herida incurable y Dones culturales",
             "Comienzas con una marca de sombra que no puede eliminarse de ninguna forma. Dones culturales (desde SABIDURÍA 2): <b>Un pueblo secreto</b> (al aire libre (1D), para pasar inadvertido o notar emboscadas, trampas y traiciones; comunicación por señas), <b>Ataque salvaje</b> <i>(adaptado)</i> (en postura ofensiva Daño +1 y Lesión +1), <b>Apariencia temible</b> (los Hombres malvados, orcos y trolls aceptan hablar; no se admiten elfos ni enanos como compañeros salvo encadenados; valor inicial de la Mirada de Sauron −1), <b>Hechicería de los hombres de las colinas</b> <i>(adaptado)</i> (marca 2 habilidades: una vez por noche de juego, 1 punto de sombra sin tirada de sombra para un Éxito mágico en una de ellas), <b>Malos presagios</b> <i>(adaptado)</i> (por la noche 1 Esperanza y una tirada de ACERTIJOS: éxito 1 presagio, con símbolo de éxito 2 presagios; cada presagio una vez (1D) al día siguiente; con el Ojo, 1 punto de sombra), <b>Héroe de los hombres de las colinas</b> (Esperanza máxima +1; presentarse en consejos Inspirado si proclamas orgulloso tus hazañas).",
@@ -93411,12 +93411,12 @@
             Guerrear: 1,
             Viajar: 0,
             Perspicacia: 0,
-            Erkunden: 1,
+            Explorar: 1,
             Sigilo: 3,
             Acertijos: 0,
-            Überreden: 0,
+            Persuadir: 0,
             Investigar: 2,
-            Wissen: 2,
+            Saber: 2,
           },
           favOpts: ["Sigilo", "Cazar"],
           combat: ["Äxte", "Lanzas"],
@@ -93500,7 +93500,7 @@
       const CALLINGS = {
         befehlshaber: {
           name: "Comandante",
-          skills: ["Alentar", "Guerrear", "Überreden"],
+          skills: ["Alentar", "Guerrear", "Persuadir"],
           feature: "Liderazgo",
           shadow: "Versuchung der Macht",
           desc: "Quiere guiar a otros en la hora oscura – por confianza, no por obediencia.",
@@ -93514,7 +93514,7 @@
         },
         gelehrter: {
           name: "Erudito",
-          skills: ["Oficio", "Acertijos", "Wissen"],
+          skills: ["Oficio", "Acertijos", "Saber"],
           feature: "Rimas Tradicionales",
           shadow: "Verlockung der Geheimnisse",
           desc: "Guiado por el amor al saber – el conocimiento hace el mundo menos temible.",
@@ -93528,7 +93528,7 @@
         },
         schatzsucher: {
           name: "Buscatesoros",
-          skills: ["Erkunden", "Sigilo", "Investigar"],
+          skills: ["Explorar", "Sigilo", "Investigar"],
           feature: "Hurto",
           shadow: "Drachenkrankheit",
           desc: "Quiere redescubrir tesoros perdidos, sin importar los peligros que acechen.",
@@ -93717,7 +93717,7 @@
           n: "Puntería",
           t: "Con un Efecto especial en combate: +1 FUERZA para un Golpe pesado y +1 al Dado de Héroe para un golpe perforante.",
         },
-        zaehigkeit: { n: "Entereza", t: "Resistencia máxima +2." },
+        zaehigkeit: { n: "Entereza", t: "Aguante máximo +2." },
         koennen: {
           n: "Pericia",
           t: "Elige dos habilidades y márcalas como Favorecidas.",
@@ -93739,14 +93739,14 @@
         Alentar: "Brebaje reconfortante",
         Viajar: "Piedra solar",
         Perspicacia: "Pipa bonita",
-        Erkunden: "Mapas detallados",
+        Explorar: "Mapas detallados",
         Oficio: "Herramientas de cantero",
-        Wissen: "Libro de antiguas canciones",
+        Saber: "Libro de antiguas canciones",
         Acertijos: "Juegos de ingenio",
         Sigilo: "Capa oscura con capucha",
         Percepción: "Catalejo de latón",
         Guerrear: "Notas de campaña",
-        Überreden: "Carta de recomendación",
+        Persuadir: "Carta de recomendación",
       };
 
       const TRAIT_TEXT = {
@@ -94901,7 +94901,11 @@
         return `<span class="dia">${s}</span>`;
       }
 
-      const UI_ATTR = { kraft: "FUERZA", mut: "VALOR", verstand: "INTELECTO" };
+      const UI_ATTR = {
+        kraft: "FUERZA",
+        mut: "CORAZÓN",
+        verstand: "MENTE",
+      };
       const UI_SK = {
         Atletismo: "Atletismo",
         Impresionar: "Impresionar",
@@ -94915,12 +94919,12 @@
         Guerrear: "Guerrear",
         Viajar: "Viajar",
         Perspicacia: "Perspicacia",
-        Erkunden: "Explorar",
+        Explorar: "Explorar",
         Sigilo: "Sigilo",
         Acertijos: "Acertijos",
-        Überreden: "Persuadir",
+        Persuadir: "Persuadir",
         Investigar: "Investigar",
-        Wissen: "Saber",
+        Saber: "Saber",
       };
       const UI_PROF = {
         Äxte: "Hachas",
@@ -95000,7 +95004,7 @@
           <div class="t">${c.name}</div>
           <div class="m">Don cultural: <b>${c.gift}</b>${c.src ? ` <span class="tag ${c.hb ? "hb" : ""}">${c.src}</span>` : ""}</div>
           <div class="m">Nivel de vida: ${c.std}</div>
-          <div><span class="tag">Resistencia F+${c.der.aus}</span><span class="tag">Esperanza V+${c.der.hof}</span><span class="tag">Parada I+${c.der.par}</span></div>
+          <div><span class="tag">Aguante F+${c.der.aus}</span><span class="tag">Esperanza V+${c.der.hof}</span><span class="tag">Parada I+${c.der.par}</span></div>
         </div>`;
           };
           const hbC = Object.keys(CULTURES).filter((id) => CULTURES[id].hb);
@@ -95039,7 +95043,7 @@
             "Elige un conjunto de atributos, o tira con un dado de éxito (D6).",
             "ra",
           );
-          h += `<table class="t"><tr><th>Tirada</th><th>FUERZA</th><th>VALOR</th><th>INTELECTO</th><th>Resistencia</th><th>Esperanza</th><th>Parada</th></tr>`;
+          h += `<table class="t"><tr><th>Tirada</th><th>FUERZA</th><th>VALOR</th><th>INTELECTO</th><th>Aguante</th><th>Esperanza</th><th>Parada</th></tr>`;
           c.attrs.forEach((r, i) => {
             h += `<tr class="pick ${S.attrRow === i ? "sel" : ""}" data-row="${i}"><td><b>${i + 1}</b></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[0] + c.der.aus}</td><td>${r[1] + c.der.hof}</td><td>${r[2] + c.der.par}</td></tr>`;
           });
@@ -95056,7 +95060,7 @@
             h += `<h3>Resultado</h3><div class="row">`;
             for (const k in ATTR)
               h += `<div class="stat"><span class="v">${a[k]}</span><span class="l">${UI_ATTR[k]} · SG ${d.sg[k]}</span></div>`;
-            h += `<div class="stat"><span class="v">${d.aus}</span><span class="l">Resistencia</span></div><div class="stat"><span class="v">${d.hof}</span><span class="l">Esperanza</span></div><div class="stat"><span class="v">${d.par}</span><span class="l">Parada</span></div></div>`;
+            h += `<div class="stat"><span class="v">${d.aus}</span><span class="l">Aguante</span></div><div class="stat"><span class="v">${d.hof}</span><span class="l">Esperanza</span></div><div class="stat"><span class="v">${d.par}</span><span class="l">Parada</span></div></div>`;
             h += `<p class="lead" style="margin-top:8px">SG de atributo = ${M().sgBase} − valor de atributo${M().sgBase === 18 ? " (" + M().n + ")" : ""}.</p>`;
           }
           return h + navBtns();
@@ -95255,9 +95259,9 @@
           ).join("")}</select></label>`;
           h += `</div>`;
           const d = derived();
-          h += `<div class="row" style="margin-top:12px"><div class="stat"><span class="v">${g.load}</span><span class="l">Carga</span></div>${d ? `<div class="stat"><span class="v">${d.aus}</span><span class="l">Resistencia</span></div>` : ""}</div>`;
+          h += `<div class="row" style="margin-top:12px"><div class="stat"><span class="v">${g.load}</span><span class="l">Carga</span></div>${d ? `<div class="stat"><span class="v">${d.aus}</span><span class="l">Aguante</span></div>` : ""}</div>`;
           if (d && g.load >= d.aus)
-            h += `<div class="warn">Tu carga alcanza tu Resistencia: quedarías Agotado de inmediato.</div>`;
+            h += `<div class="warn">Tu carga alcanza tu Aguante: quedarías Agotado de inmediato.</div>`;
           if (isDwarf())
             h += `<p class="small lead">Firme: armadura y yelmo cuentan solo a la mitad (redondeando hacia arriba).</p>`;
           h += `<h3>Objetos útiles</h3><p class="lead">Cada objeto está ligado a una habilidad y puede ayudarte fuera del combate (1D). En el menú de selección aparece tras cada habilidad tu valor; ★ indica favorecida.</p>`;
@@ -95320,7 +95324,7 @@
             )
               .map(
                 (a) =>
-                  `<span class="chip ${S.virtue.sg === a ? "sel" : ""}" data-vsg="${a}">${UI_ATTR[a]}-DF</span>`,
+                  `<span class="chip ${S.virtue.sg === a ? "sel" : ""}" data-vsg="${a}">${UI_ATTR[a]}-NO</span>`,
               )
               .join("")}</div>`;
           }
@@ -95395,7 +95399,7 @@
           return h + navBtns();
         },
         blatt() {
-          let h = `<div class="headrow"><div><h2>Hoja de personaje</h2><p class="lead">Todo de un vistazo. „Charakterbogen (PDF)“ genera una hoja lista para imprimir (A4 apaisada); los valores variables, como la Resistencia actual, la Esperanza o las Sombras, quedan libres para el lápiz.</p></div>
+          let h = `<div class="headrow"><div><h2>Hoja de personaje</h2><p class="lead">Todo de un vistazo. „Charakterbogen (PDF)“ genera una hoja lista para imprimir (A4 apaisada); los valores variables, como el Aguante actual, la Esperanza o las Sombras, quedan libres para el lápiz.</p></div>
       <div class="row"><button class="btn" id="bogenBtn">Hoja de personaje (PDF)</button><button class="btn ghost" id="pdfBtn">Resumen en PDF</button><button class="btn ghost" id="blankBtn">Hoja en blanco</button><button class="btn ghost" id="cheatBtn">Resumen para jugadores</button><label class="bwsw" title="Generar todos los PDF para impresoras en blanco y negro"><input type="checkbox" data-bw> Imprimir en blanco y negro</label>${solo() ? '<button class="btn ghost" id="striderBtn">Hoja del Montaraz</button>' : ""}<button class="btn ghost" id="jsonBtn">Guardar como archivo</button><button class="btn ghost" id="loadBtn">Cargar archivo</button><button class="btn ghost" id="copyBtn">Copiar como texto</button></div></div>`;
           const open = STEPS.slice(0, -1)
             .filter((s, i) => !stepDone(i))
@@ -95416,7 +95420,7 @@
           fav = favSet();
         const v = (x) => x ?? "";
         const attrBlock = (key, derLabel, derVal) => {
-          let s = `<div class="attr"><div class="top"><span class="an">${UI_ATTR[key]}</span><span class="box"><b>${a ? a[key] : ""}</b><span>VALOR</span></span><span class="box"><b>${d ? d.sg[key] : ""}</b><span>DF</span></span></div>`;
+          let s = `<div class="attr"><div class="top"><span class="an">${UI_ATTR[key]}</span><span class="box"><b>${a ? a[key] : ""}</b><span>VALOR</span></span><span class="box"><b>${d ? d.sg[key] : ""}</b><span>NO</span></span></div>`;
           SKILLS[key].forEach((sk) => {
             const val = c ? skillVal(sk) : 0;
             s += `<div class="sk"><span><span class="f ${fav.has(sk) ? "on" : ""}"></span>${UI_SK[sk] || sk}</span><span class="dv">${"◆".repeat(val)}${"◇".repeat(Math.max(0, 6 - val))}</span></div>`;
@@ -95447,7 +95451,7 @@
         <div><small>Mecenas</small>${S.patron ? PATRONS[S.patron].n : "&nbsp;"}</div>
       </div>
       <div class="attrs">
-        ${attrBlock("kraft", "RESISTENCIA", d && d.aus)}
+        ${attrBlock("kraft", "AGUANTE", d && d.aus)}
         ${attrBlock("mut", "ESPERANZA", d && d.hof)}
         ${attrBlock("verstand", "PARADA", d && d.par)}
       </div>
@@ -95536,7 +95540,7 @@
           `${S.name || "(sin nombre)"} – ${c.name}${k ? ", " + k.name : ""}${S.age ? ", " + S.age + " años" : ""}\n`;
         t += `Don cultural: ${c.gift} · Nivel de vida: ${c.std} (Tesoros ${SCHATZ[c.std]})${k ? " · Senda de sombra: " + (UI_SHADOW[k.shadow] || k.shadow) : ""}\n`;
         if (a && d)
-          t += `FUERZA ${a.kraft} (DF ${d.sg.kraft}) · VALOR ${a.mut} (DF ${d.sg.mut}) · INTELECTO ${a.verstand} (DF ${d.sg.verstand})\nResistencia ${d.aus} · Esperanza ${d.hof} · Parada ${d.par}${g && g.shield.par ? " (+" + g.shield.par + " escudo)" : ""} · Carga ${g ? g.load : ""}\n`;
+          t += `FUERZA ${a.kraft} (DF ${d.sg.kraft}) · VALOR ${a.mut} (DF ${d.sg.mut}) · INTELECTO ${a.verstand} (DF ${d.sg.verstand})\nAguante ${d.aus} · Esperanza ${d.hof} · Parada ${d.par}${g && g.shield.par ? " (+" + g.shield.par + " escudo)" : ""} · Carga ${g ? g.load : ""}\n`;
         t +=
           `Habilidades: ` +
           ALLSKILLS.filter((s) => skillVal(s) > 0 || fav.has(s))
@@ -96179,7 +96183,7 @@
           ],
           [
             "Explorador",
-            "Erkunden",
+            "Explorar",
             "monta el campamento y busca nuevos caminos",
           ],
           ["Vigía", "Percepción", "hace guardia y detecta los peligros"],
@@ -96341,7 +96345,7 @@
               v.skills && v.skills.length
                 ? v.skills.join(", ")
                 : v.sg
-                  ? (UI_ATTR[v.sg] || ATTR[v.sg]) + "-DF"
+                  ? (UI_ATTR[v.sg] || ATTR[v.sg]) + "-NO"
                   : "",
             )
             .filter(Boolean)
@@ -98694,7 +98698,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             label: (UI_SK[sk] || sk).toUpperCase(),
             dice: skillVal(sk),
             sg: d.sg[at],
-            sgLbl: (UI_ATTR[at] || ATTR[at]) + "-DF",
+            sgLbl: (UI_ATTR[at] || ATTR[at]) + "-NO",
             fav: favSet().has(sk),
             sk,
           };
@@ -98741,14 +98745,14 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 label: "OSADÍA (Terror)",
                 dice: 1,
                 sg: d.sg.mut,
-                sgLbl: "VALOR-DF",
+                sgLbl: "VALOR-NO",
               }
             : {
                 kind: "shadow",
                 label: "SABIDURÍA (Codicia, Hechicería)",
                 dice: 1,
                 sg: d.sg.verstand,
-                sgLbl: "INTELECTO-DF",
+                sgLbl: "INTELECTO-NO",
               };
         }
         function freeCfg() {
@@ -99060,9 +99064,9 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           } else if (cfg.kind === "attack") {
             h += `<div class="dt-row"><span class="k">Habilidad de combate</span><b>${cfg.prof === "Raufen" ? "Pelea (máx. −1)" : UI_PROF[cfg.prof] || cfg.prof} ${cfg.dice} D</b></div>`;
             if (!inScene)
-              h += `<div class="dt-row"><span class="k">Parada enemigo</span>${stepper("par", DT.enemyPar)}<span class="dt-hint" style="margin:0">DF = FUERZA-DF ${cfg.baseSg} + ${DT.enemyPar} = <b>${e.sg}</b></span></div>`;
+              h += `<div class="dt-row"><span class="k">Parada enemigo</span>${stepper("par", DT.enemyPar)}<span class="dt-hint" style="margin:0">DF = FUERZA-NO ${cfg.baseSg} + ${DT.enemyPar} = <b>${e.sg}</b></span></div>`;
             else
-              h += `<div class="dt-row"><span class="k">Dificultad</span><b>DF ${e.sg}</b><span class="dt-hint" style="margin:0">FUERZA-DF ${cfg.baseSg} + Parada ${DT.enemyPar} · Postura ${STANCES[cfg.stance] ? STANCES[cfg.stance].n : ""}</span></div>`;
+              h += `<div class="dt-row"><span class="k">Dificultad</span><b>DF ${e.sg}</b><span class="dt-hint" style="margin:0">FUERZA-NO ${cfg.baseSg} + Parada ${DT.enemyPar} · Postura ${STANCES[cfg.stance] ? STANCES[cfg.stance].n : ""}</span></div>`;
             if (cfg.hands)
               h += `<div class="dt-row"><span class="k">Empuñadura</span>${chip("h1", "a una mano", cfg.hands === 1)}${chip("h2", "a dos manos", cfg.hands === 2)}</div>`;
             if (!inScene)
@@ -99120,7 +99124,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               const inj = cfg.inj[cfg.hands === 2 ? 1 : 0];
               const pierce =
                 r.kept === 12 || (r.kept !== 11 && r.kept >= cfg.piercing);
-              h += `<div class="dt-note">Daño: <b>${w.dmg}</b> Resistencia${r.icons ? ` · ${r.icons} símbolo${r.icons > 1 ? "s" : ""} para efectos especiales` : ""}</div>`;
+              h += `<div class="dt-note">Daño: <b>${w.dmg}</b> Aguante${r.icons ? ` · ${r.icons} símbolo${r.icons > 1 ? "s" : ""} para efectos especiales` : ""}</div>`;
               if (pierce)
                 h += `<div class="dt-note"><b>¡Golpe perforante!</b> El enemigo tira PROTECCIÓN contra lesión <b>${inj}</b>.</div>`;
               else if (
@@ -99138,14 +99142,14 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             }
             if (R.foeHit) {
               const fh = R.foeHit;
-              h += `<div class="dt-note"><b>${fh.n}</b> pierde ${fh.dmg} Resistencia – <b>ya descontado</b>.</div><div class="dt-row">${fh.heavyLeft > 0 ? `<button class="dt-btn" data-fheavy="1">Símbolo para golpe pesado: otro −${fh.heavy}</button>` : ""}${fh.pierce && !fh.pwDone ? `<button class="dt-btn" data-fpw="${fh.inj}">Tirada de protección del enemigo (lesión ${fh.inj})</button>` : ""}${fh.via && !fh.pwDone && fh.heavyLeft > 0 ? `<button class="dt-btn" data-fpw="${fh.inj}" data-via="1">Símbolo para atravesar: tirada de protección del enemigo (${fh.inj})</button>` : ""}</div>`;
+              h += `<div class="dt-note"><b>${fh.n}</b> pierde ${fh.dmg} Aguante – <b>ya descontado</b>.</div><div class="dt-row">${fh.heavyLeft > 0 ? `<button class="dt-btn" data-fheavy="1">Símbolo para golpe pesado: otro −${fh.heavy}</button>` : ""}${fh.pierce && !fh.pwDone ? `<button class="dt-btn" data-fpw="${fh.inj}">Tirada de protección del enemigo (lesión ${fh.inj})</button>` : ""}${fh.via && !fh.pwDone && fh.heavyLeft > 0 ? `<button class="dt-btn" data-fpw="${fh.inj}" data-via="1">Símbolo para atravesar: tirada de protección del enemigo (${fh.inj})</button>` : ""}</div>`;
             }
           } else if (cfg.kind === "protect") {
             h += `<div class="dt-verdict ${r.ok ? "ok" : "no"}">${r.ok ? "¡La armadura aguanta!" : "¡Herida!"}</div>`;
             if (r.why) h += `<div class="dt-note">${r.why}</div>`;
             if (!r.ok && !(solo() && cfg.tag === "prot")) {
               const s = sess();
-              h += `<div class="dt-note">${s.on && s.wounded ? "<b>Segunda herida:</b> Resistencia 0, moribundo – CURAR en una hora aprox.!" : "Estás <b>Herido</b>."}</div>`;
+              h += `<div class="dt-note">${s.on && s.wounded ? "<b>Segunda herida:</b> Aguante 0, moribundo – CURAR en una hora aprox.!" : "Estás <b>Herido</b>."}</div>`;
               if (s.on && !s.wounded && !(solo() && cfg.tag === "prot"))
                 h += `<button class="dt-btn" data-act="wound">Marcar como Herido</button>`;
             }
@@ -99179,7 +99183,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             m = maxima();
           if (!C()) return `<p class="dt-hint">Crea primero un héroe.</p>`;
           return (
-            `<p class="dt-hint" style="margin-top:0">Resistencia, Esperanza, Sombra, Fatiga y Descanso los gestionas directamente en la hoja de personaje. Aquí está todo lo demás.</p>` +
+            `<p class="dt-hint" style="margin-top:0">Aguante, Esperanza, Sombra, Fatiga y Descanso los gestionas directamente en la hoja de personaje. Aquí está todo lo demás.</p>` +
             paintExtras(s, m)
           );
         }
@@ -99866,7 +99870,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             toast(
               "−" +
                 n +
-                " Resistencia" +
+                " Aguante" +
                 (b.dataset.shit === "2" ? " (retroceso)" : ""),
             );
             paint();
@@ -99881,7 +99885,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               chron(
                 "kampf",
                 "Combate terminado" +
-                  (lost ? ", −" + lost + " Resistencia" : ", sin heridas") +
+                  (lost ? ", −" + lost + " Aguante" : ", sin heridas") +
                   ((s.sc.slain || []).length
                     ? "; derrotados: " + s.sc.slain.join(", ")
                     : "") +
@@ -99889,7 +99893,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               );
               endScene(
                 "Combate terminado" +
-                  (lost ? " · −" + lost + " Resistencia" : ""),
+                  (lost ? " · −" + lost + " Aguante" : ""),
                 solo() && s.aus > 0 ? 8 : null,
               );
             }
@@ -100067,7 +100071,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             s.sc.rueckRound = s.sc.round;
             fr.rueck = true;
             saveSess(s);
-            toast("Retroceso: +" + back + " Resistencia recuperada");
+            toast("Retroceso: +" + back + " Aguante recuperada");
             paint();
           });
           q("[data-fprot]", (b) => foeProt(+b.dataset.fprot));
@@ -100097,7 +100101,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 f.n +
                   ": −" +
                   b.dataset.fdmg +
-                  " Resistencia" +
+                  " Aguante" +
                   (f.aus <= 0 ? " – ¡fuera de combate!" : ""),
               );
               if (f.aus <= 0) {
@@ -100202,7 +100206,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           };
           sh.querySelectorAll(".attr .derived .box").forEach((box) => {
             const t = box.querySelector("span")?.textContent;
-            if (t === "RESISTENCIA") put(box, "aus", v.aus, m.aus);
+            if (t === "AGUANTE") put(box, "aus", v.aus, m.aus);
             if (t === "ESPERANZA") put(box, "hof", v.hof, m.hof);
           });
           sh.querySelectorAll(".counters .box").forEach((box) => {
@@ -100310,7 +100314,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                   toast(
                     s.wounded
                       ? "Herido: sin recuperación en descanso corto"
-                      : "Descanso corto: +" + attrs().kraft + " Resistencia",
+                      : "Descanso corto: +" + attrs().kraft + " Aguante",
                   );
                 }
                 if (k === "night") {
@@ -100655,7 +100659,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           let h = `<p class="dt-hint">Una fase de compañía dura al menos una semana, a menudo una estación; aproximadamente una de cada tres es la fiesta de Yule. Al concluir se registra todo lo mostrado aquí.</p>
   <div class="ph-list">
    <div><b>Esperanza</b><span>${PH.jul ? "todos los puntos recuperados" : S.culture === "waldlaeufer" ? "+ mitad de VALOR (" + Math.ceil(attrs().mut / 2) + ")" : "+ VALOR (" + attrs().mut + ")"} → ${r.hope} de ${m.hof}</span></div>
-   <div><b>Resistencia</b><span>${s.wounded ? "Herido – la curación continúa" : "completa (" + m.aus + ")"}</span></div>
+   <div><b>Aguante</b><span>${s.wounded ? "Herido – la curación continúa" : "completa (" + m.aus + ")"}</span></div>
    <div><b>Fatiga de viaje, canción</b><span>reiniciados</span></div>
    <div><b>Puntos de compañía</b><span>restaurados${s.fpMax != null ? " (" + s.fpMax + ")" : ""}</span></div>
    ${PH.jul ? `<div><b>Yule</b><span>+ ${attrs().verstand} Puntos de habilidad (INTELECTO), un año más viejo</span></div>` : ""}
@@ -101076,7 +101080,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
         const FX = {
           "Feuriger Schlag": [
             "Golpe de fuego",
-            "Quema al objetivo: pérdida grave de Resistencia por el fuego.",
+            "Quema al objetivo: pérdida grave de Aguante por el fuego.",
           ],
           "Schild z.": [
             "Destrozar escudo",
@@ -101152,7 +101156,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             h += `<div class="foe ${c.target === i ? "on" : ""} ${up ? "" : "down"}">
       <div class="foe-h" data-ftg="${i}"><span class="foe-tg">${c.target === i ? "◉" : "○"}</span><b>${f.n}</b>${up ? "" : ` <span class="tagx">derrotado</span> <span class="dt-chip" style="padding:1px 8px;font-size:12px" data-frev="${i}" title="Volver al combate – p. ej. con no muertos o un clic erróneo">devolver</span>`}<span class="foe-st">Parada +${f.par} · Armadura ${f.arm}D · Poder ${f.macht}</span></div>
       <div class="foe-bar"><span style="width:${Math.max(0, Math.min(100, (100 * f.aus) / max))}%"></span></div>
-      <div class="dt-row" style="margin:4px 0 0"><span class="k" style="min-width:auto">Resistencia</span>${stepper("fa" + i, f.aus)}<span class="dt-hint" style="margin:0">de ${max}</span><span class="k" style="min-width:auto;margin-left:6px">Odio/Determ.</span>${stepper("fh" + i, f.he)}</div>
+      <div class="dt-row" style="margin:4px 0 0"><span class="k" style="min-width:auto">Aguante</span>${stepper("fa" + i, f.aus)}<span class="dt-hint" style="margin:0">de ${max}</span><span class="k" style="min-width:auto;margin-left:6px">Odio/Determ.</span>${stepper("fh" + i, f.he)}</div>
       <details ${c.det && c.det[i] ? "open" : ""} data-fdet="${i}"><summary class="dt-hint" style="margin:4px 0 0">Armas y habilidades</summary>
         ${f.ws
           .map(
@@ -101197,7 +101201,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             d = derived();
           h += `<div class="fx-box"><div class="fx-t">① Tu turno <span>– tiras por tu héroe</span></div>`;
           h += tgt
-            ? `<p class="dt-hint" style="margin:0 0 4px">Objetivo: <b>${tgt.n}</b> · DF = FUERZA-DF ${d.sg.kraft} + Parada ${tgt.par} = <b>${d.sg.kraft + tgt.par}</b></p>`
+            ? `<p class="dt-hint" style="margin:0 0 4px">Objetivo: <b>${tgt.n}</b> · DF = FUERZA-NO ${d.sg.kraft} + Parada ${tgt.par} = <b>${d.sg.kraft + tgt.par}</b></p>`
             : `<p class="dt-hint" style="margin:0 0 4px">Elige arriba un enemigo como objetivo (◉).</p>`;
           h += `<div class="dt-row"><span class="k">Atacar con</span>${g.weapons.map((w, i) => `<span class="dt-chip" data-satk="${i}">${w.n}</span>`).join("")}</div>
   <div class="dt-row"><span class="k">o tarea</span><span class="dt-chip" data-stask="1">${st.task} (${(UI_SK[st.sk] || st.sk).toUpperCase()})</span></div>`;
@@ -101220,7 +101224,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             const fr = DT.foeRes;
             h += `<div class="dt-res"><div class="dt-note">${fr.txt}</div>`;
             if (fr.ok) {
-              h += `<div class="dt-verdict no">Herido: −${fr.applied} Resistencia</div><div class="dt-note">Daño ${fr.dmg}${fr.icons ? ` + Golpe certero ${fr.icons}× ${fr.heavy}` : ""} – <b>ya descontado de la hoja</b>.</div>`;
+              h += `<div class="dt-verdict no">Herido: −${fr.applied} Aguante</div><div class="dt-note">Daño ${fr.dmg}${fr.icons ? ` + Golpe certero ${fr.icons}× ${fr.heavy}` : ""} – <b>ya descontado de la hoja</b>.</div>`;
               if (!fr.rueck && c.rueckRound !== c.round)
                 h += `<button class="dt-btn" data-srueck="1">Revés: solo −${Math.ceil(fr.applied / 2)} (la postura será la siguiente acción)</button>`;
               if (fr.rueck)
@@ -101271,7 +101275,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
         };
         const ROLES = {
           anfuehrer: ["Líder", "Viajar"],
-          kundschafter: ["Explorador", "Erkunden"],
+          kundschafter: ["Explorador", "Explorar"],
           spaeher: ["Vigía", "Percepción"],
           jaeger: ["Cazador", "Cazar"],
         };
@@ -101282,7 +101286,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
         }
         function evChips(c) {
           const d = typeof smEvd === "function" && smEvd(c.ev.i, c.ev.d);
-          let h = `<div class="dt-row"><span class="k">Tirada con</span>${["Erkunden", "Percepción", "Cazar"].map((x) => `<span class="dt-chip ${d && d.sk === x ? "on" : ""}" data-sevsk="${x}">${UI_SK[x] || x}</span>`).join("")}</div>`;
+          let h = `<div class="dt-row"><span class="k">Tirada con</span>${["Explorar", "Percepción", "Cazar"].map((x) => `<span class="dt-chip ${d && d.sk === x ? "on" : ""}" data-sevsk="${x}">${UI_SK[x] || x}</span>`).join("")}</div>`;
           if (d && !d.sk)
             h += `<div class="dt-row"><span class="k">Resultado</span><span class="dt-chip" data-sevbb="1">Salió bien</span><span class="dt-chip" data-sevbb="0">Salió mal</span></div><p class="dt-hint" style="margin:0">Tras la escena, elige el resultado – o simplemente tira los dados.</p>`;
           return h;
@@ -101329,7 +101333,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
         const SOCIAL = [
           "Alentar",
           "Perspicacia",
-          "Überreden",
+          "Persuadir",
           "Acertijos",
           "Música",
         ];
@@ -101459,10 +101463,10 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
           let set = null;
           if (sc === "reise")
             set = solo()
-              ? ["Viajar", "Erkunden", "Percepción", "Cazar"]
+              ? ["Viajar", "Explorar", "Percepción", "Cazar"]
               : s.sc.role
                 ? [ROLES[s.sc.role][1]]
-                : ["Viajar", "Erkunden", "Percepción", "Cazar"];
+                : ["Viajar", "Explorar", "Percepción", "Cazar"];
           if (sc === "kampf") set = [STANCES[s.sc.stance].sk].concat(PROFS);
           if (sc === "beratung")
             set = solo()
@@ -101560,8 +101564,8 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             const g = gear();
             h += `<div class="dt-row"><span class="k">Atacar</span>${g.weapons.map((w, i) => `<span class="dt-chip" data-satk="${i}">${w.n}</span>`).join("")}</div>
     <div class="dt-row"><span class="k">Tarea de combate</span><span class="dt-chip" data-stask="1">${STANCES[c.stance].task} (${(UI_SK[STANCES[c.stance].sk] || STANCES[c.stance].sk).toUpperCase()})</span><span class="dt-chip" data-sprot="1">PROTECCIÓN</span></div>
-    <div class="dt-row"><span class="k">Recibido</span>${stepper("hit", c.hit)}<button class="dt-btn" style="margin:0" data-shit="1">−${c.hit} Resistencia</button><button class="dt-btn" style="margin:0" data-shit="2">Revés: −${Math.ceil(c.hit / 2)}</button></div>
-    <p class="dt-hint">Revés: una vez por ronda, la pérdida de Resistencia se reduce a la mitad – tu siguiente acción principal restablece la postura.</p>`;
+    <div class="dt-row"><span class="k">Recibido</span>${stepper("hit", c.hit)}<button class="dt-btn" style="margin:0" data-shit="1">−${c.hit} Aguante</button><button class="dt-btn" style="margin:0" data-shit="2">Revés: −${Math.ceil(c.hit / 2)}</button></div>
+    <p class="dt-hint">Revés: una vez por ronda, la pérdida de Aguante se reduce a la mitad – tu siguiente acción principal restablece la postura.</p>`;
             h += `<button class="dt-btn" data-send="kampf">Terminar combate</button>`;
           }
           if (sc === "reise") {
@@ -101615,7 +101619,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               )
               .join("")}</div>`;
             if (solo()) {
-              h += `<div class="dt-row"><span class="k">Resistencia</span>${[
+              h += `<div class="dt-row"><span class="k">Aguante</span>${[
                 ["sensato", 3],
                 ["audaz", 6],
                 ["increíble", 9],
@@ -101687,7 +101691,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             s.aus = Math.max(0, s.aus - applied);
           }
           DT.log.unshift(
-            `${f.n} (${w.n}): ${fd} + [${sd.join(" ")}] = ${tot} / Parada ${par} → ${ok ? "−" + applied + " Resistencia" : "repelido"}`,
+            `${f.n} (${w.n}): ${fd} + [${sd.join(" ")}] = ${tot} / Parada ${par} → ${ok ? "−" + applied + " Aguante" : "repelido"}`,
           );
           DT.foeRes = {
             txt,
@@ -101758,7 +101762,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               chron("wunde", "Herido");
             } else {
               s.aus = 0;
-              R.notes.push("<b>Segunda herida:</b> Resistencia 0, ¡moribundo!");
+              R.notes.push("<b>Segunda herida:</b> Aguante 0, ¡moribundo!");
               chron("wunde", "Segunda herida – moribundo");
             }
           }
@@ -101838,7 +101842,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
               );
               c.started = false;
               DT.suggest = 6;
-              chron("beratung", "Consejo exitoso (Resistencia " + c.res + ")");
+              chron("beratung", "Consejo exitoso (Aguante " + c.res + ")");
             } else if (c.tries <= 0) {
               R.notes.push(
                 c.doom
@@ -102455,7 +102459,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
             const fr = DT.foeRes;
             let h = `<div class="dt-res"><div class="dt-note">${fr.txt}</div>`;
             if (fr.ok) {
-              h += `<div class="dt-verdict no">Alcanzado: −${fr.applied} Resistencia</div>`;
+              h += `<div class="dt-verdict no">Alcanzado: −${fr.applied} Aguante</div>`;
               if (fr.pierce)
                 h += `<div class="dt-note"><b>¡Golpe perforante!</b> Tirada de PROTECCIÓN contra Lesión ${fr.inj}:</div><button class="dt-btn" data-fprw="${fr.inj}">Tirar PROTECCIÓN</button>`;
             } else h += `<div class="dt-verdict ok">Repelido</div>`;
@@ -102474,7 +102478,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                   if (!c.foes.length)
                     h += `<p class="dt-hint">¿Quién se enfrenta a tu héroe? Elige a los enemigos del manual básico.</p>`;
                   c.foes.forEach((f, k) => {
-                    h += `<div class="dt-row" style="margin:3px 0"><b>${esc(f.n)}</b><span class="dt-hint" style="margin:0">Resistencia ${f.aus} · Parada +${f.par} · Poder ${f.macht}</span>${chip("kdel:" + k, "×")}</div>`;
+                    h += `<div class="dt-row" style="margin:3px 0"><b>${esc(f.n)}</b><span class="dt-hint" style="margin:0">Aguante ${f.aus} · Parada +${f.par} · Poder ${f.macht}</span>${chip("kdel:" + k, "×")}</div>`;
                   });
                   const L = foes();
                   h += `<div class="dt-row"><select class="dt-sel" id="foeSel" style="max-width:250px">${L.map((f, k) => `<option value="${k}">${UI_EN[f.cat] || f.cat}: ${f.n}</option>`).join("")}</select><button class="dt-btn" style="margin:0" data-fadd="1">+ Enemigo</button></div>`;
@@ -102527,7 +102531,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                 const lost =
                     c.startAus != null ? Math.max(0, c.startAus - s.aus) : 0,
                   slain = c.slain || [];
-                h += `<div class="dt-state"><span>Resistencia perdida: <b>${lost}</b></span>${s.wounded ? '<span class="bad">Herido</span>' : ""}<span>Rondas: ${c.round}</span></div>`;
+                h += `<div class="dt-state"><span>Aguante perdida: <b>${lost}</b></span>${s.wounded ? '<span class="bad">Herido</span>' : ""}<span>Rondas: ${c.round}</span></div>`;
                 if (slain.length)
                   h += `<p>Derrotados: ${slain.map(esc).join(", ")}</p>`;
                 const tips = [];
@@ -102540,7 +102544,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                     "¿Matas a enemigos que ya no pueden luchar? Comprueba si fue una fechoría: ¿había otra salida?",
                   );
                 tips.push(
-                  "Los enemigos con Resistencia 0 pueden seguir vivos: ¿los interrogas o los dejas escapar?",
+                  "Los enemigos con Aguante 0 pueden seguir vivos: ¿los interrogas o los dejas escapar?",
                 );
                 h += `<ul class="dt-hint" style="padding-left:18px">${tips.map((t) => `<li>${t}</li>`).join("")}</ul>`;
                 h += `<button class="dt-btn sf-go" data-send="kampf">Cerrar el combate</button>`;
