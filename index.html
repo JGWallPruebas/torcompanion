@@ -87549,7 +87549,7 @@
             "**Tirada de ataque:** Habilidad de combate del arma contra **FUERZA-DD + Parada del enemigo**. Sin rango: solo Dado de Héroe.",
             "**Los enemigos te aciertan** si alcanzan tu **Parada** (+ escudo).",
             "**Impacto:** el objetivo pierde Aguante = **Daño** del arma.",
-            "**Contragolpe:** einmal pro Runde die Aguante-Pérdida halbieren (aufgerundet); deine nächste Acción principal stellt die Postura wieder her.",
+            "**Contragolpe:** Reducir a la mitad la pérdida de Aguante una vez por ronda (redondeando hacia arriba); tu siguiente acción principal restaura la Postura.",
             "**Pelea** (sin armas, daga, porra, maza): máxima Habilidad de combate, pero −1D. Sin armas no hay Golpe penetrante.",
           ],
         },
@@ -88824,7 +88824,7 @@
         {
           b: [
             "Primero aclarad **qué** quiere lograr la comunidad y **qué ofrece**.",
-            "De ahí surge el Aguante: tantos éxitos necesita la comunidad.",
+            "De ahí surge la dificultad (NO): tantos éxitos necesita la comunidad.",
           ],
         },
         {
@@ -88856,8 +88856,8 @@
             [
               "1 Presentación",
               "Portavoz: IMPRESIONAR, CORTESÍA o ACERTIJOS",
-              "Intentos = Aguante, +1 por cada símbolo de éxito",
-              "Intentos = Aguante, pero el fracaso se vuelve fatal",
+              "Intentos = NO, +1 por cada símbolo de éxito",
+              "Intentos = NO, pero el fracaso se vuelve fatal",
             ],
             [
               "2 Interacción",
@@ -88871,7 +88871,7 @@
         {
           t: [
             ["Resultado", "Consecuencia"],
-            ["Los éxitos alcanzan el Aguante", "Objetivo logrado"],
+            ["Los éxitos alcanzan el NO", "Objetivo logrado"],
             ["Muy pocos éxitos", "abandonar o éxito con condiciones"],
             ["Fatal", "los héroes son considerados una amenaza"],
           ],
@@ -99892,8 +99892,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;overscrol
                   (s.wounded ? "; herido" : ""),
               );
               endScene(
-                "Combate terminado" +
-                  (lost ? " · −" + lost + " Aguante" : ""),
+                "Combate terminado" + (lost ? " · −" + lost + " Aguante" : ""),
                 solo() && s.aus > 0 ? 8 : null,
               );
             }
