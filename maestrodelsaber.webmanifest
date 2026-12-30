@@ -1,0 +1,27 @@
+{
+  "name": "La Taberna del Pie Peludo – Maestro del Saber",
+  "short_name": "Maestro del Saber",
+  "description": "Herramienta para el Maestro del Saber para El Anillo Único 2e (no oficial)",
+  "lang": "de",
+  "id": "./spielleiter.html",
+  "start_url": "./spielleiter.html",
+  "scope": "./spielleiter.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a241c",
+  "theme_color": "#2a241c",
+  "icons": [
+    {
+      "src": "icon-sl-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-sl-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

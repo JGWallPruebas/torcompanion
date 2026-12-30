@@ -55850,7 +55850,8 @@
         T("DER EINE RING", 28, 42, { font: fCB, size: 17, color: RED });
         T("HOJA DE PERSONAJE", 28, 55, { font: fC, size: 7.5, color: RED });
         T(
-          "Heldenschmiede" + (D && D.modeName ? " · " + D.modeName : ""),
+          "La Taberna del Pie Peludo" +
+            (D && D.modeName ? " · " + D.modeName : ""),
           W - 28,
           55,
           { font: fGI, size: 8, color: GREY, align: "right" },
@@ -60228,47 +60229,6 @@
             : `${e[0]} – Encuentro notable: jugarlo como escena propia`,
         };
       }
-      (function () {
-        const C = STRIDER_CONTENT;
-        C.push({ page: "Modo Montaraz · Tablas" });
-        C.push({ h: "Revelaciones (Dado de Héroe)" });
-        C.push({
-          t: [["W12", "Revelación"]].concat(
-            SM_REVEAL.map((t, i) => [SM_DIEL[i], t]),
-          ),
-          w: [0.12, 0.88],
-        });
-        C.push({ h: "Detalles del evento (Dado de éxito)" });
-        SM_EVD.forEach((tab, i) => {
-          C.push({ h2: SM_EVN[i] });
-          C.push({
-            t: [["W6", "Motivo", "Tirada"]].concat(
-              tab.map((e, j) => [
-                String(j + 1),
-                e[0],
-                e[1]
-                  ? tx(e[1]).toUpperCase() + ", " + e[2]
-                  : "Encuentro notable",
-              ]),
-            ),
-            w: [0.08, 0.4, 0.52],
-          });
-        });
-        C.push({ page: "Modo Montaraz · Tabla de saber" });
-        C.push({
-          p: "**Dado de Héroe** elige el bloque, **Dado de éxito** la fila (SM S. 11–12).",
-          i: true,
-        });
-        SM_LORE.forEach((tab, i) => {
-          C.push({ h2: "Dado de Héroe: " + SM_DIEL[i] });
-          C.push({
-            t: [["W6", "Acción", "Aspecto", "Foco"]].concat(
-              tab.map((r, j) => [String(j + 1)].concat(r)),
-            ),
-            w: [0.1, 0.3, 0.3, 0.3],
-          });
-        });
-      })();
       function buildStriderSheet(PDFLib, fontkit, F) {
         return buildFlowSheet(
           PDFLib,
@@ -61395,6 +61355,49 @@
         Zeit: "Tiempo",
       };
       const tx = (k) => (typeof k === "string" && ES[k]) || k;
+
+      /* Se ejecuta aquí (no antes) porque usa tx(), declarada en este bloque. */
+      (function () {
+        const C = STRIDER_CONTENT;
+        C.push({ page: "Modo Montaraz · Tablas" });
+        C.push({ h: "Revelaciones (Dado de Héroe)" });
+        C.push({
+          t: [["W12", "Revelación"]].concat(
+            SM_REVEAL.map((t, i) => [SM_DIEL[i], t]),
+          ),
+          w: [0.12, 0.88],
+        });
+        C.push({ h: "Detalles del evento (Dado de éxito)" });
+        SM_EVD.forEach((tab, i) => {
+          C.push({ h2: SM_EVN[i] });
+          C.push({
+            t: [["W6", "Motivo", "Tirada"]].concat(
+              tab.map((e, j) => [
+                String(j + 1),
+                e[0],
+                e[1]
+                  ? tx(e[1]).toUpperCase() + ", " + e[2]
+                  : "Encuentro notable",
+              ]),
+            ),
+            w: [0.08, 0.4, 0.52],
+          });
+        });
+        C.push({ page: "Modo Montaraz · Tabla de saber" });
+        C.push({
+          p: "**Dado de Héroe** elige el bloque, **Dado de éxito** la fila (SM S. 11–12).",
+          i: true,
+        });
+        SM_LORE.forEach((tab, i) => {
+          C.push({ h2: "Dado de Héroe: " + SM_DIEL[i] });
+          C.push({
+            t: [["W6", "Acción", "Aspecto", "Foco"]].concat(
+              tab.map((r, j) => [String(j + 1)].concat(r)),
+            ),
+            w: [0.1, 0.3, 0.3, 0.3],
+          });
+        });
+      })();
 
       const SKILLS = {
         kraft: [
@@ -81457,7 +81460,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
               GREY,
             );
           ctr(
-            "Creado con la Heldenschmiede – herramienta no oficial de fans para Der Eine Ring 2e",
+            "Creado con La Taberna del Pie Peludo – herramienta no oficial de fans para Der Eine Ring 2e",
             H - 70,
             8.5,
             fGI,
@@ -86730,7 +86733,7 @@ textarea.gm-in{width:100%;min-height:70px;font:inherit;font-size:15px}
               ? `<span class="lg">Preparación</span><span class="sm">Prep.</span>`
               : l;
           root.innerHTML =
-            `<div class="gm-top"><div class="gm-io"><button data-a="io:load" title="Cargar campaña guardada">Cargar</button><button data-a="io:save" class="${isDirtyG() ? "dirty" : ""}" title="Guardar todo en un archivo">Guardar</button>${MAPON() ? `<button data-a="map" class="gm-mapbtn" title="Mapa de la Tierra Media">Mapa</button>` : ""}${KLANGON() ? `<button data-a="klang" title="Sonidos ambientales">Sonido</button>` : ""}</div><h1>Heldenschmiede<span>Spielleiter</span></h1>${JOURON() ? `<button class="gm-when" data-a="when" title="Cambiar tiempo de campaña">${zeit()} T. E. · Noche de juego ${G.sess}</button>` : ""}<div class="gm-tabs">${tabs.map(([k, l, c]) => `<button class="${G.tab === k || (l === "Vorbereitung" && PREP.includes(G.tab)) ? "on" : ""}" data-a="tab:${k}">${TL(l)}${c !== "" ? `<span class="cnt">${c}</span>` : ""}</button>`).join("")}</div></div>` +
+            `<div class="gm-top"><div class="gm-io"><button data-a="io:load" title="Cargar campaña guardada">Cargar</button><button data-a="io:save" class="${isDirtyG() ? "dirty" : ""}" title="Guardar todo en un archivo">Guardar</button>${MAPON() ? `<button data-a="map" class="gm-mapbtn" title="Mapa de la Tierra Media">Mapa</button>` : ""}${KLANGON() ? `<button data-a="klang" title="Sonidos ambientales">Sonido</button>` : ""}</div><h1>La Taberna del Pie Peludo<span>Maestro del Saber</span></h1>${JOURON() ? `<button class="gm-when" data-a="when" title="Cambiar tiempo de campaña">${zeit()} T. E. · Noche de juego ${G.sess}</button>` : ""}<div class="gm-tabs">${tabs.map(([k, l, c]) => `<button class="${G.tab === k || (l === "Vorbereitung" && PREP.includes(G.tab)) ? "on" : ""}" data-a="tab:${k}">${TL(l)}${c !== "" ? `<span class="cnt">${c}</span>` : ""}</button>`).join("")}</div></div>` +
             (PREP.includes(G.tab)
               ? `<div class="gm-row gm-prepnav" style="margin:0 0 10px">${[
                   ["abenteuer", "Aventura"],
